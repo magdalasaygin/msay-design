@@ -327,6 +327,8 @@ The Component values are in section 5.
 
 **Answered margins.** The density sets the page margins, and `answers.json` holds no `layout.pageMargin` unless the designer brought their own. An answered `layout.pageMargin` wins over the density (a mode it leaves out keeps the density's margin), and the report says `answer`. 48 / 32 / 16 is the placeholder for "not answered": it is never a default in `answers.json`, `cw_common.py validate` refuses it, and `parameters` reads it as no answer. A designer who wants exactly 48 / 32 / 16 with another density gets it through `overrides` on `Responsive:grid/margin`, one per mode. Without an answer, the preview and the report list the margins really used under the agency defaults, with the reason "yoğunluğa göre ({yoğunluk})".
 
+**Answered small-text floor.** `layout.smallTextFloor` (10, 10.5 or 11) is written only when the designer asks for text below 11px. It replaces the 11px of the house floor in the type derivation, the CSS (`max(<rem>, 10px)`), the accessibility numbers and the report; `cw_common.project_small_text_floor` holds the rule. Without it the floor is 11px.
+
 **Resulting grids at 1440 / 768 / 390:**
 
 | Density | Desktop: container, column | Tablet: container, column | Mobile: container, column |

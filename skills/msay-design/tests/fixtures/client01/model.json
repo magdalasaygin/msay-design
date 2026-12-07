@@ -1,7 +1,7 @@
 {
   "format": "msay-tokens/1",
   "source": "figma",
-  "project": {"name": "Client-01", "slug": "client01", "generator": "msay-design/0.2.0"},
+  "project": {"name": "Client-01", "slug": "client01", "generator": "msay-design/0.2.1"},
   "fonts": [
     {
       "family": "Google Sans Flex",

@@ -3,6 +3,17 @@
 What changed in the skill, one line per change. The reasons are in `DECISIONS.md`; the deviation number is in
 brackets.
 
+## Iteration 4 (0.2.1)
+
+From the owner's decision of 2026-12-08.
+
+- **Small-text floor per project.** `answers.json` takes `layout.smallTextFloor` (10, 10.5 or 11). The type
+  derivation, the CSS floor (`max(<rem>, 10px)`), the accessibility numbers, the checks and the report use it;
+  without it the floor is the house 11px. `cw_common.project_small_text_floor` holds the rule.
+- **A size under the floor is named.** The rendered-size check now says that a design size below the floor would
+  show at the floor in code, and gives both ways out. Before, only the generator's value mismatch reported it.
+- **TW-N.** A floor the designer set is a note, not a warning.
+
 ## Iteration 3
 
 From the first real project (smagdala) and the owner's decisions of 2026-12-07.

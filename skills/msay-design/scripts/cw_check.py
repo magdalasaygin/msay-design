@@ -2388,7 +2388,12 @@ def _twn(ctx, out):
         out.error("codegen", "no small-text floor (D30): set smallTextFloor {belowPx: 16, floorPx: 11}")
         return
     if not _eq(fl.get("floorPx"), 11):
-        out.warn("codegen", "the floor is %spx; the house floor is 11px" % _show(fl.get("floorPx")))
+        chosen = ((ctx.answers or {}).get("layout") or {}).get("smallTextFloor")
+        if chosen is not None and _eq(chosen, fl.get("floorPx")):    # the designer's own floor: stated, not a finding
+            out.info("codegen", "the floor is %spx: the designer lowered the house floor of 11px (answers "
+                                "layout.smallTextFloor)" % _show(fl.get("floorPx")))
+        else:
+            out.warn("codegen", "the floor is %spx; the house floor is 11px" % _show(fl.get("floorPx")))
     rx = re.compile(r"In code it never renders below (%s)px: max\((%s)rem, (%s)px\)\." % (NUM_RE, NUM_RE, NUM_RE))
 
     def judge(item, sizes, text):

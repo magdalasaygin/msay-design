@@ -230,6 +230,9 @@ The documented exceptions to the mechanical rule are these [B08 60:10]:
 - **Small-text floor.** No text renders below 11px.
   - Client-01 floors only its 12px sizes: `max(0.75rem, 11px)`.
   - New projects floor every size below 16px (D30): codegen `smallTextFloor = {belowPx: 16, floorPx: 11}`.
+  - The floor is 11px. When the designer asks for smaller text, the project lowers it with `answers.json`
+    `layout.smallTextFloor` (10, 10.5 or 11; never below 10). It is the designer's decision, never an assumption:
+    a size under the floor is a failing check until they choose that size or the lower floor.
   - The floor is stated wherever the size is documented: `In code it never renders below 11px: max(<rem>, 11px).`
 
 ## 6. Type (D7–D9, D17, D28) [type.md]

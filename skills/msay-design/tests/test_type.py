@@ -1066,6 +1066,30 @@ def t_standin_source():
         "note sends the designer to Claude for a new probe"
 
 
+def t_project_floor():
+    """The owner's decision of 2026-12-08: the house floor stays 11px, and a project may lower it to 10px."""
+    small = [{"token": "Responsive:font-size/overline/sm", "mode": None, "value": 10, "note": "smaller overline"}]
+    base = _with(_answers("minimal-mono"), overrides=small)
+    house = T.derive(base)["report"]["floor"]
+    if house["policy"] != C.HOUSE_SMALL_TEXT_FLOOR or house["invariant"]["ok"]:
+        return False, "10px under the house floor must fail the invariant: %s" % house["invariant"]
+    if "layout.smallTextFloor" not in house["invariant"]["problems"][0]:
+        return False, "the problem does not name the way out: %s" % house["invariant"]["problems"][0]
+    low = _with(base, layout=dict(base.get("layout") or {}, smallTextFloor=10))
+    if C.validate_answers(low):
+        return False, "floor 10 does not validate: %s" % C.validate_answers(low)
+    rep = T.derive(low)["report"]["floor"]
+    if rep["policy"] != {"belowPx": 16, "floorPx": 10} or not rep["invariant"]["ok"]:
+        return False, "floor 10: %s %s" % (rep["policy"], rep["invariant"])
+    for bad in (9, 9.5, 12, "10"):
+        if not C.validate_answers(_with(base, layout={"smallTextFloor": bad})):
+            return False, "floor %r must be refused" % (bad,)
+    kept = T.derive(low, {"smallTextFloor": dict(C.CLIENT01_SMALL_TEXT_FLOOR)})["report"]["floor"]["policy"]
+    if kept != C.CLIENT01_SMALL_TEXT_FLOOR:
+        return False, "a context floor must win over the answer: %s" % kept
+    return None
+
+
 TESTS = [
     ("TY-01", "type: Client-01 tokens and styles reproduced exactly", t_client01_exact),
     ("TY-02", "type: house policy differs from Client-01 only where listed", t_client01_house),
@@ -1088,6 +1112,7 @@ TESTS = [
     ("TY-19", "type: Display/XL fit measurement and verdict (T-C14)", t_fit),
     ("TY-20", "type: a cut probe list counts as unknown; optical-size prefixes (defect 5)", t_probe_cut),
     ("TY-21", "type: a stand-in is labelled by its real source; the note gives the probe-again path", t_standin_source),
+    ("TY-22", "type: a size under the floor is a problem; layout.smallTextFloor lowers the floor to 10px", t_project_floor),
 ]
 
 

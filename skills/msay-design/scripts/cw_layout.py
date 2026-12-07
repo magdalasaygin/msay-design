@@ -758,8 +758,10 @@ def band_edges(bnds):
     return out
 
 
-def accessibility(bnds, geo, comp, type_sizes=None):
-    """The accessibility consequences of root scaling, with numbers (L2.19)."""
+def accessibility(bnds, geo, comp, type_sizes=None, floor_px=None):
+    """The accessibility consequences of root scaling, with numbers (L2.19). floor_px: the project's small-text
+    floor (answers layout.smallTextFloor); None is the house floor."""
+    floor_px = C.HOUSE_SMALL_TEXT_FLOOR["floorPx"] if floor_px is None else floor_px
     lt = large_text(bnds, type_sizes)
     below = C.HOUSE_SMALL_TEXT_FLOOR["belowPx"]          # D30: every text size below 16px is floored
     small_sizes = sorted(set(float(s) for s in (type_sizes or []) if float(s) < below)) or [12.0, 14.0]
@@ -778,7 +780,7 @@ def accessibility(bnds, geo, comp, type_sizes=None):
         "browserFontSize": "ignored: the root follows the viewport, so the browser font-size setting does not change "
                            "sizes (a trade-off)",
         "largeText": lt,
-        "smallTextFloor": [floor_conditions(s, bnds) for s in small_sizes],
+        "smallTextFloor": [floor_conditions(s, bnds, floor_px) for s in small_sizes],
         "targets": targets,
         "smallestRootPx": _r2(mr),
         "lowHeight": {"rootUnderSmallestBandRootBelowHeightPx": _floor(lowest * bnds["Desktop"]["safeHeight"]
@@ -1331,7 +1333,7 @@ def _tr_lines(bnds, geo, a11y, comp):
 
 def build_report(full, used, opts, prm, geo, bnds, tint, warnings, override_records, part_vars, type_sizes):
     comp = prm["component"]
-    a11y = accessibility(bnds, geo, comp, type_sizes)
+    a11y = accessibility(bnds, geo, comp, type_sizes, C.project_small_text_floor(full)["floorPx"])
     cols = prm["columns"]
     report = {
         "module": "layout",

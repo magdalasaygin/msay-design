@@ -1244,6 +1244,14 @@ def small_text_invariant(rows, floor, ref_widths=None, min_px=None):
     and no smaller design size renders larger than a bigger one. rows: [{"style", "size": {mode: px}}]."""
     min_px = float(min_px if min_px is not None else (floor or C.HOUSE_SMALL_TEXT_FLOOR)["floorPx"])
     problems, checked = [], 0
+    for row in rows:      # a design size under the floor never shows at its own size: say so before the grid does
+        for mode in MODES:
+            s = row["size"][mode]
+            if float(s) < min_px - 1e-9:
+                problems.append("%s is %spx on %s, below the %spx floor: code would render it at %spx, not at its "
+                                "Figma size. Use %spx or more, or, when the designer asks for smaller text, lower "
+                                "the floor with answers layout.smallTextFloor (10 at the least)"
+                                % (row["style"], C.fmt(s), mode, C.fmt(min_px), C.fmt(min_px), C.fmt(min_px)))
     for w in GRID_WIDTHS:
         heights = GRID_HEIGHTS if w >= C.BREAKPOINTS["desktop"] else [GRID_HEIGHTS[-1]]
         for h in heights:
@@ -1316,7 +1324,8 @@ def derive(answers, context=None):
     tone = a["direction"]["tone"]
     topt = TONE_TYPE[tone]
     weight_option = a["weight"]
-    floor = ctx["smallTextFloor"]
+    # the context's floor wins (Client-01 keeps its own); otherwise the house rule with the designer's floor, if any
+    floor = ctx["smallTextFloor"] if "smallTextFloor" in (context or {}) else C.project_small_text_floor(a)
     warnings, notes_tr = [], []
     ref_widths = _ref_widths(a)
 

@@ -398,9 +398,9 @@ Each entry gives what the check tests, why the rule exists, and how to fix a fin
 - Why: Tracking is the one style value that cannot be bound, so the primitive's description is its only link.
 - Fix: Use a tracking primitive's value, and regenerate the list.
 
-**TW-N · Small-text floor stated (D30)** (error; a non-11px floor is a warning) · tailwind 12.6 N; D30; house-rules 5.3
+**TW-N · Small-text floor stated (D30)** (error; a non-11px floor is a warning, or a note when it is the designer's own `layout.smallTextFloor`) · tailwind 12.6 N; D30; house-rules 5.3
 - What:
-  - `codegen.smallTextFloor` exists, with an 11px floor.
+  - `codegen.smallTextFloor` exists, with an 11px floor, or with the floor the designer set (10 at the least).
   - The floor sentence `In code it never renders below 11px: max(<rem>, 11px).` appears on exactly the floored sizes, with the right rem value.
 - Why: The floor exists only in code, so designers learn about it from the description.
 - Fix: Set the floor, and state it where it applies.
@@ -408,7 +408,7 @@ Each entry gives what the check tests, why the rule exists, and how to fix a fin
 **T-C13 · Rendered size order (D30)** (error) · type T-C13, F-27; D30; critique 3
 - What: Over the viewport grid (section 4), no style renders below the floor, and no smaller style renders larger than a bigger one. Each finding gives the first viewport and how many viewports share it.
 - Why: Text below 11px is unreadable, and an inverted scale breaks the hierarchy.
-- Fix: Floor every size below 16px: `smallTextFloor {belowPx: 16, floorPx: 11}`. New projects get this by default.
+- Fix: Floor every size below 16px: `smallTextFloor {belowPx: 16, floorPx: 11}`. New projects get this by default. A design size under the floor also fails here, because code would show it at the floor: move the size up to the floor, or, when the designer asks for smaller text, set `layout.smallTextFloor` in `answers.json` (10 at the least).
 
 **K-30 · Optical sizing (D9)** (error) · principles K-30; D9; figma L15; R3-V-01
 - What: When a web family has an `opsz` axis (in `model.fonts` or the answers), `codegen.base.fontOpticalSizing` is `none`.

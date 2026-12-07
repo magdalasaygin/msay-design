@@ -1,6 +1,6 @@
 {
   "name": "msay-design",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MSAY's design-system foundation skill: a Turkish interview, then Figma variables, styles and the agency's named pages built the same way in every project, verified, with a Tailwind CSS v4 theme and a Turkish report.",
   "author": {
     "name": "MSAY"

@@ -703,7 +703,8 @@ def t_report():
                  "- **Ekrandaki boyut sırası** (hata, 8 bulgu; ilki ",
                  "| T-C13 | Ekrandaki boyut sırası | hata (8 bulgu) | ",
                  "## Ek: Kural ve kontrol kodları",
-                 "| D30 | 11px'in altında metin olmaz; küçük stil büyüğünden büyük görünmez |",
+                 "| D30 | 11px'in altında metin olmaz; küçük stil büyüğünden büyük görünmez. İsterseniz proje bu sınırı 10px'e "
+                 "indirebilir |",
                  "16 sayfa, bu sırayla; hepsinin kanvası #111111 (3 ayraç dahil):",
                  "### 8.1 Varsayımlar\n\nKayıtlı varsayım yok.",
                  "### 8.2 Ajans varsayılanları\n\nHiçbir alan ajans varsayılanıyla doldurulmadı."):

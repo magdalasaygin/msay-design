@@ -138,7 +138,8 @@ TR_FIX = {
     "TW-N": "codegen.smallTextFloor'u ayarlayın ve taban cümlesini yalnız uygulandığı yerlere yazın: 'In code it never "
             "renders below 11px: max(<rem>, 11px).'",
     "T-C13": "Küçük metin tabanını 16px altındaki her boyuta uygulayın (codegen smallTextFloor {belowPx: 16, "
-             "floorPx: 11}).",
+             "floorPx: 11}). Tabanın altında bir boyut istiyorsanız o boyutu tabana çekin ya da tabanı answers "
+             "layout.smallTextFloor ile en çok 10px'e indirin.",
     "K-30": "codegen.base.fontOpticalSizing değerini none yapın; kod Figma'daki optik boyutu göstersin.",
     "K-29": "Figma'da olmayan her aileye bir yedek (stand-in) kaydedin: Figma değeri yedek, css.family gerçek aile; "
             "web lisansını yayından önce kontrol edin.",
@@ -1203,7 +1204,8 @@ TR_RULES = [
     ("D27", "Siyah alfa sabitleri; grid rengi marka tonunun %10'u"),
     ("D28", "Font dosyaları incelenir, kurulmaz ve kopyalanmaz; @font-face şablonu raporda"),
     ("D29", "Starter planında kurulum yapılmaz"),
-    ("D30", "11px'in altında metin olmaz; küçük stil büyüğünden büyük görünmez"),
+    ("D30", "11px'in altında metin olmaz; küçük stil büyüğünden büyük görünmez. İsterseniz proje bu sınırı 10px'e "
+            "indirebilir"),
     ("D31", "Bütün değişkenler yayınlanır; primitive'ler kapsamla gizlenir"),
 ]
 TR_STATUS = {"pass": "geçti", "error": "hata", "warn": "uyarı", "info": "bilgi", "skipped": "atlandı"}

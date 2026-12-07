@@ -30,7 +30,7 @@ import unicodedata
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 GENERATOR = "msay-design/" + VERSION
 ANSWERS_FORMAT = "msay-answers/1"
 MODEL_FORMAT = "msay-tokens/1"
@@ -1633,6 +1633,16 @@ def validate_model(model, strict=True):
 
 HOUSE_SMALL_TEXT_FLOOR = {"belowPx": 16, "floorPx": 11}    # D30: every text size below 16px, never below 11px
 CLIENT01_SMALL_TEXT_FLOOR = {"sizePx": 12, "floorPx": 11}    # Client-01's own rule (12px text only), kept for T1
+SMALL_TEXT_FLOORS = (10, 10.5, 11)    # answers layout.smallTextFloor: the designer may lower the floor to 10px, never further
+
+
+def project_small_text_floor(answers):
+    """The project's small-text floor policy: the house rule (D30), with the floor the designer chose (answers
+    layout.smallTextFloor: 10, 10.5 or 11) in place of 11px. Without that answer it is the house rule itself."""
+    px = ((answers or {}).get("layout") or {}).get("smallTextFloor")
+    if px is None:
+        return dict(HOUSE_SMALL_TEXT_FLOOR)
+    return dict(HOUSE_SMALL_TEXT_FLOOR, floorPx=int(px) if float(px).is_integer() else float(px))
 
 
 def floor_applies(size_px, floor):
@@ -1803,6 +1813,10 @@ def selftest():
     eq([floor_applies(x, HOUSE_SMALL_TEXT_FLOOR) for x in (12, 14, 16)], [True, True, False], "floor D30")
     eq([floor_applies(x, CLIENT01_SMALL_TEXT_FLOOR) for x in (12, 14)], [True, False], "floor Client-01")
     eq(floor_sentence(CLIENT01_SMALL_TEXT_FLOOR), "12px text never renders below 11px.", "floor sentence")
+    eq(project_small_text_floor({}), HOUSE_SMALL_TEXT_FLOOR, "project floor: the house rule without an answer")
+    eq(project_small_text_floor({"layout": {"smallTextFloor": 10}}), {"belowPx": 16, "floorPx": 10}, "project floor 10")
+    eq(validate_answers({"format": ANSWERS_FORMAT, "layout": {"smallTextFloor": 10}}), [], "floor 10 is allowed")
+    eq(len(validate_answers({"format": ANSWERS_FORMAT, "layout": {"smallTextFloor": 9}})), 1, "floor 9 is refused")
     eq(slugify("Client-01"), "client01", "slug")
     eq(slugify("Kavruk Kahve Şirketi"), "kavrukkahvesirketi", "slug tr")
     eq(style_key("Heading/2XL"), "heading-2xl", "style key")

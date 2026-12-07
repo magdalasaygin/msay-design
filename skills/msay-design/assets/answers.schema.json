@@ -155,6 +155,10 @@
             "Tablet": {"$ref": "#/$defs/spacing"},
             "Mobile": {"$ref": "#/$defs/spacing"}
           }
+        },
+        "smallTextFloor": {
+          "enum": [10, 10.5, 11],
+          "description": "Only when the designer asked for text smaller than the house floor: the px no text renders below in code (D30). Left out otherwise: the house floor of 11px. Never below 10."
         }
       }
     },

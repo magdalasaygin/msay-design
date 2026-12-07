@@ -581,6 +581,10 @@ apply them again. Each one is applied or rejected with a reason (`report.overrid
 An alias value (`{"alias": "Primitives:font-size/14"}`) is read as its value. An override that breaks F-27 is
 applied and then fails the checks; tell the designer.
 
+A size under the small-text floor (11px) is such a case: code would render it at the floor, so the checks fail.
+Ask the designer: the size moves up to the floor, or the project lowers the floor with `layout.smallTextFloor`
+(10 at the least; `interview.md` §12).
+
 ---
 
 ## 15. Checks

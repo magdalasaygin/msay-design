@@ -448,3 +448,11 @@ Made in the first real project (smagdala); the CHANGELOG lists the code that fol
 3. **Sans options.** Google Sans Flex first, with Inter Tight and Urbanist among the options.
 4. **Leftovers.** What an earlier build of the foundation left in Figma is removed only by `prune`, by name and with
    the designer's yes. The designer's own items are never removed.
+
+## The owner's decision of 2026-12-08
+
+Made in the smagdala project, when a 10px Overline/SM met the 11px floor.
+
+1. **The small-text floor can come down to 10px.** The house floor stays 11px. A project lowers it only when the
+   designer asks for a smaller text size, with `layout.smallTextFloor` in `answers.json` (10, 10.5 or 11). Below 10
+   is refused. A size under the floor without that answer fails the checks with a message that names both ways out.
