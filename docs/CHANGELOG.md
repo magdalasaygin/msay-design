@@ -3,6 +3,36 @@
 What changed in the skill, one line per change. The reasons are in `DECISIONS.md`; the deviation number is in
 brackets.
 
+## Iteration 3
+
+From the first real project (smagdala) and the owner's decisions of 2026-12-07.
+
+- **Default font.** A skipped font answer takes Google Sans Flex alone, for every role. No monospace family is added
+  by default or proposed: it joins only when the designer names one. Client-01's own pair moved to
+  `cw_common.CLIENT01_FONTS` and the anchor self-tests name it.
+- **Mono role.** A project that names no monospace family has no mono role: five roles and 19 text styles, no
+  `font-*/mono` token, no Mono/MD or Mono/SM style and no `font-mono` or `text-mono-*` utility. With a monospace
+  family nothing changes (six roles, 21 styles). `cw_type.project_roles` and `project_styles` hold the rule; the
+  checks, the preview and the report follow it.
+- **Leftovers.** `cw_figma.py prune` writes a chunk that removes named house leftovers of an earlier build: only
+  names from the `extra` list of the last compare, only with the designer's yes, never while an item that stays
+  still uses them (`IN_USE`). Nothing else in the skill deletes (`figma-build.md` §7).
+- **Font options.** The sans pairs start from Google Sans Flex and include Inter Tight and Urbanist; the mono
+  companions left the table (`typography.md` §6).
+- **Numeric style names.** `weight_of_style` reads "400" and "600 Italic" as weights. Before, every numeric name
+  read as Regular, so a family such as TWK Lausanne Pan got SemiBold and Medium, styles it does not have. T-C03
+  accepts a style named by its role weight.
+- **Font probe.** `probe-js` returns up to 40 upright styles instead of 16, so a family with twenty weights is not
+  cut and treated as unknown.
+- **Fonts and the connector.** The prose says that Claude's Figma connection sees uploaded and shared fonts, never
+  a font that is only installed on the computer, and gives the account-upload path (`interview.md` §13, SKILL.md,
+  README).
+- **Style names after a font swap.** `cw_model.py --probe` reads the `--fonts-out` file of `probe-read`, and the
+  swap steps pass it, so the model takes Figma's own style names when the real font arrives (`figma-build.md` §6).
+- **Python 3.15.** `cw_report.py` passes `maxsplit` by keyword.
+- **Tests.** TY-20 covers the new cap and a 20-weight numeric family; the self-tests cover the default family and
+  Client-01's pair; CK-T-C03-numeric and CK-T-C01-no-mono cover the checks, and F26 covers `prune`. 227 tests pass.
+
 ## Iteration 2
 
 From the self-review of the first evaluation round (section 4; the number is the review item).

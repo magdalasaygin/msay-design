@@ -909,7 +909,65 @@ def t_refresh_cli():
     return True, "exit 0 with the chunks to send, 0 on a second run, 1 with a statement left, 2 on a missing file"
 
 
+def t_tc03_numeric():
+    """A family that names its styles by number (TWK Lausanne Pan: 400, 500, 600): a style named by its role weight
+    passes T-C03, and a number of another weight still warns."""
+    import cw_type
+
+    def named(mutate):
+        m = _client01()
+        for s in m["textStyles"]:
+            w, _ = cw_type.weight_of_style(s["fontStyle"])
+            s["fontStyle"] = str(w)
+        mutate(m)
+        row = _row(K.run_checks(m, only=["T-C03"]), "T-C03")
+        return [f for f in row["findings"] if "does not name weight" in f["message"]]
+
+    ok = named(lambda m: None)
+    if ok:
+        return False, "numeric style names warn: %s %s" % (ok[0]["item"], ok[0]["message"][:90])
+    off = named(lambda m: _style(m, "Body/MD").__setitem__("fontStyle", "900"))
+    if [f["item"] for f in off] != ["style Body/MD"]:
+        return False, "a style named 900 at another weight: %s" % [f["item"] for f in off]
+    return True, "21 styles named by their weight pass; Body/MD named 900 warns"
+
+
+def t_tc01_no_mono():
+    """The owner's decision of 2026-12-07: a project that names no monospace family has five roles and 19 styles, with
+    no mono token, no Mono style and no mono font in the CSS. T-C01 passes for it with and without the answers; a
+    project that does name a monospace family and loses its mono role still gets a finding."""
+    import cw_model
+    ans = C.load_json(TESTS_DIR.parent / "assets" / "example-answers" / "minimal-mono.json")
+    m = cw_model.build(ans, checks=False)["model"]
+    names = [x["name"] for x in m["textStyles"]]
+    resp = [v["name"] for c in m["collections"] if c["role"] == "responsive" for v in c["variables"]]
+    if len(names) != 19 or [n for n in names if n.startswith("Mono/")] or [n for n in resp if "/mono" in n]:
+        return False, "minimal-mono: %d styles, mono items %s" % (len(names), [n for n in names + resp if "ono" in n])
+    if C.validate_model(m, strict=True):
+        return False, "the five-role model does not validate: %s" % C.validate_model(m, strict=True)[:2]
+    for answers in (None, ans):
+        res = K.run_checks(m, answers=copy.deepcopy(answers) if answers else None)
+        bad = [(r["id"], f["message"][:70]) for r in res["checks"] for f in r["findings"]
+               if f["severity"] in ("error", "warn")]
+        if bad:
+            return False, "five roles %s the answers: %s" % ("with" if answers else "without", bad[:3])
+    css = T.generate(dict(copy.deepcopy(m), source="figma-verified"))["css"]    # D18: never from a spec model
+    if "--font-mono" in css or "text-mono" in css or "--text-body-md" not in css:
+        return False, "the CSS of a five-role project still has a mono font or mono utilities"
+    c01 = _client01()
+    c01["textStyles"] = [x for x in c01["textStyles"] if not x["name"].startswith("Mono/")]
+    for c in c01["collections"]:
+        if c["role"] == "responsive":
+            c["variables"] = [v for v in c["variables"] if "/mono" not in v["name"]]
+    row = _row(K.run_checks(c01, only=["T-C01"]), "T-C01")
+    if not [f for f in row["findings"] if f["severity"] == "warn" and "mono role is absent" in f["message"]]:
+        return False, "Client-01 names Google Sans Code: a lost mono role must be a finding, got %s" % row["status"]
+    return True, "19 styles, 48 type tokens and no mono CSS without a monospace family; a lost mono role warns"
+
+
 TESTS = [
+    ("CK-T-C01-no-mono", "T-C01: five roles and 19 styles without a monospace family", t_tc01_no_mono),
+    ("CK-T-C03-numeric", "T-C03 accepts a family that names its styles by number", t_tc03_numeric),
     ("CK-client01", "Client-01: only the documented exceptions fail", t_client01_exceptions),
     ("CK-client01-doc", "checks.md section 6 matches the code and the run", t_client01_documented),
     ("CK-catalogue", "every check catalogued, translated and broken once", t_catalogue),

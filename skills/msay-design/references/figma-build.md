@@ -190,6 +190,7 @@ designer one Turkish line per chunk, for example "Figma'ya kuruyorum (3/7): Them
 | `MODE_LIMIT` | The plan refused a mode: a Starter team allows one (D29). The collection this call created is taken back. | Ask to move the file to the agency organisation. |
 | `MISSING_VARIABLES` | A style chunk ran before the variables it binds. | Run the variable chunks first. |
 | `MISSING_FONTS` | A text style needs a family or style Figma does not have. The message lists what Figma has. | See §6. |
+| `IN_USE` | `prune` only: a variable or style that stays still aliases or binds an item on the removal list. | Run the build chunks first (they repoint the aliases), or take that item off the list (§7). |
 
 After the cause is fixed, run the same chunk again. The four collision codes (`DUPLICATE_COLLECTION`, `TYPE_CLASH`,
 `MODES`, `FOREIGN_COLLECTION`) are never yours to fix: the item belongs to the designer. The probe with `--model`
@@ -246,10 +247,11 @@ It lists the chunks of `build-plan.json` with a saved, error-free return of this
 - **The real font arrives later.** When the designer says the font is now in Figma, never edit the font-family
   variable by hand: its weights may differ from the stand-in's. Run the same path as the first build:
   1. `probe answers.json --out build/`, run `00-probe.js`, save its return;
-  2. `probe-read build/00-probe.out.json answers.json --out answers.json` (sets `availableInFigma`, reads the real
+  2. `probe-read build/00-probe.out.json answers.json --out answers.json --fonts-out build/figma-fonts.json` (sets `availableInFigma`, reads the real
      weights, and drops a stand-in that is listed in `assumptions` together with its entry; a stand-in the designer
      named stays in the answers, and Figma shows the real family; `cw_type.py apply-probe` does the font part alone);
-  3. `cw_model.py answers.json` (new descriptions, snapped weights, report data), show what changed;
+  3. `cw_model.py answers.json --probe build/figma-fonts.json` (new descriptions, snapped weights, Figma's own
+     style names such as `Semi Bold` or `600`, report data), show what changed;
   4. `build`, run the chunks (the variable chunks load the fonts before the family changes);
   5. `verify` and `compare`, then the CSS and the report (SKILL.md steps 6-7).
 - Fonts are loaded inside every chunk that needs them (figma-use rule 8):
@@ -292,6 +294,26 @@ What it writes:
 
 Extra items, such as the designer's own variables in a house collection, do not block verification. They are listed,
 and they are not in the CSS.
+
+**Leftovers of an earlier build (`prune`).** An item under `extra` has a house name, Figma has it and the model does
+not: an earlier build of this foundation created it and the model lost it since. Display titles that became smaller
+leave their old size primitive; a project that gave up its monospace family leaves the Mono styles and tokens. They
+do no harm and are not in the CSS. Remove them only when the designer says so:
+
+```
+python3 "$SKILL/scripts/cw_figma.py" prune model.json --names "Primitives:font-size/192" "Mono/MD" --out build/
+```
+
+- `prune` takes only names from the `extra` list of the last compare (`verify-report.json`), and only after a compare
+  that passed. It refuses every other name: the model's own items stay, and the designer's items (the `designer`
+  list) are never offered.
+- Show the designer the list and wait for a yes to it. Pre-approval does not cover a removal. Say that a layer which
+  used a removed style or variable keeps its look and loses the link.
+- Run `build/prune.js` as one `use_figma` call and save the return as `build/prune.out.json`. It removes the styles,
+  then the variables, and returns the counts; `gone` names what was already removed.
+- `IN_USE` means an item that stays still aliases or binds one on the list, and nothing was removed. Run the build
+  chunks first, or take that item off the list.
+- Verify and compare again: the `extra` list is then empty.
 
 **A cut page.** If a verify return holds `next`, the byte budget stopped it early; `compare` then reports unread items.
 Run this, run the new chunks it writes, and compare again with all the returns:
@@ -446,7 +468,8 @@ Read this before changing a template in `scripts/figma/`.
 | `NN-<step>.js`, `build-plan.json` | `build` | you (send in order) |
 | `verify-NN.js`, `verify-plan.json`, `verify-NN.out.json` | `verify`, you | `compare`, `verify --from` |
 | `dump-NN.js`, `dump-plan.json`, `dump-NN.out.json` | `dump`, you | `ingest`, `dump --from` |
-| `verify-report.json`, `dump-names.txt` (next to `--out`) | `compare` | you, `dump --names`, `ingest --drop-missing` |
+| `verify-report.json`, `dump-names.txt` (next to `--out`) | `compare` | you, `dump --names`, `ingest --drop-missing`, `prune` |
+| `prune.js`, `prune.out.json` | `prune`, you | you (the counts) |
 
 Exit codes for every command:
 - **0** ok.

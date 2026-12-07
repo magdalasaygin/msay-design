@@ -2213,17 +2213,22 @@ def _roles_present(ctx):
 
 
 @check("T-C01", "type", "Type roles and styles complete (D7)", "type T-C01; D7",
-       "Every role has its family and weight tokens, and every one of the 21 house styles its size and line-height "
-       "tokens and its text style.")
+       "Every role has its family and weight tokens, and every house style (21 with a monospace family, 19 without) "
+       "its size and line-height tokens and its text style.")
 def _tc01(ctx, out):
     resp = {v["name"] for v in ctx.vars("responsive")}
     styles = {s["name"] for s in ctx.m.get("textStyles", [])}
     present = _roles_present(ctx)
-    answers_no_mono = ctx.answers is not None and not ctx.answers["fonts"]["roles"].get("mono")
+    # A project without a monospace family has no mono role (five roles, 19 styles): the answers say so, or the
+    # model's own fonts list, where no family carries the mono role.
+    fonts = ctx.m.get("fonts") or []
+    no_mono = (ctx.answers is not None and not ctx.answers["fonts"]["roles"].get("mono")) or \
+        (bool(fonts) and not any("mono" in (f.get("roles") or []) for f in fonts))
     for r in C.TYPE_ROLES:
         if r not in present:
-            sev = "info" if (r == "mono" and answers_no_mono) else "warn"
-            out.add(sev, "role " + r, "the %s role is absent (no tokens, no styles)" % r)
+            if r == "mono" and no_mono:
+                continue
+            out.add("warn", "role " + r, "the %s role is absent (no tokens, no styles)" % r)
             continue
         for g in ("font-family", "font-weight"):
             if "%s/%s" % (g, r) not in resp:
@@ -2237,7 +2242,7 @@ def _tc01(ctx, out):
                 out.error("role " + r, "missing text style %s" % sname)
     house = {"%s/%s" % (ROLE_TITLE[r], s) for r in C.TYPE_ROLES for s in HOUSE_STYLES[r]}
     for s in sorted(styles - house):
-        out.warn("style " + s, "not one of the 21 house styles")
+        out.warn("style " + s, "not a house style")
     for n in sorted(resp):
         p = n.split("/")
         if p[0] in ("font-size", "line-height") and len(p) == 3:
@@ -2288,7 +2293,8 @@ def _tc03(ctx, out):
         w = row["weight"]
         if w is not None and int(w) in WEIGHT_STYLES:
             fst = re.sub(r"[\s_-]", "", (s.get("fontStyle") or "").lower())
-            if WEIGHT_STYLES[int(w)] not in fst:
+            num = re.fullmatch(r"(\d{1,4})(?:italic|oblique)?", fst)    # a family that names its styles by number
+            if (int(num.group(1)) != int(w)) if num else (WEIGHT_STYLES[int(w)] not in fst):
                 out.warn(item, "fontStyle %s does not name weight %d (%s)" % (s.get("fontStyle"), w,
                                                                              WEIGHT_STYLES[int(w)]))
 

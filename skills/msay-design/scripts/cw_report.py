@@ -126,8 +126,8 @@ TR_FIX = {
     "LAY-13": "Statik kopyaları silin (yalnız Grid/Responsive kurulur) ya da her modda grid/* değerlerine eşit tutun.",
     "TW-M": "Ajans bantlarını koruyun (referans genişlikler, aralıklar, breakpoint'ler, güvenli yükseklikler) ve her kök "
             "iddiasını clamp(min, 100vw, max) ÷ (referans ÷ 16) formülünden yeniden yazın.",
-    "T-C01": "Her rolün aile ve ağırlık token'ı, ajansın 21 stilinin her birinin boyut ve satır yüksekliği token'ı ve metin "
-             "stili olmalı.",
+    "T-C01": "Her rolün aile ve ağırlık token'ı, ajans stillerinin (mono fontla 21, mono font yoksa 19) her birinin boyut "
+             "ve satır yüksekliği token'ı ve metin stili olmalı.",
     "T-C02": "Tam olarak font-family/<rol>, font-weight/<rol>, font-size/<rol>/<boyut> ve line-height/<rol>/<boyut> "
              "bağlayın.",
     "T-C03": "Stilin sabit değerlerini token'larının Desktop değerlerine eşitleyin; harf aralığı bir tracking "
@@ -1180,7 +1180,7 @@ TR_RULES = [
     ("D4", "Üç bant (1440 / 768 / 390), breakpoint'ler ve ölçekleme aralıkları"),
     ("D5", "15 boşluk değeri; 2 ve 6 yok; Tablet = Desktop, Mobile bir adım aşağı"),
     ("D6", "Grid 12 / 8 / 4 kolon; yalnız Grid/Responsive stili"),
-    ("D7", "Altı tip rolü, 21 stil; Display ve Overline büyük harf"),
+    ("D7", "Altı tip rolü, 21 stil (mono font yoksa beş rol, 19 stil); Display ve Overline büyük harf"),
     ("D8", "Ağırlık hissi projeye göre: bir kademe ince, standart ya da bir kademe kalın"),
     ("D9", "opsz ekseni olan web fontunda font-optical-sizing: none"),
     ("D10", "Ultrawide koruması; alt sınırı yok"),
@@ -1261,7 +1261,7 @@ def _handoff_assumptions(recs):
         if m and m.group(2) == "role":
             groups["Renk rolleri"].append("%s %s" % (label.rsplit(":", 1)[0], value))
             continue
-        head = re.split(r"[.\[]", path, 1)[0]
+        head = re.split(r"[.\[]", path, maxsplit=1)[0]
         name = next((g for g, pre in _HANDOFF_GROUPS if head in pre), "Diğer")
         if ": " in label:                       # "Kavruk Sans: yedek font" -> "Kavruk Sans (yedek font)"
             label = "%s (%s)" % tuple(label.split(": ", 1))

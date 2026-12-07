@@ -735,7 +735,7 @@ pre-approved run: its `assumptions` list and its `confirmed: false` roles show h
 | Section 6 | Each colour | `brand.colors[]` | `name` (as the document writes it, e.g. "Kavruk Turuncusu"), optional `nameEn` (English, for English text only), `hex` (upper case), `from` (`HEX`, `RGB`, `CMYK`, `Pantone`, `picked`, `described`), `original` (as given, e.g. "CMYK 0/70/85/10"), `exact` (true for documented or typed HEX and RGB), `role`, `confirmed`. A `print-only` colour from CMYK or Pantone keeps `hex: null` (section 6) |
 | Section 6 | Marka payı: Az / Orta / Baskın | `brand.accentShare` | `rare` / `moderate` / `dominant` |
 | Round 0, item 4 | Fonts | `fonts.families[]` | `family`, `class` (`sans`, `serif`, `mono`), `source` (`figma`, `file`, `system`), `file`, `axes`, `weights`, `availableInFigma`, `standIn`, `webLicense` (`yes` for Google Fonts and other open licences, else `unknown` until the designer confirms) |
-| Round 0, item 4 | Role map | `fonts.roles` | Başlık → `display`, `heading`; metin → `body`, `label`; rakam/kod → `mono`; `overline` is `mono` when a mono family exists, else `body`; `mono: null` when there is none |
+| Round 0, item 4 | Role map | `fonts.roles` | Başlık → `display`, `heading`; metin → `body`, `label`; rakam/kod → `mono`; `overline` is `mono` when a mono family exists, else `body`; `mono: null` when there is none (the project then has no mono role: five roles, 19 styles) |
 | Round 0, item 5 | Sites | `direction.references[]` | `{"url": …, "signals": {…}}` (section 5); add `https://` to a bare domain ("linear.app") |
 | Brief, prompt | Keywords | `direction.keywords` | Short English words ("warm", "crafted") |
 | Round 1 | Ton | `direction.tone` | `minimal`, `editorial`, `technical`, `warm`, `playful` |
@@ -777,9 +777,24 @@ pre-approval, the signals of a site you could not fetch.
 ## 13. Fonts: files, availability and stand-ins
 
 - **Available in Figma.** `availableInFigma: true` for Google Fonts families and for families the designer says are
-  installed locally or shared in the organisation. Otherwise it is `false`, and the family needs a stand-in
-  (`fonts.families[].standIn`, D17). This is provisional: the font probe (`SKILL.md` step 5) checks the target file
-  and corrects it.
+  uploaded to their Figma account or shared in the organisation. Otherwise it is `false`, and the family needs a
+  stand-in (`fonts.families[].standIn`, D17). This is provisional: the font probe (`SKILL.md` step 5) checks the
+  target file and corrects it.
+- **Installed on the computer is not enough.** Claude's Figma connector runs on Figma's servers. The designer's
+  Figma desktop app shows a locally installed font, but the connector does not: the probe returns no styles for it
+  and the build cannot use it. Before telling the designer a font is missing, look in the system font folders; when
+  the files are there, inspect them (`cw_type.py inspect`) for the real family name and its weights, and say:
+
+  > {Font} bilgisayarınızda yüklü, ama Figma'ya Figma'nın sunucuları üzerinden bağlandığım için yalnız bilgisayarda
+  > kurulu fontu göremiyorum. Fontu kendi Figma hesabınıza yüklerseniz kurulumda kullanabilirim: Figma dosya
+  > tarayıcısında avatarınız > Settings > Account > Your uploaded fonts > Upload fonts. Yükleme hakkınız olduğunu
+  > onaylamanız gerekir; lisansınızın buna izin verdiğini kontrol edin. Yükleyince bana haber verin; yoklayıp temeli
+  > güncellerim.
+
+  Never upload the files yourself: only the designer can confirm the rights.
+- **No monospace family unless asked.** Add a mono family only when the designer names one or asks for one (code,
+  tabular figures). Without it the mono and overline roles use the primary typeface; never propose a mono
+  companion yourself.
 - **When the probe disagrees.** A family that is missing: ask the `Yedek font` question (section 8) in interactive
   mode; in pre-approved mode take the closest stand-in, write it as `standIn` with an `assumptions` entry
   (`fonts.families[<i>].standIn`) and say:
@@ -797,9 +812,10 @@ pre-approval, the signals of a site you could not fetch.
 - **A font file** is inspected with `cw_type.py inspect`. Then tell the designer:
 
   > {Dosya} dosyasını inceledim: {aile}, {stiller}, ağırlıklar {…}{, değişken eksenler {…}}. Figma eklentileri font
-  > yükleyemediği için Figma'da şimdilik {yedek} görünecek. Fontu Figma'da kullanmak için iki yol var: bilgisayarınıza
-  > kurun (Figma masaüstü uygulaması ve Figma font yardımcısı yerel fontları görür) ya da ajansınızın Figma yöneticisinden
-  > fontu organizasyona paylaşılan font olarak yüklemesini isteyin. Font Figma'ya yüklenince bana haber verin;
+  > yükleyemediği için Figma'da şimdilik {yedek} görünecek. Fontu kurulumda kullanabilmem için iki yol var: fontu kendi
+  > Figma hesabınıza yükleyin (avatarınız > Settings > Account > Your uploaded fonts) ya da ajansınızın Figma
+  > yöneticisinden fontu organizasyona paylaşılan font olarak yüklemesini isteyin. Yalnız bilgisayarınıza kurmak
+  > yetmez: Figma masaüstü uygulamanız fontu görür, ben göremem. Font Figma'ya yüklenince bana haber verin;
   > yoklayıp temeli güncellerim.
 
 - **A family not in Figma, without a file:**
@@ -828,6 +844,7 @@ pre-approval, the signals of a site you could not fetch.
 | Mode-limit error | Figma bu dosyaya mod eklememe izin vermedi; dosya Starter planında görünüyor. Dosyayı ajans organizasyonuna taşıyabilir misiniz? |
 | A collection of the designer's under a house name | Dosyanızda {Theme} adında bir koleksiyon var (modları: {Default, Campaign}; {n} değişken). Kurulum da aynı adı kullanıyor. Koleksiyonunuzun üzerine kurmuyorum ve ona dokunmuyorum. Adını değiştirir ya da koleksiyonu kaldırırsanız, ya da başka bir dosya gösterirseniz devam ederim. Hangisini tercih edersiniz? |
 | A variable of the designer's under a house name, with another type | {Primitives} koleksiyonundaki {color/white} değişkeni kurulumun kullandığı adı taşıyor ama türü farklı ({STRING}). Ona dokunmuyorum. Adını değiştirir ya da değişkeni kaldırırsanız, ya da başka bir dosya gösterirseniz devam ederim. Hangisini tercih edersiniz? |
+| Leftovers of an earlier build, before `prune` (`figma-build.md` §7) | Figma'da bu temelin artık kullanmadığı {n} öğe kaldı: {liste}. Bunları silmemi ister misiniz? Bu öğeleri kullanan katmanlar görünümünü korur, ama bağlantısını kaybeder. |
 | An earlier build of this foundation is in the file | Dosyada bu temelin önceki bir kurulumu var ({Theme}: {n} değişken). Ajans adı taşıyan değişkenleri güncelleyeceğim; sizin eklediklerinize dokunmayacağım. |
 
 **A collision in an existing file** (the last three rows). A collection that carries a house name (Primitives, Theme,

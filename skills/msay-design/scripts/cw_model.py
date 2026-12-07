@@ -813,9 +813,10 @@ def _preview_type(trep):
         return x["family"] + ("" if x.get("figmaFamily") in (None, x["family"]) else
                               " (Figma'da %s)" % x["figmaFamily"])
 
-    out.append("- Fontlar: Display %s · Heading %s · Body %s · Label %s · Overline %s · Mono %s%s." % (
-        fam("display"), fam("heading"), fam("body"), fam("label"), fam("overline"), fam("mono"),
-        " (projede monospace font yok)" if trep.get("noMonoFace") else ""))
+    shown = [r for r in C.TYPE_ROLES if r != "mono" or roles.get("mono")]     # no mono role without a mono family
+    out.append("- Fontlar: %s%s." % (
+        " · ".join("%s %s" % (r.capitalize(), fam(r)) for r in shown),
+        " (projede monospace font yok; mono rolü kurulmaz)" if trep.get("noMonoFace") else ""))
     out.append("- Display ve Overline büyük harfle yazılır (ajans kuralı); projeye göre değişmez.")
     out.append("- " + C.UPPERCASE_NOTE_TR)
     for s in trep.get("standIns") or []:
@@ -1150,6 +1151,8 @@ def _anchor_answers(**kw):
          "brand": {"colors": [{"name": "Orange", "hex": "#FF6900", "from": "described", "role": "brand",
                                "confirmed": True}]},
          "icons": {"library": "custom", "style": "outline", "strokeWidth": 1.5},
+         # Client-01's own pair: the agency default is Google Sans Flex alone, without a monospace family
+         "fonts": copy.deepcopy(C.CLIENT01_FONTS),
          # Client-01's own answers; the agency defaults differ on these three since 2026-12-07
          "neutral": "pure", "actions": {"primary": "ink"}, "links": "ink"}
     a.update(kw)

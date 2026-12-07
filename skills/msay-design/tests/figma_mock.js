@@ -88,6 +88,11 @@ function makeFigma(state) {
     }
   }
   class Variable {
+    remove() {
+      const c = cols.find(x => x.id === this.variableCollectionId);
+      if (c) c._varIds = c._varIds.filter(id => id !== this.id);
+      const i = vars.indexOf(this); if (i >= 0) vars.splice(i, 1);
+    }
     constructor(o) { Object.assign(this, {id: o.id, _name: o.name, resolvedType: o.type, variableCollectionId: o.col, _values: o.values || {}, _scopes: o.scopes || ['ALL_SCOPES'], _code: o.code || {}, _desc: o.desc || '', _hp: !!o.hp}); }
     get name() { return this._name; }
     set name(v) { if (/[.{}]/.test(v)) throw new Error('Invalid variable name'); this._name = String(v); }
@@ -115,6 +120,7 @@ function makeFigma(state) {
   // ---- styles ----
   const texts = [], effects = [], grids = [], paints = [];
   class TextStyle {
+    remove() { const i = texts.indexOf(this); if (i >= 0) texts.splice(i, 1); }
     constructor(o) {
       Object.assign(this, {id: o.id, type: 'TEXT', _name: o.name, _font: o.font || {family: 'Inter', style: 'Regular'}, _size: o.size || 12, _lh: o.lh || {unit: 'AUTO'}, _ls: o.ls || {unit: 'PERCENT', value: 0}, _case: o.tc || 'ORIGINAL', _deco: o.td || 'NONE', _ps: o.ps || 0, _pi: o.pi || 0, _lt: o.lt || 'NONE', _desc: o.desc || '', _bound: o.bound || {}});
     }
@@ -163,6 +169,7 @@ function makeFigma(state) {
     return {type: e.type, blurType: 'NORMAL', radius: f32(e.radius), visible: e.visible};
   };
   class EffectStyle {
+    remove() { const i = effects.indexOf(this); if (i >= 0) effects.splice(i, 1); }
     constructor(o) { Object.assign(this, {id: o.id, type: 'EFFECT', _name: o.name, _eff: o.effects || [], _desc: o.desc || ''}); }
     get name() { return this._name; }
     set name(v) { this._name = String(v); }
@@ -184,6 +191,7 @@ function makeFigma(state) {
     return o;
   };
   class GridStyle {
+    remove() { const i = grids.indexOf(this); if (i >= 0) grids.splice(i, 1); }
     constructor(o) { Object.assign(this, {id: o.id, type: 'GRID', _name: o.name, _grids: o.grids || [], _desc: o.desc || ''}); }
     get name() { return this._name; }
     set name(v) { this._name = String(v); }

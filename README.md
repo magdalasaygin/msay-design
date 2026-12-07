@@ -36,7 +36,8 @@ Everything it writes into Figma (names and descriptions) is English.
 - It does not build components (button, card and so on), a header, a footer, screens or documentation boards. Those
   are your decisions.
 - It touches no Figma file other than the one you chose. It does not delete or rename your pages, collections,
-  variables or styles. If the file already has a collection of yours with one of the agency's names (Primitives,
+  variables or styles. What an earlier build of this foundation left behind (the old size after you made the Display
+  titles smaller, for example) is removed only when you say so. If the file already has a collection of yours with one of the agency's names (Primitives,
   Theme, Responsive, Component), it does not build over it; it tells you and waits for your decision.
 - It does not invent colours or fonts; when one is missing, it asks.
 - It does not copy font files, embed them in CSS or upload them to Figma.
@@ -182,5 +183,5 @@ Architecture and build plan: `docs/BLUEPRINT.md`. What changed from version to v
 | A warning that there is no Figma connection | Install the Figma plugin or the connector and authorise it (see Requirements) |
 | A warning about the Starter plan | Open the file in the agency organisation, or move it there |
 | `python3` is not found | On macOS run `xcode-select --install`, then `python3 --version` |
-| The font does not appear in Figma | Install the font on your computer, or have it uploaded as a shared font of the organisation; the fallback font is used until then |
+| The font does not appear in Figma | Upload the font to your Figma account (Settings → Account → Your uploaded fonts), or have it uploaded as a shared font of the organisation. A font that is only installed on your computer is visible in your Figma app but not to Claude. The fallback font is used until then |
 | A contrast warning | The skill asks you about the fix it proposes; the build does not start until you decide |

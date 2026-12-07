@@ -3,7 +3,7 @@
 How the skill turns the designer's fonts into the type part of the system:
 - the type primitives;
 - the Responsive role tokens (Desktop, Tablet, Mobile);
-- the 21 text styles bound to those tokens;
+- the text styles bound to those tokens (21 with a monospace family, 19 without);
 - the report the preview shows.
 
 The script is `scripts/cw_type.py`. It follows these rules:
@@ -42,8 +42,9 @@ The instructions here are in English. Text in quotes or in a template is what th
 ### Fixed in every project (the "same hand", D7)
 
 **Roles and styles**
-- Six roles, in this order: display, heading, body, label, overline, mono (F-7).
-- 21 text styles named `Role/SIZE`, largest first (F-8):
+- Six roles, in this order: display, heading, body, label, overline, mono (F-7). The mono role exists only when the
+  project names a monospace family.
+- 21 text styles named `Role/SIZE`, largest first (F-8); 19 without the mono role:
   - Display XL, LG, MD;
   - Heading 2XL, XL, LG, MD, SM, XS;
   - Body XL, LG, MD, SM, XS;
@@ -166,10 +167,13 @@ whole run. The interview wording is in `interview.md` §7, §8 and §13.
 - mono takes the first mono family, unless `roles.mono` is given as null;
 - overline follows the mono family when there is one, else body (type.md Q-2 and P-4: the companion face, as in Client-01).
 
-**No mono face** (type.md Q-6):
-- The overline and mono roles keep their names and use the body family.
-- The `font-family/mono` role description says: "The project has no monospace face, so this role uses the primary typeface."
-- The Tailwind classes stay `font-overline` and `font-mono`, so the architecture never changes.
+**No mono face** (the owner's decision of 2026-12-07; before it the mono role used the body family):
+- The project has no mono role: five roles and 19 styles. There is no `font-family/mono`, `font-weight/mono`,
+  `font-size/mono/*` or `line-height/mono/*` token, no Mono/MD or Mono/SM style, and no `font-mono` or `text-mono-*`
+  utility.
+- The overline role keeps its name and uses the body family; `font-overline` stays.
+- When the designer names a monospace family later, derive again: the role, its six tokens and its two styles are
+  built by the ordinary chunks.
 
 **Primitive names** (F-10, F-12):
 - The family that holds the home role of its class is named after the class:
@@ -230,7 +234,8 @@ python3 "$SKILL/scripts/cw_type.py" apply-probe answers.json build/font-probe.ou
 
 **What it returns** for each family `{family, count, styles, near}`:
 - `count`: how many styles Figma lists;
-- `styles`: up to 16 upright, normal-width style names;
+- `styles`: up to 40 upright, normal-width style names, so a family with twenty weights is read whole (a longer
+  list is cut, carries `cut: true` and counts as unknown);
 - `near`: families that differ only in case or spaces.
 
 `probe-js "<family>" …` probes names directly, before `answers.json` exists.
@@ -315,11 +320,19 @@ probe confirms them. The first pair is "(Önerilen)".
 
 | Tone | Pair 1 (heading / body) | Pair 2 | Pair 3 |
 |---|---|---|---|
-| minimal | Inter / Inter | DM Sans / DM Sans | Hanken Grotesk / Inter |
-| technical | Inter / Inter, with JetBrains Mono | IBM Plex Sans / IBM Plex Sans, with IBM Plex Mono | Roboto / Roboto, with Roboto Mono |
-| editorial | Fraunces / Hanken Grotesk | Newsreader / Source Sans 3 | Playfair Display / Inter |
-| warm | Fraunces / Source Sans 3 | Lora / Open Sans | DM Sans / DM Sans |
-| playful | Jost / Jost | Poppins / Poppins | DM Sans / DM Sans |
+| minimal | Google Sans Flex / Google Sans Flex | Inter Tight / Inter Tight | Urbanist / Urbanist |
+| technical | Google Sans Flex / Google Sans Flex | Inter Tight / Inter Tight | IBM Plex Sans / IBM Plex Sans |
+| editorial | Fraunces / Hanken Grotesk | Newsreader / Source Sans 3 | Playfair Display / Inter Tight |
+| warm | Fraunces / Source Sans 3 | Lora / Open Sans | Urbanist / Urbanist |
+| playful | Urbanist / Urbanist | Jost / Jost | Poppins / Poppins |
+
+- The sans options start from the agency default family, Google Sans Flex (the owner's decision of 2026-12-07), and
+  include Inter Tight and Urbanist. A designer who gives no font and asks for no options gets Google Sans Flex alone.
+- Probe the pairs before offering them. On 2026-12-07 the connector listed Google Sans Flex and Urbanist and did not
+  list Inter Tight: offer a pair whose family the probe misses only with its stand-in named (Inter for Inter Tight),
+  or leave it out.
+- No pair carries a monospace companion. Offer one (Google Sans Code, JetBrains Mono, IBM Plex Mono, Roboto Mono)
+  only when the designer asks for a monospace face.
 
 ---
 
@@ -347,6 +360,7 @@ is one notch heavier than standard (P-7).
 - Primitives: `font-weight/thin` … `black` (Figma); in CSS, `regular` becomes `normal`.
 - Only the weights the roles use exist.
 - A style's `fontStyle` is the face's named instance at the role weight: Light, Regular, Medium… or the probed spelling (T-C03).
+- A family that names its styles by number keeps those names: TWK Lausanne Pan has `400`, `500` and `600`, never Regular or SemiBold.
 
 ---
 
@@ -451,7 +465,7 @@ Example: Kavruk (editorial, Fraunces) sets Display/XL at tight -2%.
 
 ## 10. Text styles
 
-For each of the 21 styles:
+For each style (21, or 19 without the mono role):
 - `fontFamily` is the Figma family of the role (the stand-in when there is one).
 - `fontStyle` is the named instance at the role weight.
 - `fontSize` and `lineHeight` (PIXELS) are the Desktop values.
@@ -576,7 +590,7 @@ applied and then fails the checks; tell the designer.
 
 | Check | What it verifies |
 |---|---|
-| T-C01 | every role has its family and weight token; every style has its size and line-height token; no orphans; the 21 styles |
+| T-C01 | every role has its family and weight token; every style has its size and line-height token; no orphans; the 21 styles, or the 19 of a project without a monospace family |
 | T-C02 | each style binds exactly its own four Responsive tokens |
 | T-C03 | style statics: Desktop size and line height in PIXELS, resolved family, style name matching the weight, case, decoration, paragraph spacing, leading trim, letter spacing equal to exactly one step in PERCENT |
 | T-C04 | every role value in every mode aliases a type primitive; every primitive is used; every tracking step matches a style |
@@ -636,8 +650,8 @@ hand: the way back is "Swapping later" in §6.
 
 **No mono face:**
 
-> Projede monospace font yok; mono rolü {Font} ailesini kullanıyor. Sınıf adları (font-mono, font-overline) aynı
-> kalır, ileride bir mono font eklenirse yalnızca bir değişken değişir.
+> Projede monospace font yok; mono rolü, Mono stilleri ve mono token'ları kurulmaz. İleride bir mono font isterseniz
+> söylemeniz yeterli; rol o zaman eklenir.
 
 **The small-text floor:**
 

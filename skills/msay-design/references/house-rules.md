@@ -26,7 +26,7 @@ the designer's question needs it, and section 12 for any D-number.
    primitive carries its CSS value.
 5. **Units, rem and scaling (D4–D6, D10, D30).** 1rem = 16 design px at each band's reference width, exact to five
    decimals; strokes, shadows and breakpoints stay px; three bands; the 15-step spacing scale; the 11px floor.
-6. **Type (D7–D9, D17, D28).** Six roles, 21 style names, Display and Overline uppercase, styles bound to Responsive
+6. **Type (D7–D9, D17, D28).** Six roles and 21 style names with a monospace family, five and 19 without one, Display and Overline uppercase, styles bound to Responsive
    variables; a stand-in for a font Figma lacks.
 7. **Descriptions.** Every variable and style has one, built from the house templates; never `< > & " '`; British
    English; every value a description states matches the value.
@@ -234,7 +234,8 @@ The documented exceptions to the mechanical rule are these [B08 60:10]:
 
 ## 6. Type (D7–D9, D17, D28) [type.md]
 
-- **Six roles:** Display, Heading, Body, Label, Overline, Mono. Each role has its own font-family and
+- **Six roles:** Display, Heading, Body, Label, Overline, Mono. Mono exists only when the project names a monospace
+  family (the owner's decision of 2026-12-07): without one there are five roles, 19 styles and no mono token. Each role has its own font-family and
   font-weight token in Responsive.
 - **The style names:** Display XL, LG, MD · Heading 2XL, XL, LG, MD, SM, XS · Body XL, LG, MD, SM, XS · Label LG,
   MD, SM · Overline MD, SM · Mono MD, SM.
@@ -423,7 +424,7 @@ The owner can change any of these in one place. `docs/DECISIONS.md` keeps the re
 | D4 | Bands | Three bands. Reference widths 1440 / 768 / 390, breakpoints 768 / 1200, scaling ranges 320–480 / 768–960 / 1200–5120. Safe heights 640 / 544 / 560 and reference heights 800 / 1024 / 844 are house constants. | `layout.md` §2, §3 |
 | D5 | Spacing | The 15 values (0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 120, 160), never 2 or 6. The ladder: Tablet = Desktop, Mobile one step down. | user; memory |
 | D6 | Grid | 12 / 8 / 4 columns, with gutters and margins as in Client-01. Page margins default to 48 / 32 / 16; density can change them, but only within the spacing scale. Only `Grid/Responsive` is created; no static grid copies (UD-7 option A). | `layout.md` §2.6 |
-| D7 | Type | The six Client-01 roles: Display, Heading, Body, Label, Overline, Mono. The 21 style names, bound to Responsive variables. Display and Overline are uppercase. The tracking steps. The 11px floor for 12px text. | `type.md` §1 |
+| D7 | Type | The six Client-01 roles: Display, Heading, Body, Label, Overline, Mono. The 21 style names, bound to Responsive variables. The Mono role only with a monospace family: without one, five roles and 19 styles (2026-12-07). Display and Overline are uppercase. The tracking steps. The 11px floor for 12px text. | `type.md` §1 |
 | D8 | Weights | A per-project parameter: standard, lighter (Client-01, one notch lighter on every role) or bolder. | `type.md` P-*; `principles.md` A-04 |
 | D9 | Optical sizing | If a web family has an opsz axis, the CSS sets `font-optical-sizing: none` on body, so code matches Figma (R3-V-01 option A). | `principles.md` §8 |
 | D10 | Ultrawide guard | No floor (R1-01, as Client-01). Breakpoint hints are kept, with the stated exception (R2-05 a). `scale/safe-height` scopes are `[]` (R2-04). | `principles.md` §8 |

@@ -16,7 +16,7 @@ Status of every row: **proposed for v1, waiting for the owner's confirmation.**
 | D4 | Bands 1440 / 768 / 390, breakpoints 768 / 1200, scaling 320–480 / 768–960 / 1200–5120; fixed safe and reference heights | Tested on Client-01 from phones to 5K; shared breakpoints let developers reuse layouts across projects |
 | D5 | The 15 spacing values; never 2 or 6; Tablet = Desktop, Mobile one step down | One 4px rhythm that the user set; fewer choices give consistent spacing, and the ladder tightens mobile without new values |
 | D6 | Grid 12 / 8 / 4, margins 48 / 32 / 16 by default; only `Grid/Responsive` | The columns match the reference widths; one bound grid style cannot drift, unlike Client-01's static copies (UD-7 A) |
-| D7 | Six type roles, 21 style names bound to Responsive variables, Display and Overline uppercase, the tracking steps | The same role names map one to one to Tailwind text utilities in every project; the uppercase roles are part of the house look |
+| D7 | Six type roles, 21 style names bound to Responsive variables (five roles and 19 styles when the project names no monospace family, 2026-12-07), Display and Overline uppercase, the tracking steps | The same role names map one to one to Tailwind text utilities in every project; the uppercase roles are part of the house look |
 | D8 | Weight feel per project: lighter (Client-01), standard or bolder, one notch per step on every role | Weight is brand-specific, but a three-step scale keeps it consistent across roles |
 | D9 | `font-optical-sizing: none` when a web family has an opsz axis | Code must look like what the designer approved in Figma, which renders a fixed optical size |
 | D10 | Ultrawide guard without a floor; breakpoint hints kept; `scale/safe-height` scopes `[]` | Same as Client-01; a floor changes the scaling formula and many texts, so it waits for a project that needs it |
@@ -100,7 +100,9 @@ From the foundation build:
 3. Dark mode is implemented in the CSS generator (D15) instead of the extraction spec's hard error.
 4. Client-01's anchor answers record custom outline icons with a 1.5px stroke, and the brand #FF6900 as described
    ("orange"), not exact.
-5. Unanswered fonts fall back to the Client-01 pair (Google Sans Flex, Google Sans Code), by the anchor rule.
+5. Unanswered fonts fall back to the agency default family, Google Sans Flex alone, for every role (the owner's
+   decision of 2026-12-07; before it, the Client-01 pair with Google Sans Code). A monospace family joins only when
+   the designer names one; Client-01's own pair stays in `cw_common.CLIENT01_FONTS` for the anchor tests.
 6. The Paralel fixture sets actions and links to brand.
 7. `pages.json` gives each page a short English purpose; D1 lists only the names.
 8. The synthetic fixtures contain invented details (document path, placeholder reference URLs, keywords).
@@ -434,3 +436,15 @@ tokens, plus `--icon-stroke-width: 1.5px` (`T2-css`).
 | model | `codegen.darkMode` | only derived | D15 | Dark mode is asked per project; null records the answer no |
 | model | `codegen.uppercaseLangNote` | only derived | D7 | New projects say in the CSS header that Turkish uppercase needs `lang="tr"`; Client-01's own codegen block has no such key, so its CSS stays byte-identical |
 | model | `ids` | only in Client-01 | D18 | The fixture carries the Figma ids of the live file; a derived model has none until cw_figma compare |
+
+## The owner's decisions of 2026-12-07
+
+Made in the first real project (smagdala); the CHANGELOG lists the code that follows them.
+
+1. **Default font.** A skipped font answer takes Google Sans Flex alone, for every role.
+2. **No monospace family unless asked.** The skill never adds or proposes one. A project without one has no mono
+   role: five roles, 19 styles, no mono token and no mono utility. The role, its six tokens and its two styles exist
+   only when the designer names a monospace family.
+3. **Sans options.** Google Sans Flex first, with Inter Tight and Urbanist among the options.
+4. **Leftovers.** What an earlier build of the foundation left in Figma is removed only by `prune`, by name and with
+   the designer's yes. The designer's own items are never removed.

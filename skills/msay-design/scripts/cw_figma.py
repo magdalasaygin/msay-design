@@ -1683,6 +1683,58 @@ def cmd_refresh(args):
 # probe and probe-read (BLUEPRINT 5 step 0; D17, D29)
 # ---------------------------------------------------------------------------------------------------------------
 
+def prune_chunk(model, names, extra):
+    """(code, data) of prune.js: the chunk that removes the named leftovers. names must all be among extra, the
+    extra items of the last compare: house-named variables and styles that Figma has and the model lacks (what an
+    earlier build of this foundation left behind when the model lost them). Anything else is refused: the model's
+    own items are never removed, and neither are the designer's (SKILL.md ground rule 3)."""
+    names = list(dict.fromkeys(names))
+    if not names:
+        raise CwError("prune needs --names: the leftovers the designer agreed to remove (compare lists them as extra)")
+    unknown = [n for n in names if n not in set(extra)]
+    if unknown:
+        raise CwError("not among the extra items of the last compare, so not removed: %s. Prune removes only "
+                      "house-named items that Figma has and the model lacks; run verify and compare first"
+                      % _clip(unknown))
+    data = {"k": "prune." + nonce_of(sorted(names)), "v": [], "t": [], "e": [], "g": []}
+    for job, items in classify_names(names, model):
+        if job["j"] == "v":
+            data["v"] += [[job["c"], i] for i in items]
+        else:
+            data[job["j"]] += items
+    code = render("prune.js", "msay-design prune · removes %d leftover item(s) the designer agreed to remove · "
+                  "cw_figma.py prune" % len(names), X=data)
+    if len(code) > CHUNK_LIMIT:
+        raise CwError("the prune chunk has %d characters (limit %d): remove the leftovers in two runs"
+                      % (len(code), CHUNK_LIMIT))
+    return code, data
+
+
+def cmd_prune(args):
+    model = C.load_model(args.model, validate=False)
+    report = Path(args.report) if args.report else Path(args.model).resolve().parent / "verify-report.json"
+    if not report.is_file():
+        raise CwError("prune reads the extra items of the last compare, but %s does not exist: run verify and "
+                      "compare first" % report)
+    rep = C.load_json(report)
+    if not rep.get("ok"):
+        raise CwError("the last compare failed (%s): fix the mismatches and verify again before removing anything"
+                      % report.name)
+    code, data = prune_chunk(model, _read_names(args.names), rep.get("extra") or [])
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for old in list(out.glob("prune.out.json")):
+        old.unlink()
+    (out / "prune.js").write_text(code, encoding="utf-8")
+    n = len(data["v"]) + len(data["t"]) + len(data["e"]) + len(data["g"])
+    print("prune: %s/prune.js (%d chars) removes %d item(s): %d variable(s), %d text, %d effect and %d grid style(s)\n"
+          "the designer must have agreed to every name; layers that used a removed item keep their look and lose "
+          "the link\n"
+          "next: run it with use_figma, save the return as %s/prune.out.json, then verify and compare again"
+          % (out, len(code), n, len(data["v"]), len(data["t"]), len(data["e"]), len(data["g"]), out))
+    return 0
+
+
 def probe_families(answers):
     """The families to look up: every role family and stand-in cw_type would use (cw_type.probe_families)."""
     fams = []
@@ -2010,6 +2062,13 @@ def main(argv=None):
     p.add_argument("--drop-missing", metavar="REPORT", help="with --partial: also remove the items verify-report.json "
                    "lists as missing (the designer deleted them in Figma)")
     p.add_argument("--force", action="store_true", help="write even with problems (source spec)")
+    p = sub.add_parser("prune", help="write prune.js: remove named leftovers of an earlier build (extra items of "
+                       "the last compare) that the designer agreed to remove")
+    p.add_argument("model", help="model.json")
+    p.add_argument("--names", action="extend", nargs="+", required=True, help="'Collection:name' or style names "
+                   "from the extra list of the last compare, separated by spaces or commas, or @file")
+    p.add_argument("--report", help="verify-report.json of the last compare (default: next to the model)")
+    p.add_argument("--out", required=True, help="build folder")
     p = sub.add_parser("refresh", help="after ingest: rewrite the value statements of the descriptions (px/rem, "
                        "Used-by lists, contrast ratios, fonts) from the model's values")
     p.add_argument("model", help="the ingested model (model.json)")
@@ -2024,7 +2083,8 @@ def main(argv=None):
         if args.cmd == "verify" and not args.from_dir and not args.model:
             raise CwError("verify needs the model (or --from DIR)")
         fn = {"probe": cmd_probe, "probe-read": cmd_probe_read, "build": cmd_build, "status": cmd_status, "verify": cmd_verify,
-              "compare": cmd_compare, "dump": cmd_dump, "ingest": cmd_ingest, "refresh": cmd_refresh}[args.cmd]
+              "compare": cmd_compare, "dump": cmd_dump, "ingest": cmd_ingest, "refresh": cmd_refresh,
+              "prune": cmd_prune}[args.cmd]
         return fn(args)
     except CwError as e:
         print("error: %s" % e, file=sys.stderr)

@@ -244,8 +244,8 @@ def t_kavruk():
         return False, "checks: %s" % rep["checks"]["problems"][:2]
     P, R, S = _by_name(part["variables"]["primitives"]), _by_name(part["variables"]["responsive"]), \
         _by_name(part["textStyles"])
-    if sum(1 for s in part["textStyles"] if all(b.startswith("Responsive:") for b in s["bound"].values())) != 21:
-        return False, "not every style is bound to Responsive tokens"
+    if sum(1 for s in part["textStyles"] if all(b.startswith("Responsive:") for b in s["bound"].values())) != 19:
+        return False, "not every style is bound to Responsive tokens (19 styles: Kavruk names no monospace family)"
     for n, s in S.items():
         want = "Fraunces" if n.split("/")[0] in ("Display", "Heading") else "Hanken Grotesk"
         if s["fontFamily"] != want:
@@ -264,13 +264,14 @@ def t_kavruk():
                if v["type"] == "STRING" and "Hanken Grotesk" in [x for x in v["values"].values() if isinstance(x, str)]]
     if holders != ["font-family/sans"]:
         return False, "the stand-in must live in one STRING value, found %s" % holders
-    if rep["weights"]["roles"] != {"display": 600, "heading": 500, "body": 400, "label": 500, "overline": 500,
-                                   "mono": 400}:
+    if rep["weights"]["roles"] != {"display": 600, "heading": 500, "body": 400, "label": 500, "overline": 500}:
         return False, "weights %s" % rep["weights"]["roles"]
     if S["Display/XL"]["letterSpacing"]["value"] != -2 or S["Body/XL"]["letterSpacing"]["value"] != 0:
         return False, "tracking %s" % rep["tracking"]["assignment"]
-    if "The project has no monospace face" not in R["font-family/mono"]["description"]:
-        return False, "font-family/mono: %s" % R["font-family/mono"]["description"]
+    mono_left = [n for n in R if n.split("/")[1] == "mono"] + [n for n in S if n.startswith("Mono/")] + \
+        [r for r in rep["roles"] if r == "mono"]
+    if mono_left or "technical data" in P["font-family/sans"]["description"]:
+        return False, "no monospace family named: no mono role, tokens or styles expected, found %s" % mono_left
     si = [(x["family"], x["standIn"], x["character"], x["standInChoice"]) for x in rep["standIns"]]
     if si != [("Kavruk Sans", "Hanken Grotesk", "grotesk", "proposed")]:
         return False, "stand-ins %s" % si
@@ -283,7 +284,7 @@ def t_kavruk():
         return False, "display scale %s" % rep["options"]["displayScale"]
     if not rep["opticalSizing"]["cssNone"]:
         return False, "Fraunces has opsz: optical sizing none expected (D9)"
-    return True, "Fraunces + Kavruk Sans (Hanken Grotesk stands in, one STRING value), 21 bound styles, checks ok"
+    return True, "Fraunces + Kavruk Sans (Hanken Grotesk stands in, one STRING value), 19 bound styles, no mono role, checks ok"
 
 
 def t_paralel():
@@ -325,16 +326,20 @@ def t_minimal_mono():
                              v["name"].startswith("font-family/")] != ["font-family/sans"]:
         return False, "families %s" % fams
     R, P = _by_name(part["variables"]["responsive"]), _by_name(part["variables"]["primitives"])
-    if "The project has no monospace face, so this role uses the primary typeface." not in \
-            R["font-family/mono"]["description"]:
-        return False, "font-family/mono: %s" % R["font-family/mono"]["description"]
+    mono_left = [n for n in R if n.split("/")[1] == "mono"] + \
+        [s["name"] for s in part["textStyles"] if s["name"].startswith("Mono/")] + [r for r in rep["roles"] if r == "mono"]
+    if mono_left or rep["counts"] != {"primitives": 44, "responsive": 48, "textStyles": 19}:
+        return False, "one family and no monospace face: five roles and 19 styles expected, found %s, counts %s" % (
+            mono_left, rep["counts"])
+    if [s["name"] for s in part["textStyles"]] != T.project_styles(False):
+        return False, "the 19 styles are not in house order"
     if "font-optical-sizing: none" not in P["font-family/sans"]["description"] or not rep["opticalSizing"]["cssNone"]:
         return False, "Inter has opsz: D9 sentence and cssNone expected"
     if rep["counts"]["primitives"] != 44 or not rep["noMonoFace"]:
         return False, "counts %s" % rep["counts"]
     if rep["roles"]["overline"]["family"] != "Inter":
         return False, "overline %s" % rep["roles"]["overline"]
-    return True, "Inter on all six roles, no-mono note, opsz none, 44 primitives, checks ok"
+    return True, "Inter on the five roles, no mono role (19 styles, 48 Responsive tokens), opsz none, 44 primitives, checks ok"
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -484,7 +489,7 @@ def t_weights():
                                             "overline": 400, "mono": 300}:
             return False, "lighter is not Client-01"
     rep = T.derive(_one_family(weights=[400, 700]))["report"]
-    if rep["weights"]["roles"] != {r: 400 for r in T.ROLES} or len(rep["weights"]["snapped"]) != 3:
+    if rep["weights"]["roles"] != {r: 400 for r in T.project_roles(False)} or len(rep["weights"]["snapped"]) != 2:
         return False, "snap to 400/700: %s" % rep["weights"]
     if not any("ağırlığını içermiyor" in n for n in rep["notesTr"]):
         return False, "no Turkish snap note"
@@ -631,11 +636,11 @@ def t_cli():
         d = Path(d)
         code, out, _ = _cli("derive", SYN / "kavruk.json", "--out", d / "part.json")
         part = C.load_json(d / "part.json") if (d / "part.json").exists() else {}
-        if code != 0 or len(part.get("textStyles", [])) != 21 or "Hanken Grotesk" not in out:
+        if code != 0 or len(part.get("textStyles", [])) != 19 or "Hanken Grotesk" not in out:   # no mono family
             return False, "derive --out exit %d" % code
         code, out, _ = _cli("table", SYN / "kavruk.json")
         rows = [ln for ln in out.split("\n") if ln.startswith("| ") and "/" in ln.split("|")[1]]
-        if code != 0 or "Masaüstü" not in out or len(rows) != 21 or "\\*" not in out:
+        if code != 0 or "Masaüstü" not in out or len(rows) != 19 or "\\*" not in out:
             return False, "table exit %d, %d rows" % (code, len(rows))
         code, out, _ = _cli("table", SYN / "paralel.json", "--lang", "en")
         if code != 0 or "| Style | Desktop (px · rem) |" not in out:
@@ -706,11 +711,10 @@ def t_css_roundtrip():
 def t_css_brands():
     want = {
         "kavruk": ['--font-sans: "Kavruk Sans", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;',
-                   "--font-display: var(--font-serif);", "--font-mono: var(--font-sans);"],
+                   "--font-display: var(--font-serif);"],
         "paralel": ['--font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;',
                     "--font-overline: var(--font-mono);"],
-        "minimal-mono": ["--font-sans: Inter, ui-sans-serif, system-ui, sans-serif;",
-                         "--font-mono: var(--font-sans);"],
+        "minimal-mono": ["--font-sans: Inter, ui-sans-serif, system-ui, sans-serif;"],
         "client01": ['--font-sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;'],
     }
     for b in BRANDS:
@@ -728,6 +732,8 @@ def t_css_brands():
                    if w not in lines]
         if missing:
             return False, "%s CSS lacks %s" % (b, missing[:2])
+        if b in ("kavruk", "minimal-mono") and ("--font-mono" in css or "text-mono" in css):
+            return False, "%s names no monospace family: the CSS must have no mono font and no mono utilities" % b
         if ("font-optical-sizing: none;" in lines) != part["report"]["opticalSizing"]["cssNone"]:
             return False, "%s optical sizing" % b
     return True, "4 brands: strict model, clean CSS self-check, stacks, floor and optical sizing as derived"
@@ -761,7 +767,7 @@ def t_lint_order():
             msgs = C.lint_description(s["description"], "text-style")
             if msgs:
                 return False, "%s %s: %s" % (b, s["name"], msgs[:2])
-        if [s["name"] for s in part["textStyles"]] != T.STYLE_NAMES:
+        if [s["name"] for s in part["textStyles"]] != T.project_styles(b in ("client01", "paralel")):
             return False, "%s style order" % b
         if part["variables"]["theme"] or part["variables"]["component"] or part["effectStyles"] or \
                 part["gridStyles"]:
@@ -958,7 +964,8 @@ def t_probe_cut():
     """Defect 5: the probe lists the plain weights first and says cut: true when it drops styles; a cut list is not
     used to snap weights; optical-size and cut prefixes read as the weight."""
     want = {"9pt Bold": (700, False), "Display SemiBold": (600, False), "Caption Regular": (400, False),
-            "Text Medium": (500, False), "Display": (None, False), "Bold Italic": (700, True)}
+            "Text Medium": (500, False), "Display": (None, False), "Bold Italic": (700, True),
+            "600": (600, False), "400 Italic": (400, True), "1000": (1000, False)}
     bad = ["%s -> %s" % (k, T.weight_of_style(k)) for k, v in want.items() if T.weight_of_style(k) != v]
     if bad:
         return False, "weight_of_style: " + "; ".join(bad)
@@ -973,13 +980,15 @@ def t_probe_cut():
     node = shutil.which("node")
     if not node:
         return True, "weight_of_style, styles_from_probe and apply_probe; node not found: mock run skipped"
-    opt = ["9pt %s" % w for w in ("Thin", "Light", "Regular", "Medium", "SemiBold", "Bold", "Black")] + \
-        ["Display %s" % w for w in ("Thin", "Light", "Regular", "Medium", "SemiBold", "Bold", "Black")]
+    opt = ["%s %s" % (o, w) for o in ("9pt", "Display", "Caption", "Text", "Small", "Subhead")
+           for w in ("Thin", "Light", "Regular", "Medium", "SemiBold", "Bold", "Black")]      # 42 optical cuts
     plain = ["Light", "Regular", "Medium", "SemiBold", "Bold", "Black"]
-    mock = [["Fraunces", s] for s in opt + ["Italic"] + plain] + [["Inter", "Regular"], ["Inter", "Bold"]]
+    numeric = [str(n) for n in range(50, 1001, 50)]     # a family that names its 20 weights by number
+    mock = [["Fraunces", s] for s in opt + ["Italic"] + plain] + [["Inter", "Regular"], ["Inter", "Bold"]] + \
+        [["Numeric Sans", s] for s in numeric + ["400 Italic"]]
     script = ("const figma = { listAvailableFontsAsync: async () => %s.map(([family, style]) => "
               "({ fontName: { family, style } })) };\n(async () => {\n%s\n})().then(r => "
-              "console.log(JSON.stringify(r)));\n" % (json.dumps(mock), T.probe_js(["Fraunces", "Inter"])))
+              "console.log(JSON.stringify(r)));\n" % (json.dumps(mock), T.probe_js(["Fraunces", "Inter", "Numeric Sans"])))
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "probe.js"
         p.write_text(script, encoding="utf-8")
@@ -987,12 +996,22 @@ def t_probe_cut():
     if run.returncode:
         return False, "node: %s" % run.stderr[:200]
     got = {r["family"]: r for r in json.loads(run.stdout)}
-    fr, it = got["Fraunces"], got["Inter"]
-    if fr["styles"][:len(plain)] != plain or len(fr["styles"]) != 16 or fr.get("cut") is not True:
+    fr, it, nu = got["Fraunces"], got["Inter"], got["Numeric Sans"]
+    if fr["styles"][:len(plain)] != plain or len(fr["styles"]) != 40 or fr.get("cut") is not True:
         return False, "Fraunces probe %s" % fr
     if it.get("cut") or it["styles"] != ["Regular", "Bold"]:
         return False, "Inter probe %s" % it
-    return True, "plain weights first, cut: true past 16, cut lists not snapped, prefixes parsed"
+    if nu.get("cut") or sorted(nu["styles"], key=int) != numeric:
+        return False, "Numeric Sans probe %s" % nu
+    read = sorted({w for w, ital in map(T.weight_of_style, T.styles_from_probe([nu])["Numeric Sans"]) if not ital})
+    if read != list(range(50, 1001, 50)):
+        return False, "numeric style names read as %s" % read
+    num_ctx = {"figmaStyles": T.styles_from_probe([nu])}
+    if (T._font_style("Numeric Sans", 600, num_ctx), T._font_style("Numeric Sans", 400, num_ctx)) != ("600", "400"):
+        return False, "numeric family: the style for 600 and 400 is %s, %s" % (
+            T._font_style("Numeric Sans", 600, num_ctx), T._font_style("Numeric Sans", 400, num_ctx))
+    return True, ("plain weights first, cut: true past 40, cut lists not snapped, prefixes parsed, "
+                  "a 20-weight numeric family read whole")
 
 
 def t_standin_source():

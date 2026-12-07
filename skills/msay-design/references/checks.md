@@ -368,8 +368,8 @@ Each entry gives what the check tests, why the rule exists, and how to fix a fin
 
 **T-C01 · Type roles and styles complete (D7)** (error) · type T-C01; D7
 - What:
-  - Each of the six roles has its family and weight tokens.
-  - Each of the 21 house styles has its size and line-height tokens and its text style.
+  - Each role has its family and weight tokens: six roles with a monospace family, five without one.
+  - Each house style (21, or 19 without the mono role) has its size and line-height tokens and its text style.
   - No size token is an orphan.
 - Why: The same role and style names map one to one onto the Tailwind classes in every project.
 - Fix: Add the missing token or style, or remove the orphan.

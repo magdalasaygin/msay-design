@@ -110,8 +110,8 @@ Every script has `--help`. If a flag in this file disagrees with a script's `--h
   ilerleyin" count the same). Then take the recommended option at every decision point below and record it as an
   assumption (next paragraph). Still stop and ask when: no brand colour is given; nothing names the project; only a
   Starter plan is available; a contrast failure has no passing alternative; an existing file holds a collection or
-  a variable of the designer's under a house name. If no font is given, use the house default pair (Google Sans
-  Flex, Google Sans Code) and list it as the first assumption.
+  a variable of the designer's under a house name. If no font is given, use the house default family (Google Sans
+  Flex for every role, no monospace family) and list it as the first assumption.
 
 **Assumptions are recorded, never remembered.** In both modes, every value you write into `answers.json` without the
 designer deciding it goes there twice: at its field, and in the top-level `assumptions` list as
@@ -188,6 +188,8 @@ Read `references/interview.md` first. It holds the exact wording.
    as an assumption), or skip it, and say so. Tell the designer in one or two lines what you saw (`interview.md` §5.5).
 4. **Identity colours (step 2)** run here, when there is a document or there are colours to confirm.
 5. **Fonts.**
+   - Add a monospace family only when the designer asks for one; never propose it yourself. The connector sees
+     uploaded and shared fonts, never one that is only installed: check the computer first (`interview.md` §13).
    - For uploaded font files run `python3 "$SKILL/scripts/cw_type.py" inspect --json "<font file or folder>"` with
      the absolute path. It prints the family, styles, weights, axes and a licence hint (D28), and `answersFamily`, a
      ready `fonts.families[]` entry for `answers.json`; its `file` is the path as you gave it (a relative path only
@@ -381,7 +383,7 @@ cd "$OUT" && python3 "$SKILL/scripts/cw_figma.py" compare model.json build/verif
 cd "$OUT" && python3 "$SKILL/scripts/cw_check.py" model.json figma-model.json --answers answers.json
 ```
 
-- **0 mismatches.** `compare` writes `figma-model.json` with source `figma-verified`. Go on.
+- **0 mismatches.** `compare` writes `figma-model.json` (`figma-verified`). Leftovers (`extra`): `figma-build.md` §7.
 - **Mismatches, or missing or extra items** (`figma-build.md` §7). `compare` lists them in `verify-report.json` and
   writes the names to `dump-names.txt`:
   1. `cd "$OUT" && python3 "$SKILL/scripts/cw_figma.py" dump --names @dump-names.txt --model model.json --out build/`
@@ -494,4 +496,4 @@ drops an assumed stand-in with its `assumptions` entry. Tell the designer which 
 | A cut-off `use_figma` return | Use the chunk's paged variant (`figma-build.md`); keep returns under 3.5 KB |
 | Verify mismatches | Targeted dump, fix through the owning chunk, verify again (step 6) |
 | `cw_tailwind.py` exit 2 | The model is not verified: finish step 6 first |
-| A font missing in Figma | Stand-in (D17); tell the designer how to install or share the font (`interview.md` §13) |
+| A font missing in Figma | Stand-in (D17); tell the designer how to upload the font to their Figma account or share it in the organisation (`interview.md` §13). A font that is only installed on the computer is not visible to Claude |

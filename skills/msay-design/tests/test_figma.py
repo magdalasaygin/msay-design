@@ -1162,6 +1162,65 @@ def t_transcription():
         "agree on %d values" % len(vals) if not bad else bad[:2], (r["error"] or "")[:70], all(others))
 
 
+def t_prune():
+    """prune removes named leftovers only. A model that lost the mono role leaves the Mono styles and tokens in Figma
+    as extra items: prune refuses a name outside that list, stops with IN_USE while an item that stays still uses one
+    on the list, removes exactly the names given, and the next verify is clean."""
+    if not NODE:
+        return SKIP
+    drop_styles = {"Mono/MD", "Mono/SM"}
+    drop_vars = {"font-family/mono", "font-weight/mono", "font-size/mono/md", "font-size/mono/sm",
+                 "line-height/mono/md", "line-height/mono/sm"}
+    extra = {"Responsive:" + n for n in drop_vars} | drop_styles
+    with Work() as w:
+        state, _ = build_and_run(FIXTURE, w)
+        small = C.load_json(FIXTURE)
+        small["textStyles"] = [x for x in small["textStyles"] if x["name"] not in drop_styles]
+        for c in small["collections"]:
+            if c["name"] == "Responsive":
+                c["variables"] = [v for v in c["variables"] if v["name"] not in drop_vars]
+        mp = w / "small.json"
+        C.save_json(mp, small)
+        build = w / "build"
+        code, out, _ = verify_and_compare(mp, state, w)
+        rep = C.load_json(w / "verify-report.json")
+        if code or set(rep["extra"]) != extra:
+            return False, "baseline: exit %s, extra %s" % (code, rep["extra"])
+        code, out = cli("prune", mp, "--names", "Theme:text/primary", "--out", build)
+        if code != 2 or "not among the extra items" not in out or (build / "prune.js").exists():
+            return False, "a name outside the extra list: exit %s, %s" % (code, out[-160:])
+        code, out = cli("prune", mp, "--names", *sorted("Responsive:" + n for n in drop_vars), "--out", build)
+        res = mock(state, [build / "prune.js"])
+        st = C.load_json(state)
+        if code or res[0]["ok"] or "IN_USE" not in (res[0]["error"] or "") or len(st["textStyles"]) != 21 or \
+                len(st["variables"]) != sum(len(c["variables"]) for c in C.load_json(FIXTURE)["collections"]):
+            return False, "variables still bound by the Mono styles: %s" % (res[0]["error"] or res[0]["ret"])
+        code, out = cli("prune", mp, "--names", *sorted(extra), "--out", build)
+        text = (build / "prune.js").read_text(encoding="utf-8")
+        res = mock(state, [build / "prune.js"], save_to=build)
+        ret = res[0]["ret"] or {}
+        if code or not res[0]["ok"] or (ret.get("removed"), ret.get("variables"), ret.get("text"), ret.get("gone"),
+                                        ret.get("errors")) != (8, 6, 2, [], []):
+            return False, "prune: exit %s, %s" % (code, res[0]["error"] or ret)
+        if res[0]["bytes"] > F.RETURN_LIMIT or len(text) > F.CHUNK_LIMIT:
+            return False, "prune sizes: return %d bytes, chunk %d chars" % (res[0]["bytes"], len(text))
+        code, out, _ = verify_and_compare(mp, state, w)
+        rep = C.load_json(w / "verify-report.json")
+        if code or rep["extra"] or rep["mismatch"] or rep["missing"]:
+            return False, "after prune: exit %s, %s" % (code, {k: rep[k] for k in ("extra", "mismatch", "missing")})
+        code, out = cli("prune", mp, "--names", "Mono/MD", "--out", build)
+        if code != 2:
+            return False, "a second prune of a removed name: exit %s" % code
+        bad = build / "prune-edited.js"
+        code, out = cli("verify", mp, "--out", build)
+        bad.write_text(text.replace('"Mono/SM"', '"Body/MD"'), encoding="utf-8")
+        res = mock(state, [bad])
+        if res[0]["ok"] or "TRANSCRIPTION_MISMATCH" not in (res[0]["error"] or ""):
+            return False, "an edited prune chunk ran: %s" % (res[0]["error"] or res[0]["ret"])
+        return True, ("8 leftovers removed by name (6 variables, 2 text styles); a name outside the extra list is "
+                      "refused; IN_USE and an edited chunk stop before removing; verify is clean afterwards")
+
+
 TESTS = [
     ("F01", "figma: chunks pass node --check", t_syntax),
     ("F02", "figma: chunk sizes and forward-alias-safe splits", t_sizes),
@@ -1192,6 +1251,8 @@ TESTS = [
      t_probe_file_key),
     ("F25", "figma: with the designer's own styles in the file the style chunks run without an error",
      t_designer_styles_present),
+    ("F26", "figma: prune removes named leftovers only; other names, items in use and edited chunks stop it",
+     t_prune),
 ]
 
 if __name__ == "__main__":

@@ -90,6 +90,17 @@ def style_parts(name):
 
 
 STYLE_NAMES = [style_name(r, s) for r in ROLES for s in SIZES[r]]          # the 21 text styles (D7)
+
+
+def project_roles(has_mono):
+    """The type roles a project has: all six with a monospace family, five without one. The owner's decision of
+    2026-12-07: a project that names no monospace family gets no mono role, so no Mono styles and no mono tokens."""
+    return [r for r in ROLES if r != "mono" or has_mono]
+
+
+def project_styles(has_mono):
+    """The text styles of a project in house order: 21 with a monospace family, 19 without one."""
+    return [style_name(r, s) for r in project_roles(has_mono) for s in SIZES[r]]
 ROLE_GROUPS = ("font-family", "font-weight", "font-size", "line-height")  # Responsive type groups (F-2)
 PRIMITIVE_GROUPS = ("font-family", "font-weight", "font-size", "line-height", "letter-spacing")   # F-1
 GROUP_SCOPES = {"font-family": ["FONT_FAMILY"], "font-weight": ["FONT_WEIGHT"], "font-size": ["FONT_SIZE"],
@@ -310,13 +321,18 @@ def line_height(role, px):
 
 
 def weight_of_style(name):
-    """'SemiBold' -> (600, False); 'Bold Italic' -> (700, True); unknown names -> (None, italic). An optical-size or
+    """'SemiBold' -> (600, False); 'Bold Italic' -> (700, True); '600' -> (600, False); '400 Italic' -> (400, True);
+    unknown names -> (None, italic). An optical-size or
     cut prefix is skipped (defect 5): '9pt Bold', 'Display SemiBold', 'Caption Regular', 'Text Medium' read as the
     weight; a prefix alone ('Display') stays unknown."""
     n = re.sub(r"^\s*(?:\d+(?:\.\d+)?\s*pt|display|caption|text|small|subhead|headline|micro|poster|banner|deck|"
                r"fine|title)\b[\s_-]*", "", (name or ""), flags=re.I)
     if not n.strip() and (name or "").strip():
         return None, False
+    num = re.fullmatch(r"\s*(\d{1,4})\s*(italic|oblique)?\s*", n, flags=re.I)
+    if num:   # a numeric style name is the weight itself (TWK Lausanne Pan: "400", "600 Italic"), never Regular
+        w = int(num.group(1))
+        return (w if 1 <= w <= 1000 else None), bool(num.group(2))
     s = re.sub(r"[^a-z]", "", n.lower())
     italic = "italic" in s or "oblique" in s
     s = s.replace("italic", "").replace("oblique", "")
@@ -784,13 +800,15 @@ def inspect_text(result, verbose=False):
 # ---------------------------------------------------------------------------------------------------------------
 
 def styles_from_probe(probe):
-    """{family: [style names]} from a probe result ([{family, styles, near}], or {"result": [...]}) or from a dict
-    that already has that shape. A family whose list the probe cut (cut: true) is left out: an incomplete list would
+    """{family: [style names]} from a probe result ([{family, styles, near}], or {"result": [...]}), from a dict
+    that already has that shape, or from probe-read's --fonts-out file ({"figmaStyles": {family: [styles]}}). A family whose list the probe cut (cut: true) is left out: an incomplete list would
     snap a role's weight to the wrong style, so it counts as unknown (defect 5)."""
     if not probe:
         return {}
     if isinstance(probe, dict) and isinstance(probe.get("result"), list):
         probe = probe["result"]
+    if isinstance(probe, dict) and isinstance(probe.get("figmaStyles"), dict):
+        probe = probe["figmaStyles"]      # the --fonts-out file of cw_figma.py probe-read
     if isinstance(probe, dict):
         return {str(k): [s for s in v if isinstance(s, str)] for k, v in probe.items() if isinstance(v, list)}
     if isinstance(probe, list):
@@ -1072,7 +1090,7 @@ def _apply_overrides(a, sizes, lhs_fixed, weights, steps):
                 continue
             modes = [mode] if mode else MODES
             if g == "font-weight":
-                if len(parts) != 2 or parts[1] not in ROLES:
+                if len(parts) != 2 or parts[1] not in project_roles(bool(a["fonts"]["roles"].get("mono"))):
                     reject("unknown role token")
                     continue
                 if mode:
@@ -1086,7 +1104,7 @@ def _apply_overrides(a, sizes, lhs_fixed, weights, steps):
                 weight_roles.add(parts[1])
                 applied.append({"index": i, "token": tok, "mode": None, "value": v})
                 continue
-            if len(parts) != 3 or parts[1] not in ROLES or parts[2] not in SIZES[parts[1]]:
+            if len(parts) != 3 or parts[1] not in project_roles(bool(a["fonts"]["roles"].get("mono"))) or parts[2] not in SIZES[parts[1]]:
                 reject("unknown role token")
                 continue
             key = (parts[1], parts[2])
@@ -1305,8 +1323,10 @@ def derive(answers, context=None):
     # 1. families, roles, stand-ins (D17, D28) -------------------------------------------------------------------
     role_fam = _role_families(a)
     no_mono = not a["fonts"]["roles"].get("mono")
+    act_roles = project_roles(not no_mono)        # five roles without a monospace family, six with one
+    act_styles = project_styles(not no_mono)
     order, roles_of, entry_of = [], {}, {}
-    for r in ROLES:
+    for r in act_roles:
         f = role_fam[r]["family"]
         if f not in roles_of:
             order.append(f)
@@ -1319,7 +1339,7 @@ def derive(answers, context=None):
     if unused:
         warnings.append("listed but used by no role: %s" % ", ".join(unused))
 
-    base_w = {r: WEIGHT_STANDARD[r] + WEIGHT_NOTCH[weight_option] for r in ROLES}
+    base_w = {r: WEIGHT_STANDARD[r] + WEIGHT_NOTCH[weight_option] for r in act_roles}
     sizes = {}
     k = DISPLAY_SCALES[topt["displayScale"]]
     h2 = band_sizes(DESKTOP[("heading", "2xl")])
@@ -1383,7 +1403,7 @@ def derive(answers, context=None):
 
     # 2. weights: snap to what the face offers (an explicit override is kept and flagged) -------------------------
     weight_notes = []
-    for r in ROLES:
+    for r in act_roles:
         fd = fams[role_fam[r]["family"]]
         w = weights[r]
         if r in weight_roles:
@@ -1410,10 +1430,10 @@ def derive(answers, context=None):
 
     # 3. line heights and tracking -------------------------------------------------------------------------------
     lhs = {key: {m: lh_fixed.get((key, m), line_height(key[0], sizes[key][m])) for m in MODES} for key in sizes}
-    role_class = {r: fams[role_fam[r]["family"]]["class"] for r in ROLES}
+    role_class = {r: fams[role_fam[r]["family"]]["class"] for r in act_roles}
     assign = {}
     shifts = {}
-    for st in STYLE_NAMES:
+    for st in act_styles:
         role = style_parts(st)[0]
         base = TRACKING_BASE.get(st, "wide" if role == "overline" else "normal")
         if base in TIGHT_LADDER:
@@ -1508,7 +1528,7 @@ def derive(answers, context=None):
                                          C.fragment("raw_line_height")), {"Value": h}))
     for n in used_steps:
         p = steps[n]
-        users = [s for s in STYLE_NAMES if assign[s] == n]
+        users = [s for s in act_styles if assign[s] == n]
         prims.append(_variable("letter-spacing/" + n, "FLOAT", "primitives", [],
                                C.compose("%s of the font size = %s" % (C.percent_text(p), C.em_from_percent(p)),
                                          tracking_styles_text(users), C.fragment("letter_spacing_ref")),
@@ -1516,7 +1536,7 @@ def derive(answers, context=None):
 
     # 6. Responsive role tokens ----------------------------------------------------------------------------------
     resp = []
-    for r in ROLES:
+    for r in act_roles:
         fd = fams[role_fam[r]["family"]]
         al = C.alias("Primitives", "font-family/" + fd["name"])
         extra = []
@@ -1524,21 +1544,19 @@ def derive(answers, context=None):
             head = "%s on every breakpoint, standing in for %s" % (fd["figma"], fd["family"])
         else:
             head = "%s on every breakpoint" % fd["figma"]
-        if r == "mono" and no_mono:
-            extra.append("The project has no monospace face, so this role uses the primary typeface.")
         if fd["name"] == r:
             extra.append("The role and the primitive share one CSS variable, --font-%s." % r)
         resp.append(_variable("font-family/" + r, "STRING", "responsive", GROUP_SCOPES["font-family"],
                               C.compose(ctx["purposes"][r], head, *extra, hint_classes="font-" + r),
                               {m: dict(al) for m in MODES}))
-    for r in ROLES:
+    for r in act_roles:
         w = weights[r]
         al = C.alias("Primitives", "font-weight/" + WEIGHT_NAMES[w])
         resp.append(_variable("font-weight/" + r, "FLOAT", "responsive", GROUP_SCOPES["font-weight"],
                               C.compose("Weight of the %s styles: %s" % (r, C.fmt(w)),
                                         C.fragment("weight_companion", role=r)),
                               {m: dict(al) for m in MODES}))
-    for r in ROLES:
+    for r in act_roles:
         for s in SIZES[r]:
             v = sizes[(r, s)]
             key = "%s-%s" % (r, s)
@@ -1546,7 +1564,7 @@ def derive(answers, context=None):
                                   C.compose("Font size", C.per_mode_text(v), floor_text(v, floor),
                                             hint_classes="text-" + key),
                                   {m: C.alias("Primitives", "font-size/" + C.px_segment(v[m])) for m in MODES}))
-    for r in ROLES:
+    for r in act_roles:
         for s in SIZES[r]:
             v, sz = lhs[(r, s)], sizes[(r, s)]
             key = "%s-%s" % (r, s)
@@ -1558,7 +1576,7 @@ def derive(answers, context=None):
 
     # 7. text styles (F-20, F-21) --------------------------------------------------------------------------------
     styles, rows = [], []
-    for st in STYLE_NAMES:
+    for st in act_styles:
         r, s = style_parts(st)
         fd = fams[role_fam[r]["family"]]
         sz, lh, w = sizes[(r, s)], lhs[(r, s)], weights[r]
@@ -1632,7 +1650,7 @@ def derive(answers, context=None):
                             "doldurulmalı." % f)
         fam_report.append(fr)
     if no_mono:
-        notes_tr.append("Projede monospace font yok; mono rolü %s ailesini kullanıyor." % role_fam["mono"]["family"])
+        notes_tr.append("Projede monospace font yok; mono rolü, Mono stilleri ve mono token'ları kurulmaz.")
 
     opsz_note = opsz_tr = None
     if css_none:
@@ -1691,7 +1709,7 @@ def derive(answers, context=None):
         "roles": {r: {"family": role_fam[r]["family"], "figmaFamily": fams[role_fam[r]["family"]]["figma"],
                       "primitive": "font-family/" + fams[role_fam[r]["family"]]["name"], "weight": weights[r],
                       "fontStyle": _font_style(fams[role_fam[r]["family"]]["figma"], weights[r], ctx)}
-                  for r in ROLES},
+                  for r in act_roles},
         "noMonoFace": no_mono,
         "weights": {"option": weight_option, "roles": dict(weights), "snapped": weight_notes},
         "tracking": {"steps": {n: steps[n] for n in used_steps}, "assignment": assign},
@@ -1711,7 +1729,7 @@ def derive(answers, context=None):
     }
     part = {"variables": {"primitives": prims, "theme": [], "responsive": resp, "component": []},
             "textStyles": styles, "effectStyles": [], "gridStyles": [], "report": report}
-    problems = check_part(part, exempt={("line-height/%s/%s" % key, m) for key, m in lh_fixed})
+    problems = check_part(part, exempt={("line-height/%s/%s" % key, m) for key, m in lh_fixed}, mono=not no_mono)
     if floor and "belowPx" in floor and not floor_rep["invariant"]["ok"]:
         # D30: the house floor promises no text below the floor and no smaller size rendering larger
         problems += ["D30 " + p for p in floor_rep["invariant"]["problems"]]
@@ -1748,17 +1766,23 @@ USAGE_WORDS = {"eyebrows": r"\beyebrows?\b", "tags": r"\btags?\b", "index number
                "annotations": r"\bannotations?\b"}
 
 
-def check_part(obj, exempt=()):
+def check_part(obj, exempt=(), mono=None):
     """[problem] for the type part of a Part or a model: role completeness (T-C01), bindings (T-C02), style statics
     (T-C03), alias discipline and use (T-C04), the line-height rules, the 4px grid and the no-increase rule (T-C05,
     F-27), tracking lists (T-C06), description lint and the floor sentence (T-C07, T-C08), WEB syntax and shared CSS
     names (T-C09), scopes (T-C10), usage words (T-C16), stale hints (T-C17) and the house order (D31).
-    exempt: (line-height token, mode) pairs a designer override set, which the line-height rule does not judge."""
+    exempt: (line-height token, mode) pairs a designer override set, which the line-height rule does not judge.
+    mono: True or False when the caller knows whether the project has a monospace family; None reads it from the
+    part (any mono token or Mono style). The mono role is all or nothing: six roles and 21 styles, or five and 19."""
     exempt = set(exempt)
     prim, resp, styles, floor, is_model = _type_view(obj)
     P = {v["name"]: v for v in prim}
     R = {v["name"]: v for v in resp}
     out = []
+    if mono is None:
+        mono = any(n.split("/")[1:2] == ["mono"] and n.split("/")[0] in ROLE_GROUPS for n in R) or \
+            any(st["name"].startswith("Mono/") for st in styles)
+    roles, style_names = project_roles(mono), project_styles(mono)
 
     def val(name, mode):
         v = R.get(name)
@@ -1773,18 +1797,19 @@ def check_part(obj, exempt=()):
         return x
 
     # T-C01 role completeness, no orphans
-    for r in ROLES:
+    for r in roles:
         for g in ("font-family", "font-weight"):
             if "%s/%s" % (g, r) not in R:
                 out.append("T-C01 missing Responsive %s/%s" % (g, r))
-    want = {"%s/%s" % (r, s) for r in ROLES for s in SIZES[r]}
+    want = {"%s/%s" % (r, s) for r in roles for s in SIZES[r]}
     for g in ("font-size", "line-height"):
         have = {n[len(g) + 1:] for n in R if n.startswith(g + "/")}
         out += ["T-C01 missing Responsive %s/%s" % (g, x) for x in sorted(want - have)]
         out += ["T-C01 orphan Responsive %s/%s" % (g, x) for x in sorted(have - want)]
     names = [s["name"] for s in styles]
-    if sorted(names) != sorted(STYLE_NAMES):
-        out.append("T-C01 text styles %s, want the 21 house styles" % sorted(set(names) ^ set(STYLE_NAMES)))
+    if sorted(names) != sorted(style_names):
+        out.append("T-C01 text styles %s, want the %d house styles" % (sorted(set(names) ^ set(style_names)),
+                                                                             len(style_names)))
     # T-C02 bindings, T-C03 statics
     tracking_vals = {}
     for v in prim:
@@ -1792,7 +1817,7 @@ def check_part(obj, exempt=()):
             tracking_vals.setdefault(v["values"].get("Value"), []).append(v["name"])
     used_tracking = set()
     for s in styles:
-        if s["name"] not in STYLE_NAMES:
+        if s["name"] not in style_names:
             continue
         r, z = style_parts(s["name"])
         b = {"fontSize": "Responsive:font-size/%s/%s" % (r, z), "fontFamily": "Responsive:font-family/" + r,
@@ -1838,7 +1863,7 @@ def check_part(obj, exempt=()):
             out.append("T-C04 primitive %s is not used by any role token" % n)
         if n.startswith("letter-spacing/") and n not in used_tracking:
             out.append("T-C04 letter-spacing primitive %s matches no text style" % n)
-    for r in ROLES:
+    for r in roles:
         for m in MODES:
             prev = None
             for z in SIZES[r]:
@@ -1887,7 +1912,7 @@ def check_part(obj, exempt=()):
             if has != bool(floor_text(vals, floor)):
                 out.append("T-C07 %s: the floor sentence %s" % (name, "is missing" if not has else "does not apply"))
     # T-C09 shared CSS names: a role and a primitive of the same name share --font-NAME, and both say so (F-12)
-    for r in ROLES:
+    for r in roles:
         pn = "font-family/" + r
         if pn not in P or pn not in R:
             continue
@@ -1899,15 +1924,15 @@ def check_part(obj, exempt=()):
                 "The role and the primitive share one CSS variable, --font-%s." % r not in R[pn]["description"]:
             out.append("T-C09 font-family/%s: both descriptions must state the shared CSS variable" % r)
     # T-C16 usage words; T-C17 stale hints
-    texts = {r: [] for r in ROLES}
+    texts = {r: [] for r in roles}
     for name, v in R.items():
         if name.startswith("font-family/") and name.split("/")[1] in texts:
             texts[name.split("/")[1]].append(v["description"].split("Tailwind:")[0])
     for st in styles:
-        if st["name"] in STYLE_NAMES:
+        if st["name"] in style_names:
             texts[style_parts(st["name"])[0]].append(st["description"].split("Tailwind:")[0])
     for word, pat in USAGE_WORDS.items():
-        claims = [r for r in ROLES if any(re.search(pat, t, re.I) for t in texts[r])]
+        claims = [r for r in roles if any(re.search(pat, t, re.I) for t in texts[r])]
         if len(claims) > 1:
             out.append("T-C16 %s is claimed by %s; one role only" % (word, " and ".join(claims)))
     for v in prim:
@@ -1919,8 +1944,8 @@ def check_part(obj, exempt=()):
     if not is_model:
         out += ["order: primitives: " + p for p in C.house_order_problems("primitives", prim)]
         out += ["order: responsive: " + p for p in C.house_order_problems("responsive", resp)]
-        if [s["name"] for s in styles] != STYLE_NAMES:
-            out.append("order: text styles must run Display/XL to Mono/SM")
+        if [s["name"] for s in styles] != style_names:
+            out.append("order: text styles must run %s to %s" % (style_names[0], style_names[-1]))
     return out
 
 
@@ -1967,8 +1992,8 @@ def scale_markdown(rows, lang="tr"):
 
 def probe_js(families):
     """use_figma code (read-only) that returns [{family, count, styles, near}] for each family: how many styles
-    Figma lists, the upright normal-width ones by name (at most 16: the weights the roles can use), and near
-    matches that differ only in case or spaces. The return stays under about 3 KB for 12 families."""
+    Figma lists, the upright normal-width ones by name (at most 40, so a family with twenty weights is not cut), and near
+    matches that differ only in case or spaces. The return stays under about 3 KB for 12 ordinary families."""
     fams = sorted({f for f in families if f})
     if not fams:
         raise CwError("probe-js needs at least one family")
@@ -1986,7 +2011,7 @@ def probe_js(families):
             "return want.map(f => {\n"
             "  const all_styles = all.filter(x => x.fontName.family === f).map(x => x.fontName.style);\n"
             "  const up = all_styles.filter(s => !skip.test(s));\n"
-            "  const styles = up.filter(s => plain.test(s)).concat(up.filter(s => !plain.test(s))).slice(0, 16);\n"
+            "  const styles = up.filter(s => plain.test(s)).concat(up.filter(s => !plain.test(s))).slice(0, 40);\n"
             "  const near = all_styles.length ? [] : [...new Set(all.filter(x => key(x.fontName.family) === key(f))\n"
             "    .map(x => x.fontName.family))].slice(0, 3);\n"
             "  const r = { family: f, count: all_styles.length, styles, near };\n"
@@ -2273,6 +2298,11 @@ def selftest():
        "In code it never renders below 11px: max(0.875rem, 11px). The floor applies on Mobile.",
        "floor sentence per mode")
     eq(weight_of_style("Semi Bold Italic"), (600, True), "style weight")
+    eq(weight_of_style("600"), (600, False), "numeric style name")
+    eq(styles_from_probe({"figmaStyles": {"Numeric Sans": ["400", "600"]}}), {"Numeric Sans": ["400", "600"]},
+       "the fonts-out file of probe-read is a probe result")
+    eq(weight_of_style("400 Italic"), (400, True), "numeric italic style name")
+    eq(weight_of_style("9pt Bold"), (700, False), "optical-size prefix is not a numeric name")
     th = floor_thresholds(12, C.CLIENT01_SMALL_TEXT_FLOOR)
     eq((th["mobileBelowWidth"], th["tabletBelowWidth"], th["desktopBelowWidth"], th["desktopBelowHeight"]),
        (357.5, None, 1320.0, 586.7), "floor thresholds (P-15)")
@@ -2280,7 +2310,15 @@ def selftest():
     eq(test_word("AN ICON. REASSEMBLED."), "REASSEMBLED.", "test word (P-13)")
     try:
         part = derive({"format": C.ANSWERS_FORMAT, "project": {"name": "Selftest"}})
-        eq(part["report"]["counts"], {"primitives": 45, "responsive": 54, "textStyles": 21}, "default counts")
+        eq(part["report"]["counts"], {"primitives": 44, "responsive": 48, "textStyles": 19},
+           "default counts (one family: five roles, 19 styles, no mono tokens)")
+        eq([v["name"] for v in part["variables"]["responsive"] if "/mono" in v["name"]] +
+           [st["name"] for st in part["textStyles"] if st["name"].startswith("Mono/")], [], "no mono role by default")
+        pair = derive({"format": C.ANSWERS_FORMAT, "project": {"name": "Selftest"},
+                       "fonts": json.loads(json.dumps(C.CLIENT01_FONTS))})
+        eq(pair["report"]["counts"], {"primitives": 45, "responsive": 54, "textStyles": 21}, "Client-01 pair counts")
+        if not pair["report"]["checks"]["ok"]:
+            fails.append("Client-01 pair derive checks: %s" % pair["report"]["checks"]["problems"][:3])
         if not part["report"]["checks"]["ok"]:
             fails.append("default derive checks: %s" % part["report"]["checks"]["problems"][:3])
     except CwError as e:
@@ -2332,7 +2370,7 @@ def _summary(part, verbose=False):
                                                      ", %s, %s" % (s["character"], s["basis"]) if s.get("character")
                                                      else ""))
     w = rep["weights"]
-    lines.append("weights (%s): %s" % (w["option"], " · ".join("%s %d" % (r, w["roles"][r]) for r in ROLES)))
+    lines.append("weights (%s): %s" % (w["option"], " · ".join("%s %d" % (r, w["roles"][r]) for r in ROLES if r in w["roles"])))
     for sn in w["snapped"]:
         lines.append("  snapped %s: %d -> %d (%s)" % (sn["role"], sn["wanted"], sn["used"], sn["family"]))
     dx = rep["scale"][0]["size"]

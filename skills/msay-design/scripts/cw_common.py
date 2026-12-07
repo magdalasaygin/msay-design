@@ -30,7 +30,7 @@ import unicodedata
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 GENERATOR = "msay-design/" + VERSION
 ANSWERS_FORMAT = "msay-answers/1"
 MODEL_FORMAT = "msay-tokens/1"
@@ -1056,10 +1056,12 @@ DEFAULT_ANSWERS = {
     "format": ANSWERS_FORMAT,
     "project": {"name": "Untitled", "slug": None, "figma": {"mode": "new", "fileKey": None, "planKey": None,
                                                              "fileName": None}},
-    "fonts": {   # Client-01's pair (anchor). The interview always asks for fonts; these fill a skipped answer only.
+    "fonts": {   # The agency default family. The interview always asks for fonts; this fills a skipped answer only.
+        # The owner's decision of 2026-12-07: one family, Google Sans Flex, for every role. A monospace family is
+        # never added by default: it joins only when the designer names one (Client-01's own pair, with Google Sans
+        # Code, is CLIENT01_FONTS below).
         "families": [
             dict(DEFAULT_FAMILY, family="Google Sans Flex", **{"class": "sans", "availableInFigma": True}),
-            dict(DEFAULT_FAMILY, family="Google Sans Code", **{"class": "mono", "availableInFigma": True}),
         ],
         "roles": {"display": None, "heading": None, "body": None, "label": None, "overline": None, "mono": None},
     },
@@ -1082,6 +1084,13 @@ DEFAULT_ANSWERS = {
     "layout": {"referenceWidths": dict(REFERENCE_WIDTHS)},
     "deferred": ["motion", "z-index"],
     "overrides": [],
+}
+
+CLIENT01_FONTS = {   # Client-01's own pair: the anchor project names its monospace family, the agency default has none
+    "families": [
+        dict(DEFAULT_FAMILY, family="Google Sans Flex", **{"class": "sans", "availableInFigma": True}),
+        dict(DEFAULT_FAMILY, family="Google Sans Code", **{"class": "mono", "availableInFigma": True}),
+    ],
 }
 
 ANCHOR = {   # Client-01's answer on each option scale (BLUEPRINT 3.1 anchor rule)
@@ -1109,13 +1118,14 @@ def apply_defaults(answers):
     Derived defaults: project.slug from the name, project.figma.fileName '<name> — Foundations' (a new file only),
     font roles from the families (first non-mono family for display, heading, body and label; the first mono for mono,
     unless roles.mono is given as null; overline 'mono' when a mono family is set, else 'body'), colour
-    exact = true for HEX and RGB, hex in upper case. An empty or missing family list takes Client-01's pair.
+    exact = true for HEX and RGB, hex in upper case. An empty or missing family list takes the agency default family
+    (Google Sans Flex alone, no monospace family).
     layout.pageMargin is never filled: without an answer the density sets the page margins (cw_layout.parameters)."""
     a = copy.deepcopy(answers or {})
     given_roles = dict(((a.get("fonts") or {}).get("roles")) or {})
     fam_given = bool(((a.get("fonts") or {}).get("families")))
     if a.get("fonts") and not fam_given:
-        a["fonts"].pop("families", None)                  # [] means "not answered": take the default pair
+        a["fonts"].pop("families", None)                  # [] means "not answered": take the default family
     used = []
     _fill(a, DEFAULT_ANSWERS, "", used)
     used = [u for u in used if not u.startswith("fonts.roles")]   # the derived roles are listed one by one below
@@ -1828,7 +1838,12 @@ def selftest():
     # defaults and answers
     full, used = apply_defaults({"format": ANSWERS_FORMAT, "project": {"name": "Kavruk"}})
     eq(full["project"]["slug"], "kavruk", "default slug")
-    eq(full["fonts"]["roles"]["overline"], "mono", "default overline")
+    eq([f["family"] for f in full["fonts"]["families"]], ["Google Sans Flex"], "default family: one, no mono")
+    eq((full["fonts"]["roles"]["mono"], full["fonts"]["roles"]["overline"]), (None, "body"), "default mono and overline")
+    pair, _ = apply_defaults({"format": ANSWERS_FORMAT, "project": {"name": "Kavruk"},
+                              "fonts": copy.deepcopy(CLIENT01_FONTS)})
+    eq((pair["fonts"]["roles"]["mono"], pair["fonts"]["roles"]["overline"]), ("Google Sans Code", "mono"),
+       "Client-01 pair: mono and overline")
     eq(full["shape"], {"corner": "round", "control": "pill"}, "anchor shape")
     eq("weight" in used and "project.slug" in used, True, "used list")
     eq(validate_answers(full), [], "defaults validate")
