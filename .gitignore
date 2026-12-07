@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Operating system and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local settings and secrets
+.claude/settings.local.json
+.env
+.env.*
+
+# Packaged skill for Claude Desktop and claude.ai: attach it to a release, do not commit it
+/dist/
+*.skill
+*.zip
+
+# Outputs, if the skill is run inside this repository
+/design-system/
+
+# Optional Tailwind compile check
+node_modules/

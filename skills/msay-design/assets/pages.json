@@ -1,0 +1,95 @@
+{
+  "format": "msay-pages/1",
+  "source": "The Client-01 page panel, names copied exactly from the live file (figma.root.children order, 2026-12-04). figma.md 1.1; D1.",
+  "canvas": "#111111",
+  "rules": [
+    "Create the pages in this order with these exact names; the three pages named --- are separators.",
+    "Set the canvas background of each of these 16 pages to #111111 (opacity 1), the three --- separators included: a page divider takes a background and keeps it. In an existing file the designer’s own pages keep their canvas.",
+    "In a new file, rename the default page to the first page; leave no empty extra page.",
+    "In an existing file, add only the missing pages, in this order, and never delete or rename the designer’s own pages.",
+    "v1 builds no documentation boards: the Overview page exists and stays empty (D19)."
+  ],
+  "pages": [
+    {
+      "name": "🖼️ Cover",
+      "separator": false,
+      "codepoints": "1F5BC FE0F 20 43 6F 76 65 72",
+      "purpose": "The file cover; the designer adds the cover frame."
+    },
+    {
+      "name": "👀 Overview",
+      "separator": false,
+      "codepoints": "1F440 20 4F 76 65 72 76 69 65 77",
+      "purpose": "Documentation of the system; stays empty in v1 (D19)."
+    },
+    {
+      "name": "📈 Metrics",
+      "separator": false,
+      "codepoints": "1F4C8 20 4D 65 74 72 69 63 73",
+      "purpose": "Usage and adoption notes."
+    },
+    {"name": "---", "separator": true, "codepoints": "2D 2D 2D"},
+    {
+      "name": "✅ Screens",
+      "separator": false,
+      "codepoints": "2705 20 53 63 72 65 65 6E 73",
+      "purpose": "Approved screens."
+    },
+    {
+      "name": "✅ Components",
+      "separator": false,
+      "codepoints": "2705 20 43 6F 6D 70 6F 6E 65 6E 74 73",
+      "purpose": "Approved components; the designer builds them on these foundations."
+    },
+    {
+      "name": "✅ Prototype",
+      "separator": false,
+      "codepoints": "2705 20 50 72 6F 74 6F 74 79 70 65",
+      "purpose": "Approved prototype flows."
+    },
+    {
+      "name": "✅ Motion",
+      "separator": false,
+      "codepoints": "2705 20 4D 6F 74 69 6F 6E",
+      "purpose": "Approved motion studies."
+    },
+    {"name": "---", "separator": true, "codepoints": "2D 2D 2D"},
+    {
+      "name": "🔨 Iterations",
+      "separator": false,
+      "codepoints": "1F528 20 49 74 65 72 61 74 69 6F 6E 73",
+      "purpose": "Work in progress and alternatives."
+    },
+    {
+      "name": "➡️ Flows",
+      "separator": false,
+      "codepoints": "27A1 FE0F 20 46 6C 6F 77 73",
+      "purpose": "User flows."
+    },
+    {
+      "name": "🔍 Research",
+      "separator": false,
+      "codepoints": "1F50D 20 52 65 73 65 61 72 63 68",
+      "purpose": "Research material."
+    },
+    {"name": "---", "separator": true, "codepoints": "2D 2D 2D"},
+    {
+      "name": "🏀 Playground",
+      "separator": false,
+      "codepoints": "1F3C0 20 50 6C 61 79 67 72 6F 75 6E 64",
+      "purpose": "Free exploration."
+    },
+    {
+      "name": "👀 Inspiration",
+      "separator": false,
+      "codepoints": "1F440 20 49 6E 73 70 69 72 61 74 69 6F 6E",
+      "purpose": "References and moodboards."
+    },
+    {
+      "name": "❌ Archived",
+      "separator": false,
+      "codepoints": "274C 20 41 72 63 68 69 76 65 64",
+      "purpose": "Retired work, kept for the record."
+    }
+  ]
+}

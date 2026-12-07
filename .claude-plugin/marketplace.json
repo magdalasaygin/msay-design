@@ -1,0 +1,33 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "msay",
+  "description": "MSAY plugins for Claude Code.",
+  "owner": {
+    "name": "MSAY"
+  },
+  "metadata": {
+    "description": "MSAY plugins for Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "msay-design",
+      "source": "./",
+      "description": "MSAY's design-system foundation skill: a Turkish interview, then Figma variables, styles and the agency's named pages built the same way in every project, verified, with a Tailwind CSS v4 theme and a Turkish report.",
+      "version": "0.1.0",
+      "author": {
+        "name": "MSAY"
+      },
+      "category": "design",
+      "keywords": [
+        "design-system",
+        "figma",
+        "figma-variables",
+        "design-tokens",
+        "tailwind",
+        "foundation",
+        "msay"
+      ]
+    }
+  ]
+}

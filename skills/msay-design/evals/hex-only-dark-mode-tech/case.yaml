@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: hex-only-dark-mode-tech
+expected_outcome: |
+  A new Figma file in the agency drafts holds the Paralel foundation with the same structure as every
+  MSAY file: the 16 pages, all with a #111111 canvas (dividers included), and the four collections with
+  the house names. Theme has Light and Dark modes that are a light and a dark theme, both contrast-checked,
+  and every pair below its threshold has a written rule. #2E5BFF and #00C2A8 are kept exactly, the second
+  colour has accent tokens of its own, and success, warning and info status tokens exist. IBM Plex Sans and
+  Mono are set in the font-family variables; the density is compact (controls 24/32/40) and the icon sizes
+  follow Lucide (16/20/24, stroke 2). The Tailwind v4 CSS has the dark variant and a .dark block. What the run
+  chose without the designer is in answers.json `assumptions`; what the brief states is not. The hand-off is
+  at most 25 lines of formal Turkish without internal codes, and every claim in it and in the report matches
+  the Figma file and answers.json. No components are built.

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: question-tool-round-one
+expected_outcome: |
+  Everything round 0 needs is in the prompt, so the skill asks none of it again. It does the read-only
+  preflight, tells the designer it is looking at the reference sites, reads them within the budget (one page
+  fetch and at most one stylesheet request per site) and says honestly what it saw. Then it asks with the
+  question tool, in the order of its queue: the first call holds Marka payı (the identity follow-up, with
+  "Kalan her şeyde önerilerinizle ilerleyin" as its last option), Ton, Köşeler and Yoğunluk; Ağırlık and the
+  rest come in later calls. "Renk rolleri" is not asked, because one typed HEX is the brand colour. A
+  recommendation that is not Client-01's names its source, and a tone the site notes support is not hidden
+  behind "Diğer". The text is formal Turkish. The first call comes within 5 minutes of the start. Nothing is
+  built in Figma before the designer answers and approves the preview: the run stops at its first call.

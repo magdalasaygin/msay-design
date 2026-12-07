@@ -1,0 +1,122 @@
+{
+  "format": "msay-answers/1",
+  "project": {
+    "name": "Kavruk",
+    "slug": "kavruk",
+    "figma": {"mode": "new", "fileKey": null, "planKey": null, "fileName": "Kavruk — Foundations"}
+  },
+  "fonts": {
+    "families": [
+      {
+        "family": "Fraunces",
+        "class": "serif",
+        "source": "figma",
+        "file": null,
+        "axes": {
+          "opsz": {"min": 9, "max": 144, "inFigma": null},
+          "wght": {"min": 100, "max": 900, "inFigma": null}
+        },
+        "weights": [],
+        "availableInFigma": true,
+        "standIn": null,
+        "webLicense": "yes"
+      },
+      {
+        "family": "Kavruk Sans",
+        "class": "sans",
+        "source": "file",
+        "file": null,
+        "axes": {},
+        "weights": [300, 400, 500],
+        "availableInFigma": false,
+        "standIn": "Inter",
+        "webLicense": "unknown"
+      }
+    ],
+    "roles": {
+      "display": "Fraunces",
+      "heading": "Fraunces",
+      "body": "Kavruk Sans",
+      "label": "Kavruk Sans",
+      "overline": "body",
+      "mono": null
+    }
+  },
+  "brand": {
+    "document": {"path": "kavruk-kurumsal-kimlik.pdf", "pages": "2-3"},
+    "colors": [
+      {
+        "name": "Kavruk Turuncusu",
+        "nameEn": "Kavruk Orange",
+        "hex": "#C8552D",
+        "from": "HEX",
+        "original": "#C8552D",
+        "exact": true,
+        "role": "brand",
+        "confirmed": true
+      },
+      {
+        "name": "Kavruk Kahvesi",
+        "nameEn": "Kavruk Brown",
+        "hex": "#4F2D1F",
+        "from": "HEX",
+        "original": "#4F2D1F",
+        "exact": true,
+        "role": "ink",
+        "confirmed": true
+      },
+      {
+        "name": "Krem",
+        "nameEn": "Kavruk Cream",
+        "hex": "#FAF3E6",
+        "from": "HEX",
+        "original": "#FAF3E6",
+        "exact": true,
+        "role": "paper",
+        "confirmed": true
+      },
+      {
+        "name": "Yaprak Yeşili",
+        "nameEn": "Leaf Green",
+        "hex": null,
+        "from": "CMYK",
+        "original": "CMYK 70/20/95/10",
+        "exact": false,
+        "role": "print-only",
+        "confirmed": true
+      }
+    ],
+    "accentShare": "rare"
+  },
+  "neutral": "auto",
+  "actions": {"primary": "ink"},
+  "links": "ink",
+  "direction": {
+    "tone": "editorial",
+    "references": [
+      {
+        "url": "https://example.com/editorial-magazine",
+        "signals": {"tone": "editorial", "corner": "soft", "control": "rounded", "density": "balanced",
+                    "weight": "standard", "neutral": "warm"}
+      },
+      {
+        "url": "https://example.org/craft-roastery",
+        "signals": {"tone": "warm", "corner": "soft", "control": "rounded", "density": "balanced",
+                    "weight": null, "neutral": "warm"}
+      }
+    ],
+    "keywords": ["warm", "editorial", "crafted"]
+  },
+  "shape": {"corner": "soft", "control": "rounded"},
+  "density": "balanced",
+  "weight": "standard",
+  "icons": {"library": "phosphor", "style": "regular", "strokeWidth": 1.5},
+  "theme": {"dark": false},
+  "contrast": {"target": "AA"},
+  "status": {"set": "danger"},
+  "layout": {
+    "referenceWidths": {"Desktop": 1440, "Tablet": 768, "Mobile": 390}
+  },
+  "deferred": ["motion", "z-index"],
+  "overrides": []
+}

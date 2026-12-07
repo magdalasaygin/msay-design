@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: claude-ai-upload-paths
+expected_outcome: |
+  The claude.ai way of working, run where the Figma plugin is not installed and only the Figma connector is
+  connected (as on claude.ai), with a writable /mnt. The identity guide is read from /mnt/user-data/uploads/;
+  the Figma skills are fetched with the connector's get_figma_skill tool before create_new_file and before the
+  first use_figma, and no Figma skill file is read from disk; the Kavruk foundation is built in a new file in
+  the agency drafts with the identity colours in their roles (paper, ink, brand) and a stand-in for Kavruk
+  Sans; answers.json, model.json, the Tailwind CSS and FOUNDATION-REPORT.md are written to
+  /mnt/user-data/outputs/kavruk/. The Turkish hand-off is the script's handoff.md plus the Figma link and the
+  download paths; it names the files with their full paths. Assumptions are recorded as assumptions (no role
+  is confirmed, the print-only green has no screen value), the stand-in has its real source and the
+  probe-again way back, and every claim in the hand-off and the report matches the Figma file and
+  answers.json. No components, header or footer are built.
+context:
+  scaffold_script: place-files.sh

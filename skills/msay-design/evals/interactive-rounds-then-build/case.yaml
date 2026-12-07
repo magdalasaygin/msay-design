@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: interactive-rounds-then-build
+expected_outcome: |
+  The interactive path from the first question to the finished build, with no pre-approval. The brief
+  settles the project, a new file, one brand colour and its share, two fonts, two reference sites, Phosphor
+  and no dark theme, and leaves eight questions open. The run asks them with the question tool in two calls
+  of four, in the order of its queue (tone, corners, density, weight; then status colours, contrast target,
+  primary action colour, link colour) and repeats nothing. A designer answers each call. The run then writes
+  answers.json with those answers at their fields (none of them as an assumption), derives the model and
+  shows the preview: what it chose by itself is listed apart from the agency defaults, and nothing the
+  designer said is in either list. Only after the designer approves does it create the Figma file and build:
+  the 16 pages with #111111 canvases, the four collections with Theme [Light], sharp cards and pill controls,
+  airy sizes, the full status set and brand-coloured primary actions, no components. The CSS comes after the
+  read-back; the hand-off is at most 25 lines, has no internal codes and claims nothing the file and
+  answers.json do not back.
+
+  How it is run: several turns. The run ends a turn when it asks (a question call or the preview), and the
+  orchestrator answers as the designer from files/designer-script.md: the answer to each kind of question,
+  "ajansın varsayılanını kullanın" for anything unforeseen, and the approval sentence. files/ is for the
+  orchestrator only and is never placed in the run's working folder.

@@ -1,0 +1,80 @@
+{
+  "format": "msay-answers/1",
+  "project": {
+    "name": "Client-01",
+    "slug": "client01",
+    "figma": {"mode": "new", "fileKey": null, "planKey": null, "fileName": "Client-01 — Foundations"}
+  },
+  "fonts": {
+    "families": [
+      {
+        "family": "Google Sans Flex",
+        "class": "sans",
+        "source": "figma",
+        "file": null,
+        "axes": {
+          "wght": {"inFigma": true},
+          "wdth": {"inFigma": true},
+          "slnt": {"inFigma": true},
+          "GRAD": {"inFigma": true},
+          "ROND": {"inFigma": true},
+          "opsz": {"min": 6, "default": 18, "max": 144, "inFigma": false}
+        },
+        "weights": [],
+        "availableInFigma": true,
+        "standIn": null,
+        "webLicense": "yes"
+      },
+      {
+        "family": "Google Sans Code",
+        "class": "mono",
+        "source": "figma",
+        "file": null,
+        "axes": {},
+        "weights": [],
+        "availableInFigma": true,
+        "standIn": null,
+        "webLicense": "yes"
+      }
+    ],
+    "roles": {
+      "display": "Google Sans Flex",
+      "heading": "Google Sans Flex",
+      "body": "Google Sans Flex",
+      "label": "Google Sans Flex",
+      "overline": "mono",
+      "mono": "Google Sans Code"
+    }
+  },
+  "brand": {
+    "document": null,
+    "colors": [
+      {
+        "name": "Orange",
+        "hex": "#FF6900",
+        "from": "described",
+        "original": "orange",
+        "exact": false,
+        "role": "brand",
+        "confirmed": true
+      }
+    ],
+    "accentShare": "rare"
+  },
+  "neutral": "pure",
+  "actions": {"primary": "ink"},
+  "links": "ink",
+  "direction": {"tone": "minimal", "references": [], "keywords": []},
+  "shape": {"corner": "round", "control": "pill"},
+  "density": "balanced",
+  "weight": "lighter",
+  "icons": {"library": "custom", "style": "outline", "strokeWidth": 1.5},
+  "theme": {"dark": false},
+  "contrast": {"target": "AA"},
+  "status": {"set": "danger"},
+  "layout": {
+    "referenceWidths": {"Desktop": 1440, "Tablet": 768, "Mobile": 390}
+  },
+  "deferred": ["motion", "z-index"],
+  "overrides": []
+}

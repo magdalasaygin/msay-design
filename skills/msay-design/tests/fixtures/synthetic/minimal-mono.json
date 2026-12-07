@@ -1,0 +1,27 @@
+{
+  "format": "msay-answers/1",
+  "project": {"name": "Minimal Mono"},
+  "fonts": {
+    "families": [
+      {
+        "family": "Inter",
+        "class": "sans",
+        "source": "figma",
+        "axes": {
+          "wght": {"min": 100, "max": 900, "inFigma": null},
+          "opsz": {"min": 14, "max": 32, "inFigma": null}
+        },
+        "availableInFigma": true,
+        "webLicense": "yes"
+      }
+    ],
+    "roles": {"overline": "body", "mono": null}
+  },
+  "brand": {
+    "colors": [{"name": "Ink Black", "hex": "#111111", "from": "HEX", "role": "brand", "confirmed": true}]
+  },
+  "direction": {"tone": "minimal"},
+  "shape": {"control": "pill"},
+  "icons": {"library": "heroicons", "style": "outline", "strokeWidth": 1.5},
+  "contrast": {"target": "AAA"}
+}

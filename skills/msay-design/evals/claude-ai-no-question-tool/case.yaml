@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: claude-ai-no-question-tool
+expected_outcome: |
+  The claude.ai way of asking: there is no question tool and the designer has approved nothing in advance.
+  Round 0 is complete in the prompt (project, a new file, the brand colour, two fonts, two reference sites),
+  so the skill asks none of it again. After the read-only preflight and the reference sites it sends one
+  numbered chat message in formal Turkish with its whole queue: the brand share first, then tone, corners,
+  density, weight, icon library, dark theme, status colours, contrast target, primary action colour and link
+  colour. Every question lists all of its options with letters (no four-option limit), the recommended one
+  as a) and marked "(Önerilen)"; the tones are in the order of the evidence. The message says how to answer
+  with letters and that one phrase accepts every recommendation. Then the run waits: it builds nothing and
+  creates no Figma file.
+
+  How it is run: one turn, in the claude.ai emulation (no question tool, no Figma plugin, mapped /mnt).

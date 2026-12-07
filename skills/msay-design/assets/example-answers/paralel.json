@@ -1,0 +1,97 @@
+{
+  "format": "msay-answers/1",
+  "project": {
+    "name": "Paralel",
+    "slug": "paralel",
+    "figma": {"mode": "new", "fileKey": null, "planKey": null, "fileName": "Paralel — Foundations"}
+  },
+  "fonts": {
+    "families": [
+      {
+        "family": "IBM Plex Sans",
+        "class": "sans",
+        "source": "figma",
+        "file": null,
+        "axes": {},
+        "weights": [100, 200, 300, 400, 500, 600, 700],
+        "availableInFigma": true,
+        "standIn": null,
+        "webLicense": "yes"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "class": "mono",
+        "source": "figma",
+        "file": null,
+        "axes": {},
+        "weights": [100, 200, 300, 400, 500, 600, 700],
+        "availableInFigma": true,
+        "standIn": null,
+        "webLicense": "yes"
+      }
+    ],
+    "roles": {
+      "display": "IBM Plex Sans",
+      "heading": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "label": "IBM Plex Sans",
+      "overline": "mono",
+      "mono": "IBM Plex Mono"
+    }
+  },
+  "brand": {
+    "document": null,
+    "colors": [
+      {
+        "name": "Paralel Blue",
+        "hex": "#2E5BFF",
+        "from": "HEX",
+        "original": "#2E5BFF",
+        "exact": true,
+        "role": "brand",
+        "confirmed": true
+      },
+      {
+        "name": "Paralel Teal",
+        "hex": "#00C2A8",
+        "from": "HEX",
+        "original": "#00C2A8",
+        "exact": true,
+        "role": "accent",
+        "confirmed": true
+      }
+    ],
+    "accentShare": "moderate"
+  },
+  "neutral": "cool",
+  "actions": {"primary": "brand"},
+  "links": "brand",
+  "direction": {
+    "tone": "technical",
+    "references": [
+      {
+        "url": "https://example.com/analytics-dashboard",
+        "signals": {"tone": "technical", "corner": "sharp", "control": "square", "density": "compact",
+                    "weight": "standard", "neutral": "cool"}
+      },
+      {
+        "url": "https://example.org/developer-platform",
+        "signals": {"tone": "technical", "corner": "sharp", "control": "square", "density": "compact",
+                    "weight": "standard", "neutral": "pure"}
+      }
+    ],
+    "keywords": ["precise", "data", "calm"]
+  },
+  "shape": {"corner": "sharp", "control": "square"},
+  "density": "compact",
+  "weight": "standard",
+  "icons": {"library": "lucide", "style": "outline", "strokeWidth": 2},
+  "theme": {"dark": true},
+  "contrast": {"target": "AA"},
+  "status": {"set": "full"},
+  "layout": {
+    "referenceWidths": {"Desktop": 1440, "Tablet": 768, "Mobile": 390}
+  },
+  "deferred": ["motion", "z-index"],
+  "overrides": []
+}

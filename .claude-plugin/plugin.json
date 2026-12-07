@@ -1,0 +1,20 @@
+{
+  "name": "msay-design",
+  "version": "0.1.0",
+  "description": "MSAY's design-system foundation skill: a Turkish interview, then Figma variables, styles and the agency's named pages built the same way in every project, verified, with a Tailwind CSS v4 theme and a Turkish report.",
+  "author": {
+    "name": "MSAY"
+  },
+  "keywords": [
+    "design-system",
+    "figma",
+    "figma-variables",
+    "design-tokens",
+    "tailwind",
+    "foundation",
+    "msay"
+  ],
+  "homepage": "https://github.com/magdalasaygin/msay-design",
+  "repository": "https://github.com/magdalasaygin/msay-design",
+  "license": "MIT"
+}

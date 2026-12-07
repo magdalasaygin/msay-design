@@ -1,0 +1,3625 @@
+{
+  "format": "msay-tokens/1",
+  "source": "figma",
+  "project": {"name": "Client-01", "slug": "client01", "generator": "msay-design/0.1.0"},
+  "fonts": [
+    {
+      "family": "Google Sans Flex",
+      "class": "sans",
+      "source": "figma",
+      "availableInFigma": true,
+      "standIn": null,
+      "webLicense": "yes",
+      "roles": ["display", "heading", "body", "label"]
+    },
+    {
+      "family": "Google Sans Code",
+      "class": "mono",
+      "source": "figma",
+      "availableInFigma": true,
+      "standIn": null,
+      "webLicense": "yes",
+      "roles": ["overline", "mono"]
+    }
+  ],
+  "collections": [
+    {
+      "name": "Primitives",
+      "role": "primitives",
+      "modes": ["Value"],
+      "hiddenFromPublishing": false,
+      "variables": [
+        {
+          "name": "color/white",
+          "type": "COLOR",
+          "web": "var(--color-white)",
+          "scopes": [],
+          "description": "#FFFFFF. Used by surface/page, surface/raised, text/inverse, action/primary/fg, action/secondary/bg, field/bg.",
+          "values": {"Value": {"r": 1, "g": 1, "b": 1, "a": 1}},
+          "id": "VariableID:9:3"
+        },
+        {
+          "name": "color/black",
+          "type": "COLOR",
+          "web": "var(--color-black)",
+          "scopes": [],
+          "description": "#000000. Used by surface/inverse, text/primary, text/on-brand, text/link, border/contrast, icon/primary and 7 more.",
+          "values": {"Value": {"r": 0, "g": 0, "b": 0, "a": 1}},
+          "id": "VariableID:9:4"
+        },
+        {
+          "name": "color/transparent",
+          "type": "COLOR",
+          "web": "transparent",
+          "scopes": [],
+          "description": "#FFFFFF at 0% opacity in Figma · transparent in code. Used by action/ghost/bg.",
+          "values": {"Value": {"r": 1, "g": 1, "b": 1, "a": 0}},
+          "id": "VariableID:9:5"
+        },
+        {
+          "name": "color/neutral/50",
+          "type": "COLOR",
+          "web": "var(--color-neutral-50)",
+          "scopes": [],
+          "description": "#FAFAFA. Used by surface/subtle, field/bg-hover.",
+          "values": {"Value": {"r": 0.9804, "g": 0.9804, "b": 0.9804, "a": 1}},
+          "id": "VariableID:9:6"
+        },
+        {
+          "name": "color/neutral/100",
+          "type": "COLOR",
+          "web": "var(--color-neutral-100)",
+          "scopes": [],
+          "description": "#F5F5F5. Used by surface/muted, border/subtle, action/secondary/bg-hover, action/ghost/bg-hover, action/disabled/bg, field/bg-disabled.",
+          "values": {"Value": {"r": 0.9608, "g": 0.9608, "b": 0.9608, "a": 1}},
+          "id": "VariableID:9:7"
+        },
+        {
+          "name": "color/neutral/200",
+          "type": "COLOR",
+          "web": "var(--color-neutral-200)",
+          "scopes": [],
+          "description": "#E5E5E5. Used by border/default, action/secondary/bg-pressed, action/ghost/bg-pressed, action/disabled/border, field/border-disabled.",
+          "values": {"Value": {"r": 0.898, "g": 0.898, "b": 0.898, "a": 1}},
+          "id": "VariableID:9:8"
+        },
+        {
+          "name": "color/neutral/300",
+          "type": "COLOR",
+          "web": "var(--color-neutral-300)",
+          "scopes": [],
+          "description": "#D4D4D4. Used by action/secondary/border.",
+          "values": {"Value": {"r": 0.8314, "g": 0.8314, "b": 0.8314, "a": 1}},
+          "id": "VariableID:9:9"
+        },
+        {
+          "name": "color/neutral/400",
+          "type": "COLOR",
+          "web": "var(--color-neutral-400)",
+          "scopes": [],
+          "description": "#A1A1A1. Used by text/disabled, action/secondary/border-hover, action/disabled/fg.",
+          "values": {"Value": {"r": 0.6314, "g": 0.6314, "b": 0.6314, "a": 1}},
+          "id": "VariableID:9:10"
+        },
+        {
+          "name": "color/neutral/500",
+          "type": "COLOR",
+          "web": "var(--color-neutral-500)",
+          "scopes": [],
+          "description": "#737373. Used by text/tertiary, text/placeholder, icon/secondary, field/border.",
+          "values": {"Value": {"r": 0.451, "g": 0.451, "b": 0.451, "a": 1}},
+          "id": "VariableID:9:11"
+        },
+        {
+          "name": "color/neutral/600",
+          "type": "COLOR",
+          "web": "var(--color-neutral-600)",
+          "scopes": [],
+          "description": "#525252. Used by text/secondary.",
+          "values": {"Value": {"r": 0.3216, "g": 0.3216, "b": 0.3216, "a": 1}},
+          "id": "VariableID:9:12"
+        },
+        {
+          "name": "color/neutral/700",
+          "type": "COLOR",
+          "web": "var(--color-neutral-700)",
+          "scopes": [],
+          "description": "#404040. Used by action/primary/bg-pressed.",
+          "values": {"Value": {"r": 0.251, "g": 0.251, "b": 0.251, "a": 1}},
+          "id": "VariableID:9:13"
+        },
+        {
+          "name": "color/neutral/800",
+          "type": "COLOR",
+          "web": "var(--color-neutral-800)",
+          "scopes": [],
+          "description": "#262626. Used by action/primary/bg-hover.",
+          "values": {"Value": {"r": 0.149, "g": 0.149, "b": 0.149, "a": 1}},
+          "id": "VariableID:9:14"
+        },
+        {
+          "name": "color/orange/500",
+          "type": "COLOR",
+          "web": "var(--color-orange-500)",
+          "scopes": [],
+          "description": "#FF6900. Used by surface/brand, selection/bg.",
+          "values": {"Value": {"r": 1, "g": 0.4118, "b": 0, "a": 1}},
+          "id": "VariableID:9:22"
+        },
+        {
+          "name": "color/orange/600",
+          "type": "COLOR",
+          "web": "var(--color-orange-600)",
+          "scopes": [],
+          "description": "#F54900. Used by text/brand, border/brand, icon/brand, focus/ring.",
+          "values": {"Value": {"r": 0.9608, "g": 0.2863, "b": 0, "a": 1}},
+          "id": "VariableID:9:23"
+        },
+        {
+          "name": "color/orange/700",
+          "type": "COLOR",
+          "web": "var(--color-orange-700)",
+          "scopes": [],
+          "description": "#CA3500. Used by text/brand-strong, text/link-hover.",
+          "values": {"Value": {"r": 0.7922, "g": 0.2078, "b": 0, "a": 1}},
+          "id": "VariableID:9:24"
+        },
+        {
+          "name": "color/red/500",
+          "type": "COLOR",
+          "web": "var(--color-red-500)",
+          "scopes": [],
+          "description": "#FB2C36. Used by field/border-error.",
+          "values": {"Value": {"r": 0.9843, "g": 0.1725, "b": 0.2118, "a": 1}},
+          "id": "VariableID:9:33"
+        },
+        {
+          "name": "color/red/600",
+          "type": "COLOR",
+          "web": "var(--color-red-600)",
+          "scopes": [],
+          "description": "#E7000B. Used by text/danger.",
+          "values": {"Value": {"r": 0.9059, "g": 0, "b": 0.0431, "a": 1}},
+          "id": "VariableID:9:34"
+        },
+        {
+          "name": "color/black-alpha/10",
+          "type": "COLOR",
+          "web": "color-mix(in oklab, var(--color-black) 10%, transparent)",
+          "scopes": ["EFFECT_COLOR"],
+          "description": "#000000 at 10% opacity. Used by overlay/hairline and by the two shadow styles, which bind it directly because effect styles sit at the foundation level; that is why it keeps the EFFECT_COLOR scope. Outside the shadow styles, use overlay/hairline; never write this primitive in a component.",
+          "values": {"Value": {"r": 0, "g": 0, "b": 0, "a": 0.1}},
+          "id": "VariableID:9:293"
+        },
+        {
+          "name": "color/black-alpha/40",
+          "type": "COLOR",
+          "web": "color-mix(in oklab, var(--color-black) 40%, transparent)",
+          "scopes": [],
+          "description": "#000000 at 40% opacity. Used by overlay/scrim. Use overlay/scrim; never write this primitive in a component.",
+          "values": {"Value": {"r": 0, "g": 0, "b": 0, "a": 0.4}},
+          "id": "VariableID:9:295"
+        },
+        {
+          "name": "spacing/0",
+          "type": "FLOAT",
+          "web": "0",
+          "scopes": [],
+          "description": "0px · 0rem · spacing step 0. Raw spacing value; use padding/0 and gap/0 in the Responsive collection or a Component token.",
+          "values": {"Value": 0},
+          "id": "VariableID:17:2"
+        },
+        {
+          "name": "spacing/4",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 1)",
+          "scopes": [],
+          "description": "4px · 0.25rem · spacing step 1: calc(var(--spacing) * 1). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/4 and gap/4 in the Responsive collection or a Component token.",
+          "values": {"Value": 4},
+          "id": "VariableID:17:5"
+        },
+        {
+          "name": "spacing/8",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 2)",
+          "scopes": [],
+          "description": "8px · 0.5rem · spacing step 2: calc(var(--spacing) * 2). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/8 and gap/8 in the Responsive collection or a Component token.",
+          "values": {"Value": 8},
+          "id": "VariableID:17:7"
+        },
+        {
+          "name": "spacing/12",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 3)",
+          "scopes": [],
+          "description": "12px · 0.75rem · spacing step 3: calc(var(--spacing) * 3). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/12 and gap/12 in the Responsive collection or a Component token.",
+          "values": {"Value": 12},
+          "id": "VariableID:17:9"
+        },
+        {
+          "name": "spacing/16",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 4)",
+          "scopes": [],
+          "description": "16px · 1rem · spacing step 4: calc(var(--spacing) * 4). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/16 and gap/16 in the Responsive collection or a Component token.",
+          "values": {"Value": 16},
+          "id": "VariableID:17:11"
+        },
+        {
+          "name": "spacing/20",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 5)",
+          "scopes": [],
+          "description": "20px · 1.25rem · spacing step 5: calc(var(--spacing) * 5). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/20 and gap/20 in the Responsive collection or a Component token.",
+          "values": {"Value": 20},
+          "id": "VariableID:17:12"
+        },
+        {
+          "name": "spacing/24",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 6)",
+          "scopes": [],
+          "description": "24px · 1.5rem · spacing step 6: calc(var(--spacing) * 6). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/24 and gap/24 in the Responsive collection or a Component token.",
+          "values": {"Value": 24},
+          "id": "VariableID:17:13"
+        },
+        {
+          "name": "spacing/32",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 8)",
+          "scopes": [],
+          "description": "32px · 2rem · spacing step 8: calc(var(--spacing) * 8). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/32 and gap/32 in the Responsive collection or a Component token.",
+          "values": {"Value": 32},
+          "id": "VariableID:17:15"
+        },
+        {
+          "name": "spacing/40",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 10)",
+          "scopes": [],
+          "description": "40px · 2.5rem · spacing step 10: calc(var(--spacing) * 10). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/40 and gap/40 in the Responsive collection or a Component token.",
+          "values": {"Value": 40},
+          "id": "VariableID:17:17"
+        },
+        {
+          "name": "spacing/48",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 12)",
+          "scopes": [],
+          "description": "48px · 3rem · spacing step 12: calc(var(--spacing) * 12). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/48 and gap/48 in the Responsive collection or a Component token.",
+          "values": {"Value": 48},
+          "id": "VariableID:17:19"
+        },
+        {
+          "name": "spacing/56",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 14)",
+          "scopes": [],
+          "description": "56px · 3.5rem · spacing step 14: calc(var(--spacing) * 14). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/56 and gap/56 in the Responsive collection or a Component token.",
+          "values": {"Value": 56},
+          "id": "VariableID:17:20"
+        },
+        {
+          "name": "spacing/64",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 16)",
+          "scopes": [],
+          "description": "64px · 4rem · spacing step 16: calc(var(--spacing) * 16). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/64 and gap/64 in the Responsive collection or a Component token.",
+          "values": {"Value": 64},
+          "id": "VariableID:17:21"
+        },
+        {
+          "name": "spacing/80",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 20)",
+          "scopes": [],
+          "description": "80px · 5rem · spacing step 20: calc(var(--spacing) * 20). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/80 and gap/80 in the Responsive collection or a Component token.",
+          "values": {"Value": 80},
+          "id": "VariableID:17:23"
+        },
+        {
+          "name": "spacing/120",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 30)",
+          "scopes": [],
+          "description": "120px · 7.5rem · spacing step 30: calc(var(--spacing) * 30). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/120 and gap/120 in the Responsive collection or a Component token.",
+          "values": {"Value": 120},
+          "id": "VariableID:17:27"
+        },
+        {
+          "name": "spacing/160",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 40)",
+          "scopes": [],
+          "description": "160px · 10rem · spacing step 40: calc(var(--spacing) * 40). Base unit: --spacing = 0.25rem (4px). Raw spacing value; use padding/160 and gap/160 in the Responsive collection or a Component token.",
+          "values": {"Value": 160},
+          "id": "VariableID:17:30"
+        },
+        {
+          "name": "radius/4",
+          "type": "FLOAT",
+          "web": "0.25rem",
+          "scopes": [],
+          "description": "4px · 0.25rem. Raw radius; use the Component tokens.",
+          "values": {"Value": 4},
+          "id": "VariableID:17:32"
+        },
+        {
+          "name": "radius/16",
+          "type": "FLOAT",
+          "web": "1rem",
+          "scopes": [],
+          "description": "16px · 1rem. Raw radius; use the Component tokens.",
+          "values": {"Value": 16},
+          "id": "VariableID:17:34"
+        },
+        {
+          "name": "radius/24",
+          "type": "FLOAT",
+          "web": "1.5rem",
+          "scopes": [],
+          "description": "24px · 1.5rem. Raw radius; use the Component tokens.",
+          "values": {"Value": 24},
+          "id": "VariableID:17:35"
+        },
+        {
+          "name": "radius/32",
+          "type": "FLOAT",
+          "web": "2rem",
+          "scopes": [],
+          "description": "32px · 2rem. Raw radius; use the Component tokens.",
+          "values": {"Value": 32},
+          "id": "VariableID:17:36"
+        },
+        {
+          "name": "radius/full",
+          "type": "FLOAT",
+          "web": "calc(infinity * 1px)",
+          "scopes": [],
+          "description": "9999px in Figma · calc(infinity * 1px) in code. Fully rounded (pill / circle). Raw radius; use the Component tokens.",
+          "values": {"Value": 9999},
+          "id": "VariableID:17:37"
+        },
+        {
+          "name": "border-width/1",
+          "type": "FLOAT",
+          "web": "1px",
+          "scopes": [],
+          "description": "1px hairline border. Raw width; use the Component tokens.",
+          "values": {"Value": 1},
+          "id": "VariableID:17:38"
+        },
+        {
+          "name": "border-width/2",
+          "type": "FLOAT",
+          "web": "2px",
+          "scopes": [],
+          "description": "2px border, used for the focus ring width and offset. Raw width; use the Component tokens.",
+          "values": {"Value": 2},
+          "id": "VariableID:17:39"
+        },
+        {
+          "name": "font-family/sans",
+          "type": "STRING",
+          "web": "var(--font-sans)",
+          "scopes": [],
+          "description": "Primary typeface for display, headings, body and labels. Variable font; axes available in Figma: wght, wdth, slnt, GRAD, ROND. CSS: Google Sans Flex, ui-sans-serif, system-ui, sans-serif. Raw family; use the role tokens font-family/display, font-family/heading, font-family/body and font-family/label in the Responsive collection.",
+          "values": {"Value": "Google Sans Flex"},
+          "css": {"fallback": ["ui-sans-serif", "system-ui", "sans-serif"]},
+          "id": "VariableID:17:40"
+        },
+        {
+          "name": "font-family/mono",
+          "type": "STRING",
+          "web": "var(--font-mono)",
+          "scopes": [],
+          "description": "Monospace companion for technical labels, overlines and data. CSS: Google Sans Code, ui-monospace, SFMono-Regular, Menlo, monospace. Raw family; use the role tokens font-family/overline and font-family/mono in the Responsive collection. The mono role shares this CSS variable, --font-mono.",
+          "values": {"Value": "Google Sans Code"},
+          "css": {"fallback": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"]},
+          "id": "VariableID:17:41"
+        },
+        {
+          "name": "font-weight/light",
+          "type": "FLOAT",
+          "web": "var(--font-weight-light)",
+          "scopes": [],
+          "description": "300. Raw weight; use the role tokens in the Responsive collection.",
+          "values": {"Value": 300},
+          "id": "VariableID:17:42"
+        },
+        {
+          "name": "font-weight/regular",
+          "type": "FLOAT",
+          "web": "var(--font-weight-normal)",
+          "scopes": [],
+          "description": "400. Raw weight; use the role tokens in the Responsive collection.",
+          "values": {"Value": 400},
+          "id": "VariableID:17:43"
+        },
+        {
+          "name": "font-weight/medium",
+          "type": "FLOAT",
+          "web": "var(--font-weight-medium)",
+          "scopes": [],
+          "description": "500. Raw weight; use the role tokens in the Responsive collection.",
+          "values": {"Value": 500},
+          "id": "VariableID:17:44"
+        },
+        {
+          "name": "font-size/12",
+          "type": "FLOAT",
+          "web": "0.75rem",
+          "scopes": [],
+          "description": "12px · 0.75rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 12},
+          "id": "VariableID:17:46"
+        },
+        {
+          "name": "font-size/14",
+          "type": "FLOAT",
+          "web": "0.875rem",
+          "scopes": [],
+          "description": "14px · 0.875rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 14},
+          "id": "VariableID:17:47"
+        },
+        {
+          "name": "font-size/16",
+          "type": "FLOAT",
+          "web": "1rem",
+          "scopes": [],
+          "description": "16px · 1rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 16},
+          "id": "VariableID:17:48"
+        },
+        {
+          "name": "font-size/18",
+          "type": "FLOAT",
+          "web": "1.125rem",
+          "scopes": [],
+          "description": "18px · 1.125rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 18},
+          "id": "VariableID:17:49"
+        },
+        {
+          "name": "font-size/20",
+          "type": "FLOAT",
+          "web": "1.25rem",
+          "scopes": [],
+          "description": "20px · 1.25rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 20},
+          "id": "VariableID:17:50"
+        },
+        {
+          "name": "font-size/24",
+          "type": "FLOAT",
+          "web": "1.5rem",
+          "scopes": [],
+          "description": "24px · 1.5rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 24},
+          "id": "VariableID:17:51"
+        },
+        {
+          "name": "font-size/28",
+          "type": "FLOAT",
+          "web": "1.75rem",
+          "scopes": [],
+          "description": "28px · 1.75rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 28},
+          "id": "VariableID:17:52"
+        },
+        {
+          "name": "font-size/32",
+          "type": "FLOAT",
+          "web": "2rem",
+          "scopes": [],
+          "description": "32px · 2rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 32},
+          "id": "VariableID:17:53"
+        },
+        {
+          "name": "font-size/36",
+          "type": "FLOAT",
+          "web": "2.25rem",
+          "scopes": [],
+          "description": "36px · 2.25rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 36},
+          "id": "VariableID:17:54"
+        },
+        {
+          "name": "font-size/40",
+          "type": "FLOAT",
+          "web": "2.5rem",
+          "scopes": [],
+          "description": "40px · 2.5rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 40},
+          "id": "VariableID:17:55"
+        },
+        {
+          "name": "font-size/44",
+          "type": "FLOAT",
+          "web": "2.75rem",
+          "scopes": [],
+          "description": "44px · 2.75rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 44},
+          "id": "VariableID:17:56"
+        },
+        {
+          "name": "font-size/48",
+          "type": "FLOAT",
+          "web": "3rem",
+          "scopes": [],
+          "description": "48px · 3rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 48},
+          "id": "VariableID:17:57"
+        },
+        {
+          "name": "font-size/56",
+          "type": "FLOAT",
+          "web": "3.5rem",
+          "scopes": [],
+          "description": "56px · 3.5rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 56},
+          "id": "VariableID:17:58"
+        },
+        {
+          "name": "font-size/64",
+          "type": "FLOAT",
+          "web": "4rem",
+          "scopes": [],
+          "description": "64px · 4rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 64},
+          "id": "VariableID:17:59"
+        },
+        {
+          "name": "font-size/80",
+          "type": "FLOAT",
+          "web": "5rem",
+          "scopes": [],
+          "description": "80px · 5rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 80},
+          "id": "VariableID:17:60"
+        },
+        {
+          "name": "font-size/96",
+          "type": "FLOAT",
+          "web": "6rem",
+          "scopes": [],
+          "description": "96px · 6rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 96},
+          "id": "VariableID:17:61"
+        },
+        {
+          "name": "font-size/128",
+          "type": "FLOAT",
+          "web": "8rem",
+          "scopes": [],
+          "description": "128px · 8rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 128},
+          "id": "VariableID:17:62"
+        },
+        {
+          "name": "font-size/192",
+          "type": "FLOAT",
+          "web": "12rem",
+          "scopes": [],
+          "description": "192px · 12rem. Raw type size; use the role tokens in the Responsive collection.",
+          "values": {"Value": 192},
+          "id": "VariableID:17:63"
+        },
+        {
+          "name": "line-height/16",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 4)",
+          "scopes": [],
+          "description": "16px · 1rem: calc(var(--spacing) * 4). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 16},
+          "id": "VariableID:17:64"
+        },
+        {
+          "name": "line-height/20",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 5)",
+          "scopes": [],
+          "description": "20px · 1.25rem: calc(var(--spacing) * 5). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 20},
+          "id": "VariableID:17:65"
+        },
+        {
+          "name": "line-height/24",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 6)",
+          "scopes": [],
+          "description": "24px · 1.5rem: calc(var(--spacing) * 6). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 24},
+          "id": "VariableID:17:66"
+        },
+        {
+          "name": "line-height/28",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 7)",
+          "scopes": [],
+          "description": "28px · 1.75rem: calc(var(--spacing) * 7). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 28},
+          "id": "VariableID:17:67"
+        },
+        {
+          "name": "line-height/32",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 8)",
+          "scopes": [],
+          "description": "32px · 2rem: calc(var(--spacing) * 8). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 32},
+          "id": "VariableID:17:68"
+        },
+        {
+          "name": "line-height/36",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 9)",
+          "scopes": [],
+          "description": "36px · 2.25rem: calc(var(--spacing) * 9). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 36},
+          "id": "VariableID:17:69"
+        },
+        {
+          "name": "line-height/40",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 10)",
+          "scopes": [],
+          "description": "40px · 2.5rem: calc(var(--spacing) * 10). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 40},
+          "id": "VariableID:17:70"
+        },
+        {
+          "name": "line-height/44",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 11)",
+          "scopes": [],
+          "description": "44px · 2.75rem: calc(var(--spacing) * 11). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 44},
+          "id": "VariableID:17:71"
+        },
+        {
+          "name": "line-height/48",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 12)",
+          "scopes": [],
+          "description": "48px · 3rem: calc(var(--spacing) * 12). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 48},
+          "id": "VariableID:17:72"
+        },
+        {
+          "name": "line-height/52",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 13)",
+          "scopes": [],
+          "description": "52px · 3.25rem: calc(var(--spacing) * 13). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 52},
+          "id": "VariableID:17:73"
+        },
+        {
+          "name": "line-height/60",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 15)",
+          "scopes": [],
+          "description": "60px · 3.75rem: calc(var(--spacing) * 15). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 60},
+          "id": "VariableID:17:74"
+        },
+        {
+          "name": "line-height/68",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 17)",
+          "scopes": [],
+          "description": "68px · 4.25rem: calc(var(--spacing) * 17). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 68},
+          "id": "VariableID:17:75"
+        },
+        {
+          "name": "line-height/72",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 18)",
+          "scopes": [],
+          "description": "72px · 4.5rem: calc(var(--spacing) * 18). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 72},
+          "id": "VariableID:17:76"
+        },
+        {
+          "name": "line-height/88",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 22)",
+          "scopes": [],
+          "description": "88px · 5.5rem: calc(var(--spacing) * 22). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 88},
+          "id": "VariableID:17:77"
+        },
+        {
+          "name": "line-height/116",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 29)",
+          "scopes": [],
+          "description": "116px · 7.25rem: calc(var(--spacing) * 29). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 116},
+          "id": "VariableID:17:78"
+        },
+        {
+          "name": "line-height/176",
+          "type": "FLOAT",
+          "web": "calc(var(--spacing) * 44)",
+          "scopes": [],
+          "description": "176px · 11rem: calc(var(--spacing) * 44). On the 4px grid. Raw line height; use the role tokens in the Responsive collection.",
+          "values": {"Value": 176},
+          "id": "VariableID:17:79"
+        },
+        {
+          "name": "letter-spacing/tightest",
+          "type": "FLOAT",
+          "web": "var(--tracking-tightest)",
+          "scopes": [],
+          "description": "-4% of the font size = -0.04em. Display/XL and Display/LG. Reference token: Figma binds letter-spacing variables in px only, so text styles apply this value as a percentage.",
+          "values": {"Value": -4},
+          "id": "VariableID:17:80"
+        },
+        {
+          "name": "letter-spacing/tighter",
+          "type": "FLOAT",
+          "web": "var(--tracking-tighter)",
+          "scopes": [],
+          "description": "-3% of the font size = -0.03em. Display/MD, Heading/2XL and Heading/XL. Reference token: Figma binds letter-spacing variables in px only, so text styles apply this value as a percentage.",
+          "values": {"Value": -3},
+          "id": "VariableID:17:81"
+        },
+        {
+          "name": "letter-spacing/tight",
+          "type": "FLOAT",
+          "web": "var(--tracking-tight)",
+          "scopes": [],
+          "description": "-2% of the font size = -0.02em. Heading/LG and Heading/MD. Reference token: Figma binds letter-spacing variables in px only, so text styles apply this value as a percentage.",
+          "values": {"Value": -2},
+          "id": "VariableID:17:82"
+        },
+        {
+          "name": "letter-spacing/snug",
+          "type": "FLOAT",
+          "web": "var(--tracking-snug)",
+          "scopes": [],
+          "description": "-1% of the font size = -0.01em. Heading/SM, Heading/XS and Body/XL. Reference token: Figma binds letter-spacing variables in px only, so text styles apply this value as a percentage.",
+          "values": {"Value": -1},
+          "id": "VariableID:17:83"
+        },
+        {
+          "name": "letter-spacing/normal",
+          "type": "FLOAT",
+          "web": "var(--tracking-normal)",
+          "scopes": [],
+          "description": "0% of the font size = 0em. Body/LG to Body/XS, all Label and Mono styles. Reference token: Figma binds letter-spacing variables in px only, so text styles apply this value as a percentage.",
+          "values": {"Value": 0},
+          "id": "VariableID:17:84"
+        },
+        {
+          "name": "letter-spacing/wide",
+          "type": "FLOAT",
+          "web": "var(--tracking-wide)",
+          "scopes": [],
+          "description": "+8% of the font size = 0.08em. Overline/MD and Overline/SM. Reference token: Figma binds letter-spacing variables in px only, so text styles apply this value as a percentage.",
+          "values": {"Value": 8},
+          "id": "VariableID:17:85"
+        },
+        {
+          "name": "breakpoint/tablet",
+          "type": "FLOAT",
+          "web": "var(--breakpoint-tablet)",
+          "scopes": [],
+          "description": "768px. Start of the Tablet band and its lower scaling limit (scale/min-width). Media queries stay in px: rem in a media query follows the browser default, not the scaled root. Tailwind: tablet: variant",
+          "values": {"Value": 768},
+          "id": "VariableID:18:2"
+        },
+        {
+          "name": "breakpoint/desktop",
+          "type": "FLOAT",
+          "web": "var(--breakpoint-desktop)",
+          "scopes": [],
+          "description": "1200px. Start of the Desktop band and its lower scaling limit (scale/min-width). Media queries stay in px: rem in a media query follows the browser default, not the scaled root. Tailwind: desktop: variant",
+          "values": {"Value": 1200},
+          "id": "VariableID:18:3"
+        }
+      ],
+      "id": "VariableCollectionId:9:2"
+    },
+    {
+      "name": "Theme",
+      "role": "theme",
+      "modes": ["Light"],
+      "hiddenFromPublishing": false,
+      "variables": [
+        {
+          "name": "surface/page",
+          "type": "COLOR",
+          "web": "var(--background-color-page)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Default page background. Tailwind: bg-page",
+          "values": {"Light": {"alias": "Primitives:color/white"}},
+          "id": "VariableID:11:3"
+        },
+        {
+          "name": "surface/subtle",
+          "type": "COLOR",
+          "web": "var(--background-color-subtle)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Very light grey section background. Tailwind: bg-subtle",
+          "values": {"Light": {"alias": "Primitives:color/neutral/50"}},
+          "id": "VariableID:11:4"
+        },
+        {
+          "name": "surface/muted",
+          "type": "COLOR",
+          "web": "var(--background-color-muted)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Light grey panels and media placeholders. Tailwind: bg-muted",
+          "values": {"Light": {"alias": "Primitives:color/neutral/100"}},
+          "id": "VariableID:11:5"
+        },
+        {
+          "name": "surface/raised",
+          "type": "COLOR",
+          "web": "var(--background-color-raised)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Cards and floating panels placed on grey. Tailwind: bg-raised",
+          "values": {"Light": {"alias": "Primitives:color/white"}},
+          "id": "VariableID:11:7"
+        },
+        {
+          "name": "surface/inverse",
+          "type": "COLOR",
+          "web": "var(--background-color-inverse)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Black sections, tooltips. Tailwind: bg-inverse",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:8"
+        },
+        {
+          "name": "surface/brand",
+          "type": "COLOR",
+          "web": "var(--background-color-brand)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Brand orange accent. Keep to roughly 10% of a view. Tailwind: bg-brand",
+          "values": {"Light": {"alias": "Primitives:color/orange/500"}},
+          "id": "VariableID:11:10"
+        },
+        {
+          "name": "text/primary",
+          "type": "COLOR",
+          "web": "var(--text-color-primary)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Headlines and body copy. Tailwind: text-primary",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:13"
+        },
+        {
+          "name": "text/secondary",
+          "type": "COLOR",
+          "web": "var(--text-color-secondary)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Supporting copy. 7.8:1 on white. Tailwind: text-secondary",
+          "values": {"Light": {"alias": "Primitives:color/neutral/600"}},
+          "id": "VariableID:11:14"
+        },
+        {
+          "name": "text/tertiary",
+          "type": "COLOR",
+          "web": "var(--text-color-tertiary)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Captions, overlines and meta text. 4.7:1 on white; on surface/muted use text/secondary instead. Tailwind: text-tertiary",
+          "values": {"Light": {"alias": "Primitives:color/neutral/500"}},
+          "id": "VariableID:11:15"
+        },
+        {
+          "name": "text/placeholder",
+          "type": "COLOR",
+          "web": "var(--text-color-placeholder)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Input placeholder. 4.7:1 on field/bg (white), 4.5:1 on field/bg-hover. Tailwind: placeholder:text-placeholder",
+          "values": {"Light": {"alias": "Primitives:color/neutral/500"}},
+          "id": "VariableID:11:16"
+        },
+        {
+          "name": "text/disabled",
+          "type": "COLOR",
+          "web": "var(--text-color-disabled)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Disabled text. Tailwind: text-disabled",
+          "values": {"Light": {"alias": "Primitives:color/neutral/400"}},
+          "id": "VariableID:11:17"
+        },
+        {
+          "name": "text/inverse",
+          "type": "COLOR",
+          "web": "var(--text-color-inverse)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Text on black. Tailwind: text-inverse",
+          "values": {"Light": {"alias": "Primitives:color/white"}},
+          "id": "VariableID:11:18"
+        },
+        {
+          "name": "text/brand",
+          "type": "COLOR",
+          "web": "var(--text-color-brand)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Orange accent text for large sizes only: 32px and up, so it stays at least 24px when the root scales down (on desktop while the viewport is at least 480px tall). 3.6:1 on white. Tailwind: text-brand",
+          "values": {"Light": {"alias": "Primitives:color/orange/600"}},
+          "id": "VariableID:11:20"
+        },
+        {
+          "name": "text/brand-strong",
+          "type": "COLOR",
+          "web": "var(--text-color-brand-strong)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Orange text that passes AA at any size on the light surfaces: 5.2:1 on white, 4.8:1 on surface/muted. On surface/inverse it is 4.0:1, so large text only there. Tailwind: text-brand-strong",
+          "values": {"Light": {"alias": "Primitives:color/orange/700"}},
+          "id": "VariableID:11:21"
+        },
+        {
+          "name": "text/on-brand",
+          "type": "COLOR",
+          "web": "var(--text-color-on-brand)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Text on brand orange. 7.3:1 on surface/brand. Tailwind: text-on-brand",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:22"
+        },
+        {
+          "name": "text/link",
+          "type": "COLOR",
+          "web": "var(--text-color-link)",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+          "description": "Inline links, underlined. Also colours the underline stroke and the link icon. Tailwind: text-link",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:23"
+        },
+        {
+          "name": "text/link-hover",
+          "type": "COLOR",
+          "web": "var(--text-color-link-hover)",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+          "description": "Link hover colour for the label, underline and icon. 5.2:1 on white. Tailwind: hover:text-link-hover",
+          "values": {"Light": {"alias": "Primitives:color/orange/700"}},
+          "id": "VariableID:11:24"
+        },
+        {
+          "name": "text/danger",
+          "type": "COLOR",
+          "web": "var(--text-color-danger)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Error message text. 4.8:1 on white, 4.6:1 on surface/subtle; do not place it on surface/muted (4.4:1). Tailwind: text-danger",
+          "values": {"Light": {"alias": "Primitives:color/red/600"}},
+          "id": "VariableID:11:27"
+        },
+        {
+          "name": "border/subtle",
+          "type": "COLOR",
+          "web": "var(--border-color-subtle)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"],
+          "description": "Hairlines on white. Tailwind: border-subtle",
+          "values": {"Light": {"alias": "Primitives:color/neutral/100"}},
+          "id": "VariableID:11:29"
+        },
+        {
+          "name": "border/default",
+          "type": "COLOR",
+          "web": "var(--border-color-default)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"],
+          "description": "Default dividers and card borders. Tailwind: border-default",
+          "values": {"Light": {"alias": "Primitives:color/neutral/200"}},
+          "id": "VariableID:11:30"
+        },
+        {
+          "name": "border/contrast",
+          "type": "COLOR",
+          "web": "var(--border-color-contrast)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"],
+          "description": "Black technical rules and outlines. Tailwind: border-contrast",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:32"
+        },
+        {
+          "name": "border/brand",
+          "type": "COLOR",
+          "web": "var(--border-color-brand)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Orange border for selected or active elements. 3.6:1 on white. Tailwind: border-brand",
+          "values": {"Light": {"alias": "Primitives:color/orange/600"}},
+          "id": "VariableID:11:35"
+        },
+        {
+          "name": "icon/primary",
+          "type": "COLOR",
+          "web": "var(--color-icon-primary)",
+          "scopes": ["SHAPE_FILL", "STROKE_COLOR"],
+          "description": "Default icon colour. Tailwind: text-icon-primary",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:39"
+        },
+        {
+          "name": "icon/secondary",
+          "type": "COLOR",
+          "web": "var(--color-icon-secondary)",
+          "scopes": ["SHAPE_FILL", "STROKE_COLOR"],
+          "description": "Supporting icons. 4.7:1 on white. Tailwind: text-icon-secondary",
+          "values": {"Light": {"alias": "Primitives:color/neutral/500"}},
+          "id": "VariableID:11:40"
+        },
+        {
+          "name": "icon/brand",
+          "type": "COLOR",
+          "web": "var(--color-icon-brand)",
+          "scopes": ["SHAPE_FILL", "STROKE_COLOR"],
+          "description": "Orange icons and status dots. 3.6:1 on white. Tailwind: text-icon-brand",
+          "values": {"Light": {"alias": "Primitives:color/orange/600"}},
+          "id": "VariableID:11:44"
+        },
+        {
+          "name": "icon/on-brand",
+          "type": "COLOR",
+          "web": "var(--color-icon-on-brand)",
+          "scopes": ["SHAPE_FILL", "STROKE_COLOR"],
+          "description": "Icons on brand orange. 7.3:1 on surface/brand. Tailwind: text-icon-on-brand",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:45"
+        },
+        {
+          "name": "action/primary/bg",
+          "type": "COLOR",
+          "web": "var(--color-action-primary)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Primary pill button background. Tailwind: bg-action-primary",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:50"
+        },
+        {
+          "name": "action/primary/bg-hover",
+          "type": "COLOR",
+          "web": "var(--color-action-primary-hover)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Primary button background on hover. Tailwind: hover:bg-action-primary-hover",
+          "values": {"Light": {"alias": "Primitives:color/neutral/800"}},
+          "id": "VariableID:11:51"
+        },
+        {
+          "name": "action/primary/bg-pressed",
+          "type": "COLOR",
+          "web": "var(--color-action-primary-pressed)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Primary button background when pressed (code only, :active). Tailwind: active:bg-action-primary-pressed",
+          "values": {"Light": {"alias": "Primitives:color/neutral/700"}},
+          "id": "VariableID:11:52"
+        },
+        {
+          "name": "action/primary/fg",
+          "type": "COLOR",
+          "web": "var(--color-action-primary-fg)",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+          "description": "Label and icon on the primary button. Tailwind: text-action-primary-fg",
+          "values": {"Light": {"alias": "Primitives:color/white"}},
+          "id": "VariableID:11:53"
+        },
+        {
+          "name": "action/secondary/bg",
+          "type": "COLOR",
+          "web": "var(--color-action-secondary)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Secondary pill button background. Tailwind: bg-action-secondary",
+          "values": {"Light": {"alias": "Primitives:color/white"}},
+          "id": "VariableID:11:54"
+        },
+        {
+          "name": "action/secondary/bg-hover",
+          "type": "COLOR",
+          "web": "var(--color-action-secondary-hover)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Secondary button background on hover. Tailwind: hover:bg-action-secondary-hover",
+          "values": {"Light": {"alias": "Primitives:color/neutral/100"}},
+          "id": "VariableID:11:55"
+        },
+        {
+          "name": "action/secondary/bg-pressed",
+          "type": "COLOR",
+          "web": "var(--color-action-secondary-pressed)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Secondary button background when pressed (code only, :active). Tailwind: active:bg-action-secondary-pressed",
+          "values": {"Light": {"alias": "Primitives:color/neutral/200"}},
+          "id": "VariableID:11:56"
+        },
+        {
+          "name": "action/secondary/fg",
+          "type": "COLOR",
+          "web": "var(--color-action-secondary-fg)",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+          "description": "Label and icon on the secondary button. Tailwind: text-action-secondary-fg",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:57"
+        },
+        {
+          "name": "action/secondary/border",
+          "type": "COLOR",
+          "web": "var(--color-action-secondary-border)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Secondary button border. 1.5:1 on white: decorative, because the label identifies the button, so the 3:1 non-text rule does not apply. Tailwind: border-action-secondary-border",
+          "values": {"Light": {"alias": "Primitives:color/neutral/300"}},
+          "id": "VariableID:11:58"
+        },
+        {
+          "name": "action/secondary/border-hover",
+          "type": "COLOR",
+          "web": "var(--color-action-secondary-border-hover)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Secondary button border on hover. 2.6:1 on white; decorative like the resting border, the background change also marks the hover. Tailwind: hover:border-action-secondary-border-hover",
+          "values": {"Light": {"alias": "Primitives:color/neutral/400"}},
+          "id": "VariableID:11:59"
+        },
+        {
+          "name": "action/ghost/bg",
+          "type": "COLOR",
+          "web": "var(--color-action-ghost)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Ghost button background (none). Tailwind: bg-action-ghost",
+          "values": {"Light": {"alias": "Primitives:color/transparent"}},
+          "id": "VariableID:11:60"
+        },
+        {
+          "name": "action/ghost/bg-hover",
+          "type": "COLOR",
+          "web": "var(--color-action-ghost-hover)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Ghost button background on hover. Tailwind: hover:bg-action-ghost-hover",
+          "values": {"Light": {"alias": "Primitives:color/neutral/100"}},
+          "id": "VariableID:11:61"
+        },
+        {
+          "name": "action/ghost/bg-pressed",
+          "type": "COLOR",
+          "web": "var(--color-action-ghost-pressed)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Ghost button background when pressed (code only, :active). Tailwind: active:bg-action-ghost-pressed",
+          "values": {"Light": {"alias": "Primitives:color/neutral/200"}},
+          "id": "VariableID:11:62"
+        },
+        {
+          "name": "action/ghost/fg",
+          "type": "COLOR",
+          "web": "var(--color-action-ghost-fg)",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+          "description": "Label and icon on the ghost button. Tailwind: text-action-ghost-fg",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:63"
+        },
+        {
+          "name": "action/disabled/bg",
+          "type": "COLOR",
+          "web": "var(--color-action-disabled)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Disabled button background. Tailwind: disabled:bg-action-disabled",
+          "values": {"Light": {"alias": "Primitives:color/neutral/100"}},
+          "id": "VariableID:11:72"
+        },
+        {
+          "name": "action/disabled/fg",
+          "type": "COLOR",
+          "web": "var(--color-action-disabled-fg)",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+          "description": "Disabled button label and icon. Tailwind: disabled:text-action-disabled-fg",
+          "values": {"Light": {"alias": "Primitives:color/neutral/400"}},
+          "id": "VariableID:11:73"
+        },
+        {
+          "name": "action/disabled/border",
+          "type": "COLOR",
+          "web": "var(--color-action-disabled-border)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Disabled button border. Tailwind: disabled:border-action-disabled-border",
+          "values": {"Light": {"alias": "Primitives:color/neutral/200"}},
+          "id": "VariableID:11:74"
+        },
+        {
+          "name": "field/bg",
+          "type": "COLOR",
+          "web": "var(--color-field)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Input background. Tailwind: bg-field",
+          "values": {"Light": {"alias": "Primitives:color/white"}},
+          "id": "VariableID:11:75"
+        },
+        {
+          "name": "field/bg-hover",
+          "type": "COLOR",
+          "web": "var(--color-field-hover)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Input background on hover. Tailwind: hover:bg-field-hover",
+          "values": {"Light": {"alias": "Primitives:color/neutral/50"}},
+          "id": "VariableID:11:76"
+        },
+        {
+          "name": "field/bg-disabled",
+          "type": "COLOR",
+          "web": "var(--color-field-disabled)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Disabled input background. Tailwind: disabled:bg-field-disabled",
+          "values": {"Light": {"alias": "Primitives:color/neutral/100"}},
+          "id": "VariableID:11:77"
+        },
+        {
+          "name": "field/border",
+          "type": "COLOR",
+          "web": "var(--color-field-border)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Input border. 4.7:1 on white, so the field edge meets the 3:1 non-text contrast rule. Tailwind: border-field-border",
+          "values": {"Light": {"alias": "Primitives:color/neutral/500"}},
+          "id": "VariableID:11:78"
+        },
+        {
+          "name": "field/border-hover",
+          "type": "COLOR",
+          "web": "var(--color-field-border-hover)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Input border on hover. Tailwind: hover:border-field-border-hover",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:79"
+        },
+        {
+          "name": "field/border-focus",
+          "type": "COLOR",
+          "web": "var(--color-field-border-focus)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Input border when focused. Tailwind: focus:border-field-border-focus",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:80"
+        },
+        {
+          "name": "field/border-error",
+          "type": "COLOR",
+          "web": "var(--color-field-border-error)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Input border in the error state (aria-invalid). 3.8:1 on white. Tailwind: aria-invalid:border-field-border-error",
+          "values": {"Light": {"alias": "Primitives:color/red/500"}},
+          "id": "VariableID:11:81"
+        },
+        {
+          "name": "field/border-disabled",
+          "type": "COLOR",
+          "web": "var(--color-field-border-disabled)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Disabled input border. Tailwind: disabled:border-field-border-disabled",
+          "values": {"Light": {"alias": "Primitives:color/neutral/200"}},
+          "id": "VariableID:11:82"
+        },
+        {
+          "name": "focus/ring",
+          "type": "COLOR",
+          "web": "var(--color-focus-ring)",
+          "scopes": ["STROKE_COLOR"],
+          "description": "Keyboard focus outline: 2px wide, 2px offset. 3.6:1 on white. Tailwind: focus-visible:outline-focus-ring",
+          "values": {"Light": {"alias": "Primitives:color/orange/600"}},
+          "id": "VariableID:11:109"
+        },
+        {
+          "name": "overlay/scrim",
+          "type": "COLOR",
+          "web": "var(--color-overlay-scrim)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Backdrop behind menus and modals: black at 40%. Tailwind: bg-overlay-scrim",
+          "values": {"Light": {"alias": "Primitives:color/black-alpha/40"}},
+          "id": "VariableID:11:111"
+        },
+        {
+          "name": "overlay/hairline",
+          "type": "COLOR",
+          "web": "var(--color-overlay-hairline)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"],
+          "description": "Translucent border over imagery: black at 10%. Tailwind: border-overlay-hairline",
+          "values": {"Light": {"alias": "Primitives:color/black-alpha/10"}},
+          "id": "VariableID:11:114"
+        },
+        {
+          "name": "selection/bg",
+          "type": "COLOR",
+          "web": "var(--color-selection)",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"],
+          "description": "Text selection highlight (::selection only). Tailwind: selection:bg-selection",
+          "values": {"Light": {"alias": "Primitives:color/orange/500"}},
+          "id": "VariableID:11:115"
+        },
+        {
+          "name": "selection/fg",
+          "type": "COLOR",
+          "web": "var(--color-selection-fg)",
+          "scopes": ["TEXT_FILL"],
+          "description": "Text colour inside a selection (::selection only). 7.3:1 on selection/bg. Tailwind: selection:text-selection-fg",
+          "values": {"Light": {"alias": "Primitives:color/black"}},
+          "id": "VariableID:11:116"
+        }
+      ],
+      "id": "VariableCollectionId:11:2"
+    },
+    {
+      "name": "Responsive",
+      "role": "responsive",
+      "modes": ["Desktop", "Tablet", "Mobile"],
+      "hiddenFromPublishing": false,
+      "variables": [
+        {
+          "name": "scale/unit",
+          "type": "FLOAT",
+          "web": "var(--size-unit)",
+          "scopes": [],
+          "description": "Design unit: 1rem = 16px at the reference width. Sizes, spacing, radii and line heights convert as px ÷ 16 = rem; stroke widths, the focus-ring offset, shadows and breakpoints stay px, and radius/full becomes calc(infinity * 1px). In code it feeds the root font-size formula of board 07; it has no utility.",
+          "values": {"Desktop": 16, "Tablet": 16, "Mobile": 16},
+          "id": "VariableID:18:5"
+        },
+        {
+          "name": "scale/reference-width",
+          "type": "FLOAT",
+          "web": "var(--size-reference-width)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Artboard width of this breakpoint, where 1rem = 16px. Desktop 1440px = 90rem · Tablet 768px = 48rem · Mobile 390px = 24.375rem. Bind a screen frame width to it, then switch the frame to the Desktop, Tablet or Mobile mode. In code it feeds the root font-size formula of board 07; it has no utility.",
+          "values": {"Desktop": 1440, "Tablet": 768, "Mobile": 390},
+          "id": "VariableID:18:6"
+        },
+        {
+          "name": "scale/min-width",
+          "type": "FLOAT",
+          "web": "var(--size-min-width)",
+          "scopes": [],
+          "description": "Lower end of the scaling range, where the root font size is smallest. Desktop 1200px (1rem = 13.33px) · Tablet 768px (1rem = 16px) · Mobile 320px (1rem = 13.13px). On Desktop and Tablet it is the band breakpoint, so below it the next band takes over and sizes jump; below 320px the Mobile root stops shrinking. In code it feeds the root font-size formula of board 07; it has no utility.",
+          "values": {
+            "Desktop": {"alias": "Primitives:breakpoint/desktop"},
+            "Tablet": {"alias": "Primitives:breakpoint/tablet"},
+            "Mobile": 320
+          },
+          "id": "VariableID:18:7"
+        },
+        {
+          "name": "scale/max-width",
+          "type": "FLOAT",
+          "web": "var(--size-max-width)",
+          "scopes": [],
+          "description": "Viewport width above which the root font size stops growing. Desktop 5120px (1rem = 56.89px, covers 5K) · Tablet 960px (1rem = 20px) · Mobile 480px (1rem = 19.69px). Past it the root size stays fixed: on Tablet and Mobile the layout flows wider, on Desktop the 90rem page container stays centred. In code it feeds the root font-size formula of board 07; it has no utility.",
+          "values": {"Desktop": 5120, "Tablet": 960, "Mobile": 480},
+          "id": "VariableID:18:8"
+        },
+        {
+          "name": "grid/columns",
+          "type": "FLOAT",
+          "web": "var(--grid-columns)",
+          "scopes": [],
+          "description": "Column count. Bound by the Grid/Responsive style. Desktop 12 · Tablet 8 · Mobile 4. Tailwind: grid-cols-4 tablet:grid-cols-8 desktop:grid-cols-12",
+          "values": {"Desktop": 12, "Tablet": 8, "Mobile": 4},
+          "id": "VariableID:18:9"
+        },
+        {
+          "name": "grid/margin",
+          "type": "FLOAT",
+          "web": "var(--grid-margin)",
+          "scopes": [],
+          "description": "Page side margin. Bound by the Grid/Responsive style; in designs and in code use padding/page-x. Desktop 48px = 3rem · Tablet 32px = 2rem · Mobile 16px = 1rem. Tailwind: px-(--padding-page-x)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/48"},
+            "Tablet": {"alias": "Primitives:spacing/32"},
+            "Mobile": {"alias": "Primitives:spacing/16"}
+          },
+          "id": "VariableID:18:10"
+        },
+        {
+          "name": "grid/gutter",
+          "type": "FLOAT",
+          "web": "var(--grid-gutter)",
+          "scopes": [],
+          "description": "Gutter between columns. Bound by the Grid/Responsive style; in designs and in code use gap/gutter. Desktop 24px = 1.5rem · Tablet 24px = 1.5rem · Mobile 16px = 1rem. Tailwind: gap-(--gap-gutter)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/24"},
+            "Tablet": {"alias": "Primitives:spacing/24"},
+            "Mobile": {"alias": "Primitives:spacing/16"}
+          },
+          "id": "VariableID:18:11"
+        },
+        {
+          "name": "grid/column-width",
+          "type": "FLOAT",
+          "web": "var(--grid-column-width)",
+          "scopes": [],
+          "description": "Width of one column = (container − gutters) ÷ columns. Desktop 90px = 5.625rem · Tablet 67px = 4.1875rem · Mobile 77.5px = 4.84375rem. Reference only: columns are 1fr in CSS.",
+          "values": {"Desktop": 90, "Tablet": 67, "Mobile": 77.5},
+          "id": "VariableID:18:12"
+        },
+        {
+          "name": "grid/container",
+          "type": "FLOAT",
+          "web": "var(--grid-container)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Content width = artboard − 2 × margin. Desktop 1344px = 84rem · Tablet 704px = 44rem · Mobile 358px = 22.375rem. In code the content width comes from the 90rem page container minus padding/page-x on each side; read this token only for a fixed width or a max-width cap. Tailwind: max-w-(--grid-container)",
+          "values": {"Desktop": 1344, "Tablet": 704, "Mobile": 358},
+          "id": "VariableID:18:13"
+        },
+        {
+          "name": "col-span/1",
+          "type": "FLOAT",
+          "web": "var(--col-span-1)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of one column. Desktop 90px = 5.625rem · Tablet 67px = 4.1875rem · Mobile 77.5px = 4.84375rem. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-1) or max-w-(--col-span-1). Tailwind: col-span-1",
+          "values": {
+            "Desktop": {"alias": "Responsive:grid/column-width"},
+            "Tablet": {"alias": "Responsive:grid/column-width"},
+            "Mobile": {"alias": "Responsive:grid/column-width"}
+          },
+          "id": "VariableID:18:14"
+        },
+        {
+          "name": "col-span/2",
+          "type": "FLOAT",
+          "web": "var(--col-span-2)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 2 columns and 1 gutter. Desktop 204px = 12.75rem · Tablet 158px = 9.875rem · Mobile 171px = 10.6875rem. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-2) or max-w-(--col-span-2). Tailwind: col-span-2",
+          "values": {"Desktop": 204, "Tablet": 158, "Mobile": 171},
+          "id": "VariableID:18:15"
+        },
+        {
+          "name": "col-span/3",
+          "type": "FLOAT",
+          "web": "var(--col-span-3)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 3 columns and 2 gutters. Desktop 318px = 19.875rem · Tablet 249px = 15.5625rem · Mobile 264.5px = 16.53125rem. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-3) or max-w-(--col-span-3). Tailwind: col-span-3",
+          "values": {"Desktop": 318, "Tablet": 249, "Mobile": 264.5},
+          "id": "VariableID:18:16"
+        },
+        {
+          "name": "col-span/4",
+          "type": "FLOAT",
+          "web": "var(--col-span-4)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 4 columns and 3 gutters. Desktop 432px = 27rem · Tablet 340px = 21.25rem · Mobile 358px = 22.375rem. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-4) or max-w-(--col-span-4). Tailwind: col-span-4",
+          "values": {"Desktop": 432, "Tablet": 340, "Mobile": {"alias": "Responsive:grid/container"}},
+          "id": "VariableID:18:17"
+        },
+        {
+          "name": "col-span/5",
+          "type": "FLOAT",
+          "web": "var(--col-span-5)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 5 columns and 4 gutters. Desktop 546px = 34.125rem · Tablet 431px = 26.9375rem · Mobile 358px = 22.375rem. A span wider than the grid is capped at grid/container. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-5) or max-w-(--col-span-5). Tailwind: col-span-full tablet:col-span-5",
+          "values": {"Desktop": 546, "Tablet": 431, "Mobile": {"alias": "Responsive:grid/container"}},
+          "id": "VariableID:18:18"
+        },
+        {
+          "name": "col-span/6",
+          "type": "FLOAT",
+          "web": "var(--col-span-6)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 6 columns and 5 gutters. Desktop 660px = 41.25rem · Tablet 522px = 32.625rem · Mobile 358px = 22.375rem. A span wider than the grid is capped at grid/container. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-6) or max-w-(--col-span-6). Tailwind: col-span-full tablet:col-span-6",
+          "values": {"Desktop": 660, "Tablet": 522, "Mobile": {"alias": "Responsive:grid/container"}},
+          "id": "VariableID:18:19"
+        },
+        {
+          "name": "col-span/7",
+          "type": "FLOAT",
+          "web": "var(--col-span-7)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 7 columns and 6 gutters. Desktop 774px = 48.375rem · Tablet 613px = 38.3125rem · Mobile 358px = 22.375rem. A span wider than the grid is capped at grid/container. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-7) or max-w-(--col-span-7). Tailwind: col-span-full tablet:col-span-7",
+          "values": {"Desktop": 774, "Tablet": 613, "Mobile": {"alias": "Responsive:grid/container"}},
+          "id": "VariableID:18:20"
+        },
+        {
+          "name": "col-span/8",
+          "type": "FLOAT",
+          "web": "var(--col-span-8)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 8 columns and 7 gutters. Desktop 888px = 55.5rem · Tablet 704px = 44rem · Mobile 358px = 22.375rem. A span wider than the grid is capped at grid/container. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-8) or max-w-(--col-span-8). Tailwind: col-span-full tablet:col-span-8",
+          "values": {
+            "Desktop": 888,
+            "Tablet": {"alias": "Responsive:grid/container"},
+            "Mobile": {"alias": "Responsive:grid/container"}
+          },
+          "id": "VariableID:18:21"
+        },
+        {
+          "name": "col-span/9",
+          "type": "FLOAT",
+          "web": "var(--col-span-9)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 9 columns and 8 gutters. Desktop 1002px = 62.625rem · Tablet 704px = 44rem · Mobile 358px = 22.375rem. A span wider than the grid is capped at grid/container. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-9) or max-w-(--col-span-9). Tailwind: col-span-full desktop:col-span-9",
+          "values": {
+            "Desktop": 1002,
+            "Tablet": {"alias": "Responsive:grid/container"},
+            "Mobile": {"alias": "Responsive:grid/container"}
+          },
+          "id": "VariableID:18:22"
+        },
+        {
+          "name": "col-span/10",
+          "type": "FLOAT",
+          "web": "var(--col-span-10)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 10 columns and 9 gutters. Desktop 1116px = 69.75rem · Tablet 704px = 44rem · Mobile 358px = 22.375rem. A span wider than the grid is capped at grid/container. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-10) or max-w-(--col-span-10). Tailwind: col-span-full desktop:col-span-10",
+          "values": {
+            "Desktop": 1116,
+            "Tablet": {"alias": "Responsive:grid/container"},
+            "Mobile": {"alias": "Responsive:grid/container"}
+          },
+          "id": "VariableID:18:23"
+        },
+        {
+          "name": "col-span/11",
+          "type": "FLOAT",
+          "web": "var(--col-span-11)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 11 columns and 10 gutters. Desktop 1230px = 76.875rem · Tablet 704px = 44rem · Mobile 358px = 22.375rem. A span wider than the grid is capped at grid/container. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-11) or max-w-(--col-span-11). Tailwind: col-span-full desktop:col-span-11",
+          "values": {
+            "Desktop": 1230,
+            "Tablet": {"alias": "Responsive:grid/container"},
+            "Mobile": {"alias": "Responsive:grid/container"}
+          },
+          "id": "VariableID:18:24"
+        },
+        {
+          "name": "col-span/12",
+          "type": "FLOAT",
+          "web": "var(--col-span-12)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Width of 12 columns and 11 gutters. Desktop 1344px = 84rem · Tablet 704px = 44rem · Mobile 358px = 22.375rem. A span wider than the grid is capped at grid/container. In code, place blocks with the grid utility; read this token only for a fixed width or a max-width cap, as w-(--col-span-12) or max-w-(--col-span-12). Tailwind: col-span-full",
+          "values": {
+            "Desktop": {"alias": "Responsive:grid/container"},
+            "Tablet": {"alias": "Responsive:grid/container"},
+            "Mobile": {"alias": "Responsive:grid/container"}
+          },
+          "id": "VariableID:18:25"
+        },
+        {
+          "name": "max-width/display",
+          "type": "FLOAT",
+          "web": "var(--container-display)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Measure for full-width display lines. Desktop 1344px = 84rem (12 col) · Tablet 704px = 44rem (8 col) · Mobile 358px = 22.375rem (4 col). Put the text in an auto-layout wrapper set to Fill, bind the wrapper Max width to this token and set the text to Fill (Figma cannot bind a variable to Max width on a text layer itself). Tailwind: max-w-display",
+          "values": {
+            "Desktop": {"alias": "Responsive:col-span/12"},
+            "Tablet": {"alias": "Responsive:col-span/8"},
+            "Mobile": {"alias": "Responsive:col-span/4"}
+          },
+          "id": "VariableID:18:26"
+        },
+        {
+          "name": "max-width/title",
+          "type": "FLOAT",
+          "web": "var(--container-title)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Measure for section titles and headings. Desktop 660px = 41.25rem (6 col) · Tablet 522px = 32.625rem (6 col) · Mobile 358px = 22.375rem (4 col). Put the text in an auto-layout wrapper set to Fill, bind the wrapper Max width to this token and set the text to Fill (Figma cannot bind a variable to Max width on a text layer itself). Tailwind: max-w-title",
+          "values": {
+            "Desktop": {"alias": "Responsive:col-span/6"},
+            "Tablet": {"alias": "Responsive:col-span/6"},
+            "Mobile": {"alias": "Responsive:col-span/4"}
+          },
+          "id": "VariableID:18:27"
+        },
+        {
+          "name": "max-width/description",
+          "type": "FLOAT",
+          "web": "var(--container-description)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Measure for body copy and descriptions. Desktop 432px = 27rem (4 col) · Tablet 431px = 26.9375rem (5 col) · Mobile 358px = 22.375rem (4 col). Put the text in an auto-layout wrapper set to Fill, bind the wrapper Max width to this token and set the text to Fill (Figma cannot bind a variable to Max width on a text layer itself). Tailwind: max-w-description",
+          "values": {
+            "Desktop": {"alias": "Responsive:col-span/4"},
+            "Tablet": {"alias": "Responsive:col-span/5"},
+            "Mobile": {"alias": "Responsive:col-span/4"}
+          },
+          "id": "VariableID:18:28"
+        },
+        {
+          "name": "max-width/caption",
+          "type": "FLOAT",
+          "web": "var(--container-caption)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Measure for captions, notes and short labels. Desktop 318px = 19.875rem (3 col) · Tablet 340px = 21.25rem (4 col) · Mobile 358px = 22.375rem (4 col). Put the text in an auto-layout wrapper set to Fill, bind the wrapper Max width to this token and set the text to Fill (Figma cannot bind a variable to Max width on a text layer itself). Tailwind: max-w-caption",
+          "values": {
+            "Desktop": {"alias": "Responsive:col-span/3"},
+            "Tablet": {"alias": "Responsive:col-span/4"},
+            "Mobile": {"alias": "Responsive:col-span/4"}
+          },
+          "id": "VariableID:18:29"
+        },
+        {
+          "name": "padding/page-x",
+          "type": "FLOAT",
+          "web": "var(--padding-page-x)",
+          "scopes": ["GAP"],
+          "description": "Left and right page padding (= grid/margin). Desktop 48px = 3rem · Tablet 32px = 2rem · Mobile 16px = 1rem. Tailwind: px-(--padding-page-x)",
+          "values": {
+            "Desktop": {"alias": "Responsive:grid/margin"},
+            "Tablet": {"alias": "Responsive:grid/margin"},
+            "Mobile": {"alias": "Responsive:grid/margin"}
+          },
+          "id": "VariableID:18:30"
+        },
+        {
+          "name": "padding/section-y",
+          "type": "FLOAT",
+          "web": "var(--padding-section-y)",
+          "scopes": ["GAP"],
+          "description": "Top and bottom padding of a standard section. Desktop 160px = 10rem · Tablet 120px = 7.5rem · Mobile 80px = 5rem. Tailwind: py-(--padding-section-y)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/160"},
+            "Tablet": {"alias": "Primitives:spacing/120"},
+            "Mobile": {"alias": "Primitives:spacing/80"}
+          },
+          "id": "VariableID:18:31"
+        },
+        {
+          "name": "padding/section-y-sm",
+          "type": "FLOAT",
+          "web": "var(--padding-section-y-sm)",
+          "scopes": ["GAP"],
+          "description": "Top and bottom padding of a compact section. Desktop 80px = 5rem · Tablet 64px = 4rem · Mobile 48px = 3rem. Tailwind: py-(--padding-section-y-sm)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/80"},
+            "Tablet": {"alias": "Primitives:spacing/64"},
+            "Mobile": {"alias": "Primitives:spacing/48"}
+          },
+          "id": "VariableID:18:32"
+        },
+        {
+          "name": "padding/0",
+          "type": "FLOAT",
+          "web": "var(--padding-0)",
+          "scopes": ["GAP"],
+          "description": "Padding. 0px = 0rem on every breakpoint. Tailwind: p-(--padding-0)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/0"},
+            "Tablet": {"alias": "Primitives:spacing/0"},
+            "Mobile": {"alias": "Primitives:spacing/0"}
+          },
+          "id": "VariableID:18:33"
+        },
+        {
+          "name": "padding/4",
+          "type": "FLOAT",
+          "web": "var(--padding-4)",
+          "scopes": ["GAP"],
+          "description": "Padding. 4px = 0.25rem on every breakpoint. Tailwind: p-(--padding-4)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/4"},
+            "Tablet": {"alias": "Primitives:spacing/4"},
+            "Mobile": {"alias": "Primitives:spacing/4"}
+          },
+          "id": "VariableID:18:35"
+        },
+        {
+          "name": "padding/8",
+          "type": "FLOAT",
+          "web": "var(--padding-8)",
+          "scopes": ["GAP"],
+          "description": "Padding. 8px = 0.5rem on every breakpoint. Tailwind: p-(--padding-8)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/8"},
+            "Tablet": {"alias": "Primitives:spacing/8"},
+            "Mobile": {"alias": "Primitives:spacing/8"}
+          },
+          "id": "VariableID:18:37"
+        },
+        {
+          "name": "padding/12",
+          "type": "FLOAT",
+          "web": "var(--padding-12)",
+          "scopes": ["GAP"],
+          "description": "Padding. 12px = 0.75rem on every breakpoint. Tailwind: p-(--padding-12)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/12"},
+            "Tablet": {"alias": "Primitives:spacing/12"},
+            "Mobile": {"alias": "Primitives:spacing/12"}
+          },
+          "id": "VariableID:18:38"
+        },
+        {
+          "name": "padding/16",
+          "type": "FLOAT",
+          "web": "var(--padding-16)",
+          "scopes": ["GAP"],
+          "description": "Padding. 16px = 1rem on every breakpoint. Tailwind: p-(--padding-16)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/16"},
+            "Tablet": {"alias": "Primitives:spacing/16"},
+            "Mobile": {"alias": "Primitives:spacing/16"}
+          },
+          "id": "VariableID:18:39"
+        },
+        {
+          "name": "padding/20",
+          "type": "FLOAT",
+          "web": "var(--padding-20)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 20px = 1.25rem · Tablet 20px = 1.25rem · Mobile 16px = 1rem. Tailwind: p-(--padding-20)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/20"},
+            "Tablet": {"alias": "Primitives:spacing/20"},
+            "Mobile": {"alias": "Primitives:spacing/16"}
+          },
+          "id": "VariableID:18:40"
+        },
+        {
+          "name": "padding/24",
+          "type": "FLOAT",
+          "web": "var(--padding-24)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 24px = 1.5rem · Tablet 24px = 1.5rem · Mobile 20px = 1.25rem. Tailwind: p-(--padding-24)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/24"},
+            "Tablet": {"alias": "Primitives:spacing/24"},
+            "Mobile": {"alias": "Primitives:spacing/20"}
+          },
+          "id": "VariableID:18:41"
+        },
+        {
+          "name": "padding/32",
+          "type": "FLOAT",
+          "web": "var(--padding-32)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 32px = 2rem · Tablet 32px = 2rem · Mobile 24px = 1.5rem. Tailwind: p-(--padding-32)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/32"},
+            "Tablet": {"alias": "Primitives:spacing/32"},
+            "Mobile": {"alias": "Primitives:spacing/24"}
+          },
+          "id": "VariableID:18:42"
+        },
+        {
+          "name": "padding/40",
+          "type": "FLOAT",
+          "web": "var(--padding-40)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 40px = 2.5rem · Tablet 40px = 2.5rem · Mobile 32px = 2rem. Tailwind: p-(--padding-40)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/40"},
+            "Tablet": {"alias": "Primitives:spacing/40"},
+            "Mobile": {"alias": "Primitives:spacing/32"}
+          },
+          "id": "VariableID:18:43"
+        },
+        {
+          "name": "padding/48",
+          "type": "FLOAT",
+          "web": "var(--padding-48)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 48px = 3rem · Tablet 48px = 3rem · Mobile 40px = 2.5rem. Tailwind: p-(--padding-48)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/48"},
+            "Tablet": {"alias": "Primitives:spacing/48"},
+            "Mobile": {"alias": "Primitives:spacing/40"}
+          },
+          "id": "VariableID:18:44"
+        },
+        {
+          "name": "padding/56",
+          "type": "FLOAT",
+          "web": "var(--padding-56)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 56px = 3.5rem · Tablet 56px = 3.5rem · Mobile 48px = 3rem. Tailwind: p-(--padding-56)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/56"},
+            "Tablet": {"alias": "Primitives:spacing/56"},
+            "Mobile": {"alias": "Primitives:spacing/48"}
+          },
+          "id": "VariableID:18:45"
+        },
+        {
+          "name": "padding/64",
+          "type": "FLOAT",
+          "web": "var(--padding-64)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 64px = 4rem · Tablet 64px = 4rem · Mobile 56px = 3.5rem. Tailwind: p-(--padding-64)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/64"},
+            "Tablet": {"alias": "Primitives:spacing/64"},
+            "Mobile": {"alias": "Primitives:spacing/56"}
+          },
+          "id": "VariableID:18:46"
+        },
+        {
+          "name": "padding/80",
+          "type": "FLOAT",
+          "web": "var(--padding-80)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 80px = 5rem · Tablet 80px = 5rem · Mobile 64px = 4rem. Tailwind: p-(--padding-80)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/80"},
+            "Tablet": {"alias": "Primitives:spacing/80"},
+            "Mobile": {"alias": "Primitives:spacing/64"}
+          },
+          "id": "VariableID:18:47"
+        },
+        {
+          "name": "padding/120",
+          "type": "FLOAT",
+          "web": "var(--padding-120)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 120px = 7.5rem · Tablet 120px = 7.5rem · Mobile 80px = 5rem. Tailwind: p-(--padding-120)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/120"},
+            "Tablet": {"alias": "Primitives:spacing/120"},
+            "Mobile": {"alias": "Primitives:spacing/80"}
+          },
+          "id": "VariableID:18:48"
+        },
+        {
+          "name": "padding/160",
+          "type": "FLOAT",
+          "web": "var(--padding-160)",
+          "scopes": ["GAP"],
+          "description": "Padding. Desktop 160px = 10rem · Tablet 160px = 10rem · Mobile 120px = 7.5rem. Tailwind: p-(--padding-160)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/160"},
+            "Tablet": {"alias": "Primitives:spacing/160"},
+            "Mobile": {"alias": "Primitives:spacing/120"}
+          },
+          "id": "VariableID:18:49"
+        },
+        {
+          "name": "gap/gutter",
+          "type": "FLOAT",
+          "web": "var(--gap-gutter)",
+          "scopes": ["GAP"],
+          "description": "Gap between grid columns and cards (= grid/gutter). Desktop 24px = 1.5rem · Tablet 24px = 1.5rem · Mobile 16px = 1rem. Tailwind: gap-(--gap-gutter)",
+          "values": {
+            "Desktop": {"alias": "Responsive:grid/gutter"},
+            "Tablet": {"alias": "Responsive:grid/gutter"},
+            "Mobile": {"alias": "Responsive:grid/gutter"}
+          },
+          "id": "VariableID:18:50"
+        },
+        {
+          "name": "gap/0",
+          "type": "FLOAT",
+          "web": "var(--gap-0)",
+          "scopes": ["GAP"],
+          "description": "Gap. 0px = 0rem on every breakpoint. Tailwind: gap-(--gap-0)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/0"},
+            "Tablet": {"alias": "Primitives:spacing/0"},
+            "Mobile": {"alias": "Primitives:spacing/0"}
+          },
+          "id": "VariableID:18:51"
+        },
+        {
+          "name": "gap/4",
+          "type": "FLOAT",
+          "web": "var(--gap-4)",
+          "scopes": ["GAP"],
+          "description": "Gap. 4px = 0.25rem on every breakpoint. Tailwind: gap-(--gap-4)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/4"},
+            "Tablet": {"alias": "Primitives:spacing/4"},
+            "Mobile": {"alias": "Primitives:spacing/4"}
+          },
+          "id": "VariableID:18:53"
+        },
+        {
+          "name": "gap/8",
+          "type": "FLOAT",
+          "web": "var(--gap-8)",
+          "scopes": ["GAP"],
+          "description": "Gap. 8px = 0.5rem on every breakpoint. Tailwind: gap-(--gap-8)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/8"},
+            "Tablet": {"alias": "Primitives:spacing/8"},
+            "Mobile": {"alias": "Primitives:spacing/8"}
+          },
+          "id": "VariableID:18:55"
+        },
+        {
+          "name": "gap/12",
+          "type": "FLOAT",
+          "web": "var(--gap-12)",
+          "scopes": ["GAP"],
+          "description": "Gap. 12px = 0.75rem on every breakpoint. Tailwind: gap-(--gap-12)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/12"},
+            "Tablet": {"alias": "Primitives:spacing/12"},
+            "Mobile": {"alias": "Primitives:spacing/12"}
+          },
+          "id": "VariableID:18:56"
+        },
+        {
+          "name": "gap/16",
+          "type": "FLOAT",
+          "web": "var(--gap-16)",
+          "scopes": ["GAP"],
+          "description": "Gap. 16px = 1rem on every breakpoint. Tailwind: gap-(--gap-16)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/16"},
+            "Tablet": {"alias": "Primitives:spacing/16"},
+            "Mobile": {"alias": "Primitives:spacing/16"}
+          },
+          "id": "VariableID:18:57"
+        },
+        {
+          "name": "gap/20",
+          "type": "FLOAT",
+          "web": "var(--gap-20)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 20px = 1.25rem · Tablet 20px = 1.25rem · Mobile 16px = 1rem. Tailwind: gap-(--gap-20)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/20"},
+            "Tablet": {"alias": "Primitives:spacing/20"},
+            "Mobile": {"alias": "Primitives:spacing/16"}
+          },
+          "id": "VariableID:18:58"
+        },
+        {
+          "name": "gap/24",
+          "type": "FLOAT",
+          "web": "var(--gap-24)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 24px = 1.5rem · Tablet 24px = 1.5rem · Mobile 20px = 1.25rem. Tailwind: gap-(--gap-24)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/24"},
+            "Tablet": {"alias": "Primitives:spacing/24"},
+            "Mobile": {"alias": "Primitives:spacing/20"}
+          },
+          "id": "VariableID:18:59"
+        },
+        {
+          "name": "gap/32",
+          "type": "FLOAT",
+          "web": "var(--gap-32)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 32px = 2rem · Tablet 32px = 2rem · Mobile 24px = 1.5rem. Tailwind: gap-(--gap-32)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/32"},
+            "Tablet": {"alias": "Primitives:spacing/32"},
+            "Mobile": {"alias": "Primitives:spacing/24"}
+          },
+          "id": "VariableID:18:60"
+        },
+        {
+          "name": "gap/40",
+          "type": "FLOAT",
+          "web": "var(--gap-40)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 40px = 2.5rem · Tablet 40px = 2.5rem · Mobile 32px = 2rem. Tailwind: gap-(--gap-40)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/40"},
+            "Tablet": {"alias": "Primitives:spacing/40"},
+            "Mobile": {"alias": "Primitives:spacing/32"}
+          },
+          "id": "VariableID:18:61"
+        },
+        {
+          "name": "gap/48",
+          "type": "FLOAT",
+          "web": "var(--gap-48)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 48px = 3rem · Tablet 48px = 3rem · Mobile 40px = 2.5rem. Tailwind: gap-(--gap-48)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/48"},
+            "Tablet": {"alias": "Primitives:spacing/48"},
+            "Mobile": {"alias": "Primitives:spacing/40"}
+          },
+          "id": "VariableID:18:62"
+        },
+        {
+          "name": "gap/56",
+          "type": "FLOAT",
+          "web": "var(--gap-56)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 56px = 3.5rem · Tablet 56px = 3.5rem · Mobile 48px = 3rem. Tailwind: gap-(--gap-56)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/56"},
+            "Tablet": {"alias": "Primitives:spacing/56"},
+            "Mobile": {"alias": "Primitives:spacing/48"}
+          },
+          "id": "VariableID:18:63"
+        },
+        {
+          "name": "gap/64",
+          "type": "FLOAT",
+          "web": "var(--gap-64)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 64px = 4rem · Tablet 64px = 4rem · Mobile 56px = 3.5rem. Tailwind: gap-(--gap-64)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/64"},
+            "Tablet": {"alias": "Primitives:spacing/64"},
+            "Mobile": {"alias": "Primitives:spacing/56"}
+          },
+          "id": "VariableID:18:64"
+        },
+        {
+          "name": "gap/80",
+          "type": "FLOAT",
+          "web": "var(--gap-80)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 80px = 5rem · Tablet 80px = 5rem · Mobile 64px = 4rem. Tailwind: gap-(--gap-80)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/80"},
+            "Tablet": {"alias": "Primitives:spacing/80"},
+            "Mobile": {"alias": "Primitives:spacing/64"}
+          },
+          "id": "VariableID:18:65"
+        },
+        {
+          "name": "gap/120",
+          "type": "FLOAT",
+          "web": "var(--gap-120)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 120px = 7.5rem · Tablet 120px = 7.5rem · Mobile 80px = 5rem. Tailwind: gap-(--gap-120)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/120"},
+            "Tablet": {"alias": "Primitives:spacing/120"},
+            "Mobile": {"alias": "Primitives:spacing/80"}
+          },
+          "id": "VariableID:18:66"
+        },
+        {
+          "name": "gap/160",
+          "type": "FLOAT",
+          "web": "var(--gap-160)",
+          "scopes": ["GAP"],
+          "description": "Gap. Desktop 160px = 10rem · Tablet 160px = 10rem · Mobile 120px = 7.5rem. Tailwind: gap-(--gap-160)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/160"},
+            "Tablet": {"alias": "Primitives:spacing/160"},
+            "Mobile": {"alias": "Primitives:spacing/120"}
+          },
+          "id": "VariableID:18:67"
+        },
+        {
+          "name": "font-family/display",
+          "type": "STRING",
+          "web": "var(--font-display)",
+          "scopes": ["FONT_FAMILY"],
+          "description": "Hero and statement lines. Google Sans Flex on every breakpoint. Tailwind: font-display",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-family/sans"},
+            "Tablet": {"alias": "Primitives:font-family/sans"},
+            "Mobile": {"alias": "Primitives:font-family/sans"}
+          },
+          "id": "VariableID:18:68"
+        },
+        {
+          "name": "font-family/heading",
+          "type": "STRING",
+          "web": "var(--font-heading)",
+          "scopes": ["FONT_FAMILY"],
+          "description": "Section and card headings. Google Sans Flex on every breakpoint. Tailwind: font-heading",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-family/sans"},
+            "Tablet": {"alias": "Primitives:font-family/sans"},
+            "Mobile": {"alias": "Primitives:font-family/sans"}
+          },
+          "id": "VariableID:18:69"
+        },
+        {
+          "name": "font-family/body",
+          "type": "STRING",
+          "web": "var(--font-body)",
+          "scopes": ["FONT_FAMILY"],
+          "description": "Paragraphs and descriptions. Google Sans Flex on every breakpoint. Tailwind: font-body",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-family/sans"},
+            "Tablet": {"alias": "Primitives:font-family/sans"},
+            "Mobile": {"alias": "Primitives:font-family/sans"}
+          },
+          "id": "VariableID:18:70"
+        },
+        {
+          "name": "font-family/label",
+          "type": "STRING",
+          "web": "var(--font-label)",
+          "scopes": ["FONT_FAMILY"],
+          "description": "Buttons, links, navigation and form text. Google Sans Flex on every breakpoint. Tailwind: font-label",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-family/sans"},
+            "Tablet": {"alias": "Primitives:font-family/sans"},
+            "Mobile": {"alias": "Primitives:font-family/sans"}
+          },
+          "id": "VariableID:18:71"
+        },
+        {
+          "name": "font-family/overline",
+          "type": "STRING",
+          "web": "var(--font-overline)",
+          "scopes": ["FONT_FAMILY"],
+          "description": "Eyebrows, the project mark, tags and index numbers. Google Sans Code on every breakpoint. Tailwind: font-overline",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-family/mono"},
+            "Tablet": {"alias": "Primitives:font-family/mono"},
+            "Mobile": {"alias": "Primitives:font-family/mono"}
+          },
+          "id": "VariableID:18:72"
+        },
+        {
+          "name": "font-weight/display",
+          "type": "FLOAT",
+          "web": "var(--font-weight-display)",
+          "scopes": ["FONT_WEIGHT"],
+          "description": "Weight of the display styles: 500. Applied by the text-display-* utilities through their --font-weight companion; it has no utility of its own.",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-weight/medium"},
+            "Tablet": {"alias": "Primitives:font-weight/medium"},
+            "Mobile": {"alias": "Primitives:font-weight/medium"}
+          },
+          "id": "VariableID:18:73"
+        },
+        {
+          "name": "font-weight/heading",
+          "type": "FLOAT",
+          "web": "var(--font-weight-heading)",
+          "scopes": ["FONT_WEIGHT"],
+          "description": "Weight of the heading styles: 400. Applied by the text-heading-* utilities through their --font-weight companion; it has no utility of its own.",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-weight/regular"},
+            "Tablet": {"alias": "Primitives:font-weight/regular"},
+            "Mobile": {"alias": "Primitives:font-weight/regular"}
+          },
+          "id": "VariableID:18:74"
+        },
+        {
+          "name": "font-weight/body",
+          "type": "FLOAT",
+          "web": "var(--font-weight-body)",
+          "scopes": ["FONT_WEIGHT"],
+          "description": "Weight of the body styles: 300. Applied by the text-body-* utilities through their --font-weight companion; it has no utility of its own.",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-weight/light"},
+            "Tablet": {"alias": "Primitives:font-weight/light"},
+            "Mobile": {"alias": "Primitives:font-weight/light"}
+          },
+          "id": "VariableID:18:75"
+        },
+        {
+          "name": "font-weight/label",
+          "type": "FLOAT",
+          "web": "var(--font-weight-label)",
+          "scopes": ["FONT_WEIGHT"],
+          "description": "Weight of the label styles: 400. Applied by the text-label-* utilities through their --font-weight companion; it has no utility of its own.",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-weight/regular"},
+            "Tablet": {"alias": "Primitives:font-weight/regular"},
+            "Mobile": {"alias": "Primitives:font-weight/regular"}
+          },
+          "id": "VariableID:18:76"
+        },
+        {
+          "name": "font-weight/overline",
+          "type": "FLOAT",
+          "web": "var(--font-weight-overline)",
+          "scopes": ["FONT_WEIGHT"],
+          "description": "Weight of the overline styles: 400. Applied by the text-overline-* utilities through their --font-weight companion; it has no utility of its own.",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-weight/regular"},
+            "Tablet": {"alias": "Primitives:font-weight/regular"},
+            "Mobile": {"alias": "Primitives:font-weight/regular"}
+          },
+          "id": "VariableID:18:77"
+        },
+        {
+          "name": "font-weight/mono",
+          "type": "FLOAT",
+          "web": "var(--font-weight-mono)",
+          "scopes": ["FONT_WEIGHT"],
+          "description": "Weight of the mono styles: 300. Applied by the text-mono-* utilities through their --font-weight companion; it has no utility of its own.",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-weight/light"},
+            "Tablet": {"alias": "Primitives:font-weight/light"},
+            "Mobile": {"alias": "Primitives:font-weight/light"}
+          },
+          "id": "VariableID:18:78"
+        },
+        {
+          "name": "font-size/display/xl",
+          "type": "FLOAT",
+          "web": "var(--text-display-xl)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 192px = 12rem · Tablet 96px = 6rem · Mobile 48px = 3rem. Tailwind: text-display-xl",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/192"},
+            "Tablet": {"alias": "Primitives:font-size/96"},
+            "Mobile": {"alias": "Primitives:font-size/48"}
+          },
+          "id": "VariableID:18:79"
+        },
+        {
+          "name": "font-size/display/lg",
+          "type": "FLOAT",
+          "web": "var(--text-display-lg)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 128px = 8rem · Tablet 80px = 5rem · Mobile 48px = 3rem. Tailwind: text-display-lg",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/128"},
+            "Tablet": {"alias": "Primitives:font-size/80"},
+            "Mobile": {"alias": "Primitives:font-size/48"}
+          },
+          "id": "VariableID:18:80"
+        },
+        {
+          "name": "font-size/display/md",
+          "type": "FLOAT",
+          "web": "var(--text-display-md)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 96px = 6rem · Tablet 64px = 4rem · Mobile 48px = 3rem. Tailwind: text-display-md",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/96"},
+            "Tablet": {"alias": "Primitives:font-size/64"},
+            "Mobile": {"alias": "Primitives:font-size/48"}
+          },
+          "id": "VariableID:18:81"
+        },
+        {
+          "name": "font-size/heading/2xl",
+          "type": "FLOAT",
+          "web": "var(--text-heading-2xl)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 64px = 4rem · Tablet 56px = 3.5rem · Mobile 48px = 3rem. Tailwind: text-heading-2xl",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/64"},
+            "Tablet": {"alias": "Primitives:font-size/56"},
+            "Mobile": {"alias": "Primitives:font-size/48"}
+          },
+          "id": "VariableID:18:82"
+        },
+        {
+          "name": "font-size/heading/xl",
+          "type": "FLOAT",
+          "web": "var(--text-heading-xl)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 48px = 3rem · Tablet 44px = 2.75rem · Mobile 40px = 2.5rem. Tailwind: text-heading-xl",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/48"},
+            "Tablet": {"alias": "Primitives:font-size/44"},
+            "Mobile": {"alias": "Primitives:font-size/40"}
+          },
+          "id": "VariableID:18:83"
+        },
+        {
+          "name": "font-size/heading/lg",
+          "type": "FLOAT",
+          "web": "var(--text-heading-lg)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 40px = 2.5rem · Tablet 36px = 2.25rem · Mobile 32px = 2rem. Tailwind: text-heading-lg",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/40"},
+            "Tablet": {"alias": "Primitives:font-size/36"},
+            "Mobile": {"alias": "Primitives:font-size/32"}
+          },
+          "id": "VariableID:18:84"
+        },
+        {
+          "name": "font-size/heading/md",
+          "type": "FLOAT",
+          "web": "var(--text-heading-md)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 32px = 2rem · Tablet 28px = 1.75rem · Mobile 24px = 1.5rem. Tailwind: text-heading-md",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/32"},
+            "Tablet": {"alias": "Primitives:font-size/28"},
+            "Mobile": {"alias": "Primitives:font-size/24"}
+          },
+          "id": "VariableID:18:85"
+        },
+        {
+          "name": "font-size/heading/sm",
+          "type": "FLOAT",
+          "web": "var(--text-heading-sm)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 24px = 1.5rem · Tablet 24px = 1.5rem · Mobile 20px = 1.25rem. Tailwind: text-heading-sm",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/24"},
+            "Tablet": {"alias": "Primitives:font-size/24"},
+            "Mobile": {"alias": "Primitives:font-size/20"}
+          },
+          "id": "VariableID:18:86"
+        },
+        {
+          "name": "font-size/heading/xs",
+          "type": "FLOAT",
+          "web": "var(--text-heading-xs)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 20px = 1.25rem · Tablet 20px = 1.25rem · Mobile 18px = 1.125rem. Tailwind: text-heading-xs",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/20"},
+            "Tablet": {"alias": "Primitives:font-size/20"},
+            "Mobile": {"alias": "Primitives:font-size/18"}
+          },
+          "id": "VariableID:18:87"
+        },
+        {
+          "name": "font-size/body/xl",
+          "type": "FLOAT",
+          "web": "var(--text-body-xl)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 24px = 1.5rem · Tablet 24px = 1.5rem · Mobile 20px = 1.25rem. Tailwind: text-body-xl",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/24"},
+            "Tablet": {"alias": "Primitives:font-size/24"},
+            "Mobile": {"alias": "Primitives:font-size/20"}
+          },
+          "id": "VariableID:18:88"
+        },
+        {
+          "name": "font-size/body/lg",
+          "type": "FLOAT",
+          "web": "var(--text-body-lg)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. Desktop 20px = 1.25rem · Tablet 20px = 1.25rem · Mobile 18px = 1.125rem. Tailwind: text-body-lg",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/20"},
+            "Tablet": {"alias": "Primitives:font-size/20"},
+            "Mobile": {"alias": "Primitives:font-size/18"}
+          },
+          "id": "VariableID:18:89"
+        },
+        {
+          "name": "font-size/body/md",
+          "type": "FLOAT",
+          "web": "var(--text-body-md)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 16px = 1rem on every breakpoint. Tailwind: text-body-md",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/16"},
+            "Tablet": {"alias": "Primitives:font-size/16"},
+            "Mobile": {"alias": "Primitives:font-size/16"}
+          },
+          "id": "VariableID:18:90"
+        },
+        {
+          "name": "font-size/body/sm",
+          "type": "FLOAT",
+          "web": "var(--text-body-sm)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 14px = 0.875rem on every breakpoint. Tailwind: text-body-sm",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/14"},
+            "Tablet": {"alias": "Primitives:font-size/14"},
+            "Mobile": {"alias": "Primitives:font-size/14"}
+          },
+          "id": "VariableID:18:91"
+        },
+        {
+          "name": "font-size/body/xs",
+          "type": "FLOAT",
+          "web": "var(--text-body-xs)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 12px = 0.75rem on every breakpoint. In code it never renders below 11px: max(0.75rem, 11px). Tailwind: text-body-xs",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/12"},
+            "Tablet": {"alias": "Primitives:font-size/12"},
+            "Mobile": {"alias": "Primitives:font-size/12"}
+          },
+          "id": "VariableID:18:92"
+        },
+        {
+          "name": "font-size/label/lg",
+          "type": "FLOAT",
+          "web": "var(--text-label-lg)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 16px = 1rem on every breakpoint. Tailwind: text-label-lg",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/16"},
+            "Tablet": {"alias": "Primitives:font-size/16"},
+            "Mobile": {"alias": "Primitives:font-size/16"}
+          },
+          "id": "VariableID:18:93"
+        },
+        {
+          "name": "font-size/label/md",
+          "type": "FLOAT",
+          "web": "var(--text-label-md)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 14px = 0.875rem on every breakpoint. Tailwind: text-label-md",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/14"},
+            "Tablet": {"alias": "Primitives:font-size/14"},
+            "Mobile": {"alias": "Primitives:font-size/14"}
+          },
+          "id": "VariableID:18:94"
+        },
+        {
+          "name": "font-size/label/sm",
+          "type": "FLOAT",
+          "web": "var(--text-label-sm)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 12px = 0.75rem on every breakpoint. In code it never renders below 11px: max(0.75rem, 11px). Tailwind: text-label-sm",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/12"},
+            "Tablet": {"alias": "Primitives:font-size/12"},
+            "Mobile": {"alias": "Primitives:font-size/12"}
+          },
+          "id": "VariableID:18:95"
+        },
+        {
+          "name": "font-size/overline/md",
+          "type": "FLOAT",
+          "web": "var(--text-overline-md)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 14px = 0.875rem on every breakpoint. Tailwind: text-overline-md",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/14"},
+            "Tablet": {"alias": "Primitives:font-size/14"},
+            "Mobile": {"alias": "Primitives:font-size/14"}
+          },
+          "id": "VariableID:18:96"
+        },
+        {
+          "name": "font-size/overline/sm",
+          "type": "FLOAT",
+          "web": "var(--text-overline-sm)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 12px = 0.75rem on every breakpoint. In code it never renders below 11px: max(0.75rem, 11px). Tailwind: text-overline-sm",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/12"},
+            "Tablet": {"alias": "Primitives:font-size/12"},
+            "Mobile": {"alias": "Primitives:font-size/12"}
+          },
+          "id": "VariableID:18:97"
+        },
+        {
+          "name": "font-size/mono/md",
+          "type": "FLOAT",
+          "web": "var(--text-mono-md)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 14px = 0.875rem on every breakpoint. Tailwind: text-mono-md",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/14"},
+            "Tablet": {"alias": "Primitives:font-size/14"},
+            "Mobile": {"alias": "Primitives:font-size/14"}
+          },
+          "id": "VariableID:18:98"
+        },
+        {
+          "name": "font-size/mono/sm",
+          "type": "FLOAT",
+          "web": "var(--text-mono-sm)",
+          "scopes": ["FONT_SIZE"],
+          "description": "Font size. 12px = 0.75rem on every breakpoint. In code it never renders below 11px: max(0.75rem, 11px). Tailwind: text-mono-sm",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-size/12"},
+            "Tablet": {"alias": "Primitives:font-size/12"},
+            "Mobile": {"alias": "Primitives:font-size/12"}
+          },
+          "id": "VariableID:18:99"
+        },
+        {
+          "name": "line-height/display/xl",
+          "type": "FLOAT",
+          "web": "var(--text-display-xl--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 176px = 11rem · Tablet 88px = 5.5rem · Mobile 44px = 2.75rem. Ratio to font size: 0.917 / 0.917 / 0.917. Applied by text-display-xl through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/176"},
+            "Tablet": {"alias": "Primitives:line-height/88"},
+            "Mobile": {"alias": "Primitives:line-height/44"}
+          },
+          "id": "VariableID:18:100"
+        },
+        {
+          "name": "line-height/display/lg",
+          "type": "FLOAT",
+          "web": "var(--text-display-lg--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 116px = 7.25rem · Tablet 72px = 4.5rem · Mobile 44px = 2.75rem. Ratio to font size: 0.906 / 0.900 / 0.917. Applied by text-display-lg through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/116"},
+            "Tablet": {"alias": "Primitives:line-height/72"},
+            "Mobile": {"alias": "Primitives:line-height/44"}
+          },
+          "id": "VariableID:18:101"
+        },
+        {
+          "name": "line-height/display/md",
+          "type": "FLOAT",
+          "web": "var(--text-display-md--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 88px = 5.5rem · Tablet 60px = 3.75rem · Mobile 44px = 2.75rem. Ratio to font size: 0.917 / 0.938 / 0.917. Applied by text-display-md through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/88"},
+            "Tablet": {"alias": "Primitives:line-height/60"},
+            "Mobile": {"alias": "Primitives:line-height/44"}
+          },
+          "id": "VariableID:18:102"
+        },
+        {
+          "name": "line-height/heading/2xl",
+          "type": "FLOAT",
+          "web": "var(--text-heading-2xl--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 68px = 4.25rem · Tablet 60px = 3.75rem · Mobile 52px = 3.25rem. Ratio to font size: 1.063 / 1.071 / 1.083. Applied by text-heading-2xl through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/68"},
+            "Tablet": {"alias": "Primitives:line-height/60"},
+            "Mobile": {"alias": "Primitives:line-height/52"}
+          },
+          "id": "VariableID:18:103"
+        },
+        {
+          "name": "line-height/heading/xl",
+          "type": "FLOAT",
+          "web": "var(--text-heading-xl--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 52px = 3.25rem · Tablet 48px = 3rem · Mobile 44px = 2.75rem. Ratio to font size: 1.083 / 1.091 / 1.100. Applied by text-heading-xl through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/52"},
+            "Tablet": {"alias": "Primitives:line-height/48"},
+            "Mobile": {"alias": "Primitives:line-height/44"}
+          },
+          "id": "VariableID:18:104"
+        },
+        {
+          "name": "line-height/heading/lg",
+          "type": "FLOAT",
+          "web": "var(--text-heading-lg--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 44px = 2.75rem · Tablet 40px = 2.5rem · Mobile 36px = 2.25rem. Ratio to font size: 1.100 / 1.111 / 1.125. Applied by text-heading-lg through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/44"},
+            "Tablet": {"alias": "Primitives:line-height/40"},
+            "Mobile": {"alias": "Primitives:line-height/36"}
+          },
+          "id": "VariableID:18:105"
+        },
+        {
+          "name": "line-height/heading/md",
+          "type": "FLOAT",
+          "web": "var(--text-heading-md--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 36px = 2.25rem · Tablet 32px = 2rem · Mobile 28px = 1.75rem. Ratio to font size: 1.125 / 1.143 / 1.167. Applied by text-heading-md through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/36"},
+            "Tablet": {"alias": "Primitives:line-height/32"},
+            "Mobile": {"alias": "Primitives:line-height/28"}
+          },
+          "id": "VariableID:18:106"
+        },
+        {
+          "name": "line-height/heading/sm",
+          "type": "FLOAT",
+          "web": "var(--text-heading-sm--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 28px = 1.75rem · Tablet 28px = 1.75rem · Mobile 24px = 1.5rem. Ratio to font size: 1.167 / 1.167 / 1.200. Applied by text-heading-sm through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/28"},
+            "Tablet": {"alias": "Primitives:line-height/28"},
+            "Mobile": {"alias": "Primitives:line-height/24"}
+          },
+          "id": "VariableID:18:107"
+        },
+        {
+          "name": "line-height/heading/xs",
+          "type": "FLOAT",
+          "web": "var(--text-heading-xs--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 24px = 1.5rem on every breakpoint. Ratio to font size: 1.200 / 1.200 / 1.333. Applied by text-heading-xs through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/24"},
+            "Tablet": {"alias": "Primitives:line-height/24"},
+            "Mobile": {"alias": "Primitives:line-height/24"}
+          },
+          "id": "VariableID:18:108"
+        },
+        {
+          "name": "line-height/body/xl",
+          "type": "FLOAT",
+          "web": "var(--text-body-xl--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. Desktop 32px = 2rem · Tablet 32px = 2rem · Mobile 28px = 1.75rem. Ratio to font size: 1.333 / 1.333 / 1.400. Applied by text-body-xl through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/32"},
+            "Tablet": {"alias": "Primitives:line-height/32"},
+            "Mobile": {"alias": "Primitives:line-height/28"}
+          },
+          "id": "VariableID:18:109"
+        },
+        {
+          "name": "line-height/body/lg",
+          "type": "FLOAT",
+          "web": "var(--text-body-lg--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 28px = 1.75rem on every breakpoint. Ratio to font size: 1.400 / 1.400 / 1.556. Applied by text-body-lg through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/28"},
+            "Tablet": {"alias": "Primitives:line-height/28"},
+            "Mobile": {"alias": "Primitives:line-height/28"}
+          },
+          "id": "VariableID:18:110"
+        },
+        {
+          "name": "line-height/body/md",
+          "type": "FLOAT",
+          "web": "var(--text-body-md--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 24px = 1.5rem on every breakpoint. Ratio to font size: 1.500 / 1.500 / 1.500. Applied by text-body-md through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/24"},
+            "Tablet": {"alias": "Primitives:line-height/24"},
+            "Mobile": {"alias": "Primitives:line-height/24"}
+          },
+          "id": "VariableID:18:111"
+        },
+        {
+          "name": "line-height/body/sm",
+          "type": "FLOAT",
+          "web": "var(--text-body-sm--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 20px = 1.25rem on every breakpoint. Ratio to font size: 1.429 / 1.429 / 1.429. Applied by text-body-sm through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/20"},
+            "Tablet": {"alias": "Primitives:line-height/20"},
+            "Mobile": {"alias": "Primitives:line-height/20"}
+          },
+          "id": "VariableID:18:112"
+        },
+        {
+          "name": "line-height/body/xs",
+          "type": "FLOAT",
+          "web": "var(--text-body-xs--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 16px = 1rem on every breakpoint. Ratio to font size: 1.333 / 1.333 / 1.333. Applied by text-body-xs through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/16"},
+            "Tablet": {"alias": "Primitives:line-height/16"},
+            "Mobile": {"alias": "Primitives:line-height/16"}
+          },
+          "id": "VariableID:18:113"
+        },
+        {
+          "name": "line-height/label/lg",
+          "type": "FLOAT",
+          "web": "var(--text-label-lg--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 24px = 1.5rem on every breakpoint. Ratio to font size: 1.500 / 1.500 / 1.500. Applied by text-label-lg through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/24"},
+            "Tablet": {"alias": "Primitives:line-height/24"},
+            "Mobile": {"alias": "Primitives:line-height/24"}
+          },
+          "id": "VariableID:18:114"
+        },
+        {
+          "name": "line-height/label/md",
+          "type": "FLOAT",
+          "web": "var(--text-label-md--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 20px = 1.25rem on every breakpoint. Ratio to font size: 1.429 / 1.429 / 1.429. Applied by text-label-md through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/20"},
+            "Tablet": {"alias": "Primitives:line-height/20"},
+            "Mobile": {"alias": "Primitives:line-height/20"}
+          },
+          "id": "VariableID:18:115"
+        },
+        {
+          "name": "line-height/label/sm",
+          "type": "FLOAT",
+          "web": "var(--text-label-sm--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 16px = 1rem on every breakpoint. Ratio to font size: 1.333 / 1.333 / 1.333. Applied by text-label-sm through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/16"},
+            "Tablet": {"alias": "Primitives:line-height/16"},
+            "Mobile": {"alias": "Primitives:line-height/16"}
+          },
+          "id": "VariableID:18:116"
+        },
+        {
+          "name": "line-height/overline/md",
+          "type": "FLOAT",
+          "web": "var(--text-overline-md--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 20px = 1.25rem on every breakpoint. Ratio to font size: 1.429 / 1.429 / 1.429. Applied by text-overline-md through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/20"},
+            "Tablet": {"alias": "Primitives:line-height/20"},
+            "Mobile": {"alias": "Primitives:line-height/20"}
+          },
+          "id": "VariableID:18:117"
+        },
+        {
+          "name": "line-height/overline/sm",
+          "type": "FLOAT",
+          "web": "var(--text-overline-sm--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 16px = 1rem on every breakpoint. Ratio to font size: 1.333 / 1.333 / 1.333. Applied by text-overline-sm through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/16"},
+            "Tablet": {"alias": "Primitives:line-height/16"},
+            "Mobile": {"alias": "Primitives:line-height/16"}
+          },
+          "id": "VariableID:18:118"
+        },
+        {
+          "name": "line-height/mono/md",
+          "type": "FLOAT",
+          "web": "var(--text-mono-md--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 20px = 1.25rem on every breakpoint. Ratio to font size: 1.429 / 1.429 / 1.429. Applied by text-mono-md through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/20"},
+            "Tablet": {"alias": "Primitives:line-height/20"},
+            "Mobile": {"alias": "Primitives:line-height/20"}
+          },
+          "id": "VariableID:18:119"
+        },
+        {
+          "name": "line-height/mono/sm",
+          "type": "FLOAT",
+          "web": "var(--text-mono-sm--line-height)",
+          "scopes": ["LINE_HEIGHT"],
+          "description": "Line height. 16px = 1rem on every breakpoint. Ratio to font size: 1.333 / 1.333 / 1.333. Applied by text-mono-sm through its --line-height companion.",
+          "values": {
+            "Desktop": {"alias": "Primitives:line-height/16"},
+            "Tablet": {"alias": "Primitives:line-height/16"},
+            "Mobile": {"alias": "Primitives:line-height/16"}
+          },
+          "id": "VariableID:18:120"
+        },
+        {
+          "name": "layout/header-height",
+          "type": "FLOAT",
+          "web": "var(--layout-header-height)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Height of the header bar. Desktop 64px = 4rem · Tablet 64px = 4rem · Mobile 56px = 3.5rem. Tailwind: h-(--layout-header-height)",
+          "values": {
+            "Desktop": {"alias": "Primitives:spacing/64"},
+            "Tablet": {"alias": "Primitives:spacing/64"},
+            "Mobile": {"alias": "Primitives:spacing/56"}
+          },
+          "id": "VariableID:26:9"
+        },
+        {
+          "name": "scale/reference-height",
+          "type": "FLOAT",
+          "web": "var(--size-reference-height)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "Nominal viewport height of the artboard. Bind the height of full-screen sections to it in Figma; in code they are min-height: 100svh, never a fixed height. Desktop 800px = 50rem · Tablet 1024px = 64rem · Mobile 844px = 52.75rem. No CSS rule reads it; it has no utility.",
+          "values": {"Desktop": 800, "Tablet": 1024, "Mobile": 844},
+          "id": "VariableID:30:35"
+        },
+        {
+          "name": "scale/safe-height",
+          "type": "FLOAT",
+          "web": "var(--size-safe-height)",
+          "scopes": [],
+          "description": "Smallest viewport height, in design px, that a full-screen or pinned scene must still fit. On Desktop the root font size follows the viewport height once the viewport is wider than 2.25:1, so this height is always available; on Tablet and Mobile a pinned scene falls back to normal flow when the viewport is shorter. Desktop 640px = 40rem · Tablet 544px = 34rem · Mobile 560px = 35rem. In code the ultrawide guard of the theme CSS reads the Desktop value, and on Tablet and Mobile the pinned-scene fallback compares the viewport height with this value; it has no utility.",
+          "values": {"Desktop": 640, "Tablet": 544, "Mobile": 560},
+          "id": "VariableID:30:36"
+        },
+        {
+          "name": "font-family/mono",
+          "type": "STRING",
+          "web": "var(--font-mono)",
+          "scopes": ["FONT_FAMILY"],
+          "description": "Technical labels and data. Google Sans Code on every breakpoint. The role and the primitive share one CSS variable, --font-mono. Tailwind: font-mono",
+          "values": {
+            "Desktop": {"alias": "Primitives:font-family/mono"},
+            "Tablet": {"alias": "Primitives:font-family/mono"},
+            "Mobile": {"alias": "Primitives:font-family/mono"}
+          },
+          "id": "VariableID:106:111"
+        }
+      ],
+      "id": "VariableCollectionId:18:4"
+    },
+    {
+      "name": "Component",
+      "role": "component",
+      "modes": ["Value"],
+      "hiddenFromPublishing": false,
+      "variables": [
+        {
+          "name": "control/height/sm",
+          "type": "FLOAT",
+          "web": "var(--control-height-sm)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "32px = 2rem. Compact controls: small buttons, small icon buttons and the hotspot label. Tailwind: h-(--control-height-sm)",
+          "values": {"Value": {"alias": "Primitives:spacing/32"}},
+          "id": "VariableID:19:3"
+        },
+        {
+          "name": "control/height/md",
+          "type": "FLOAT",
+          "web": "var(--control-height-md)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "40px = 2.5rem. Default buttons and icon buttons. Tailwind: h-(--control-height-md)",
+          "values": {"Value": {"alias": "Primitives:spacing/40"}},
+          "id": "VariableID:19:4"
+        },
+        {
+          "name": "control/height/lg",
+          "type": "FLOAT",
+          "web": "var(--control-height-lg)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "48px = 3rem. Inputs and primary calls to action. Meets the 44px target of WCAG 2.5.5 wherever 1rem is at least 14.67px: from 358px wide on mobile, always on tablet, and from 1320px wide and 587px tall on desktop. Below that it renders smaller, for example 39.4px at 320px wide and 40px at 1200px wide. Tailwind: h-(--control-height-lg)",
+          "values": {"Value": {"alias": "Primitives:spacing/48"}},
+          "id": "VariableID:19:5"
+        },
+        {
+          "name": "control/padding-x/sm",
+          "type": "FLOAT",
+          "web": "var(--control-padding-x-sm)",
+          "scopes": ["GAP"],
+          "description": "12px = 0.75rem. Horizontal padding of small controls. Tailwind: px-(--control-padding-x-sm)",
+          "values": {"Value": {"alias": "Primitives:spacing/12"}},
+          "id": "VariableID:19:7"
+        },
+        {
+          "name": "control/padding-x/md",
+          "type": "FLOAT",
+          "web": "var(--control-padding-x-md)",
+          "scopes": ["GAP"],
+          "description": "16px = 1rem. Horizontal padding of medium controls. Tailwind: px-(--control-padding-x-md)",
+          "values": {"Value": {"alias": "Primitives:spacing/16"}},
+          "id": "VariableID:19:8"
+        },
+        {
+          "name": "control/padding-x/lg",
+          "type": "FLOAT",
+          "web": "var(--control-padding-x-lg)",
+          "scopes": ["GAP"],
+          "description": "24px = 1.5rem. Horizontal padding of large controls. Tailwind: px-(--control-padding-x-lg)",
+          "values": {"Value": {"alias": "Primitives:spacing/24"}},
+          "id": "VariableID:19:9"
+        },
+        {
+          "name": "control/gap",
+          "type": "FLOAT",
+          "web": "var(--control-gap)",
+          "scopes": ["GAP"],
+          "description": "8px = 0.5rem. Gap between an icon and its label inside a control. Tailwind: gap-(--control-gap)",
+          "values": {"Value": {"alias": "Primitives:spacing/8"}},
+          "id": "VariableID:19:11"
+        },
+        {
+          "name": "control/radius",
+          "type": "FLOAT",
+          "web": "var(--control-radius)",
+          "scopes": ["CORNER_RADIUS"],
+          "description": "9999px in Figma, calc(infinity * 1px) in code: fully rounded. Pill shape for buttons, inputs, tags and icon buttons. Tailwind: rounded-(--control-radius)",
+          "values": {"Value": {"alias": "Primitives:radius/full"}},
+          "id": "VariableID:19:12"
+        },
+        {
+          "name": "control/border-width",
+          "type": "FLOAT",
+          "web": "var(--control-border-width)",
+          "scopes": ["STROKE_FLOAT"],
+          "description": "1px in Figma and in code: it does not scale with the root font size. Border of outlined controls, inputs, tags and cards; dividers use divider/width. Tailwind: border-(length:--control-border-width)",
+          "values": {"Value": {"alias": "Primitives:border-width/1"}},
+          "id": "VariableID:19:13"
+        },
+        {
+          "name": "icon/size/sm",
+          "type": "FLOAT",
+          "web": "var(--icon-size-sm)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "16px = 1rem. Small icons. Tailwind: size-(--icon-size-sm)",
+          "values": {"Value": {"alias": "Primitives:spacing/16"}},
+          "id": "VariableID:19:14"
+        },
+        {
+          "name": "icon/size/md",
+          "type": "FLOAT",
+          "web": "var(--icon-size-md)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "20px = 1.25rem. Default icons inside controls. Tailwind: size-(--icon-size-md)",
+          "values": {"Value": {"alias": "Primitives:spacing/20"}},
+          "id": "VariableID:19:15"
+        },
+        {
+          "name": "icon/size/lg",
+          "type": "FLOAT",
+          "web": "var(--icon-size-lg)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "24px = 1.5rem. Large icons and standalone icon buttons. Tailwind: size-(--icon-size-lg)",
+          "values": {"Value": {"alias": "Primitives:spacing/24"}},
+          "id": "VariableID:19:16"
+        },
+        {
+          "name": "card/radius",
+          "type": "FLOAT",
+          "web": "var(--card-radius)",
+          "scopes": ["CORNER_RADIUS"],
+          "description": "24px = 1.5rem. Corner radius of cards and panels. Tailwind: rounded-(--card-radius)",
+          "values": {"Value": {"alias": "Primitives:radius/24"}},
+          "id": "VariableID:19:17"
+        },
+        {
+          "name": "card/radius-sm",
+          "type": "FLOAT",
+          "web": "var(--card-radius-sm)",
+          "scopes": ["CORNER_RADIUS"],
+          "description": "16px = 1rem. Corner radius of small cards, menus and popovers. Tailwind: rounded-(--card-radius-sm)",
+          "values": {"Value": {"alias": "Primitives:radius/16"}},
+          "id": "VariableID:19:18"
+        },
+        {
+          "name": "media/radius",
+          "type": "FLOAT",
+          "web": "var(--media-radius)",
+          "scopes": ["CORNER_RADIUS"],
+          "description": "32px = 2rem. Corner radius of media and 3D stage frames. Tailwind: rounded-(--media-radius)",
+          "values": {"Value": {"alias": "Primitives:radius/32"}},
+          "id": "VariableID:19:19"
+        },
+        {
+          "name": "focus-ring/width",
+          "type": "FLOAT",
+          "web": "var(--focus-ring-width)",
+          "scopes": ["STROKE_FLOAT"],
+          "description": "2px in Figma and in code: it does not scale with the root font size. Thickness of the keyboard focus ring. Tailwind: outline-(length:--focus-ring-width)",
+          "values": {"Value": {"alias": "Primitives:border-width/2"}},
+          "id": "VariableID:19:20"
+        },
+        {
+          "name": "focus-ring/offset",
+          "type": "FLOAT",
+          "web": "var(--focus-ring-offset)",
+          "scopes": ["GAP"],
+          "description": "2px in Figma and in code: it does not scale with the root font size. Gap between an element and its focus ring. In Figma, bind it to the padding of the ring frame, as the board 06 samples do; the UI kit ring layers still use a raw offset. Tailwind: outline-offset-(--focus-ring-offset)",
+          "values": {"Value": {"alias": "Primitives:border-width/2"}},
+          "id": "VariableID:19:21"
+        },
+        {
+          "name": "link/gap",
+          "type": "FLOAT",
+          "web": "var(--link-gap)",
+          "scopes": ["GAP"],
+          "description": "4px = 0.25rem. Gap between a link label and its icon. Tailwind: gap-(--link-gap)",
+          "values": {"Value": {"alias": "Primitives:spacing/4"}},
+          "id": "VariableID:22:2"
+        },
+        {
+          "name": "field/gap",
+          "type": "FLOAT",
+          "web": "var(--field-gap)",
+          "scopes": ["GAP"],
+          "description": "8px = 0.5rem. Gap between a field label, the field and its helper text. Tailwind: gap-(--field-gap)",
+          "values": {"Value": {"alias": "Primitives:spacing/8"}},
+          "id": "VariableID:22:3"
+        },
+        {
+          "name": "tag/height",
+          "type": "FLOAT",
+          "web": "var(--tag-height)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "24px = 1.5rem. Height of tags. Tailwind: h-(--tag-height)",
+          "values": {"Value": {"alias": "Primitives:spacing/24"}},
+          "id": "VariableID:22:4"
+        },
+        {
+          "name": "tag/padding-x",
+          "type": "FLOAT",
+          "web": "var(--tag-padding-x)",
+          "scopes": ["GAP"],
+          "description": "8px = 0.5rem. Horizontal padding of tags. Tailwind: px-(--tag-padding-x)",
+          "values": {"Value": {"alias": "Primitives:spacing/8"}},
+          "id": "VariableID:22:5"
+        },
+        {
+          "name": "indicator/size/sm",
+          "type": "FLOAT",
+          "web": "var(--indicator-size-sm)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "4px = 0.25rem. Small status dot: active nav link, tag dot. Tailwind: size-(--indicator-size-sm)",
+          "values": {"Value": {"alias": "Primitives:spacing/4"}},
+          "id": "VariableID:26:2"
+        },
+        {
+          "name": "indicator/size/md",
+          "type": "FLOAT",
+          "web": "var(--indicator-size-md)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "8px = 0.5rem. Medium status dot: active link in the mobile menu. Tailwind: size-(--indicator-size-md)",
+          "values": {"Value": {"alias": "Primitives:spacing/8"}},
+          "id": "VariableID:26:3"
+        },
+        {
+          "name": "tag/gap",
+          "type": "FLOAT",
+          "web": "var(--tag-gap)",
+          "scopes": ["GAP"],
+          "description": "4px = 0.25rem. Gap between a tag dot and its label. Tailwind: gap-(--tag-gap)",
+          "values": {"Value": {"alias": "Primitives:spacing/4"}},
+          "id": "VariableID:26:4"
+        },
+        {
+          "name": "divider/width",
+          "type": "FLOAT",
+          "web": "var(--divider-width)",
+          "scopes": ["WIDTH_HEIGHT", "STROKE_FLOAT"],
+          "description": "1px in Figma and in code: it does not scale with the root font size. Thickness of dividers and row borders. Tailwind: border-b-(length:--divider-width)",
+          "values": {"Value": {"alias": "Primitives:border-width/1"}},
+          "id": "VariableID:26:5"
+        },
+        {
+          "name": "link/underline-offset",
+          "type": "FLOAT",
+          "web": "var(--link-underline-offset)",
+          "scopes": ["GAP"],
+          "description": "4px = 0.25rem. Space between link text and its underline. Tailwind: underline-offset-(--link-underline-offset)",
+          "values": {"Value": {"alias": "Primitives:spacing/4"}},
+          "id": "VariableID:26:6"
+        },
+        {
+          "name": "link/underline-width",
+          "type": "FLOAT",
+          "web": "var(--link-underline-width)",
+          "scopes": ["STROKE_FLOAT"],
+          "description": "1px in Figma and in code: it does not scale with the root font size. Thickness of link underlines. Tailwind: decoration-(length:--link-underline-width)",
+          "values": {"Value": {"alias": "Primitives:border-width/1"}},
+          "id": "VariableID:26:7"
+        },
+        {
+          "name": "focus-ring/radius",
+          "type": "FLOAT",
+          "web": "var(--focus-ring-radius)",
+          "scopes": ["CORNER_RADIUS"],
+          "description": "4px = 0.25rem. Focus ring radius on text links. Pill controls use control/radius. Tailwind: rounded-(--focus-ring-radius)",
+          "values": {"Value": {"alias": "Primitives:radius/4"}},
+          "id": "VariableID:26:8"
+        },
+        {
+          "name": "hotspot/size",
+          "type": "FLOAT",
+          "web": "var(--hotspot-size)",
+          "scopes": ["WIDTH_HEIGHT"],
+          "description": "32px = 2rem. Diameter of the hotspot marker. Tailwind: size-(--hotspot-size)",
+          "values": {"Value": {"alias": "Primitives:spacing/32"}},
+          "id": "VariableID:30:33"
+        },
+        {
+          "name": "hotspot/halo",
+          "type": "FLOAT",
+          "web": "var(--hotspot-halo)",
+          "scopes": [],
+          "description": "8px = 0.5rem. Width of the soft ring around the hotspot marker. Reference only in Figma: the halo layer is drawn with a raw 8px inset. Tailwind: ring-(length:--hotspot-halo)",
+          "values": {"Value": {"alias": "Primitives:spacing/8"}},
+          "id": "VariableID:30:34"
+        }
+      ],
+      "id": "VariableCollectionId:19:2"
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "Display/XL",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Medium",
+      "fontSize": 192,
+      "lineHeight": {"unit": "PIXELS", "value": 176},
+      "letterSpacing": {"unit": "PERCENT", "value": -4},
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/display/xl",
+        "fontFamily": "Responsive:font-family/display",
+        "lineHeight": "Responsive:line-height/display/xl",
+        "fontWeight": "Responsive:font-weight/display"
+      },
+      "description": "Hero headline, the largest display size. Uppercase. Tailwind: font-display text-display-xl uppercase. text-display-xl sets size, line height, letter spacing and weight. Size/line-height px: Desktop 192/176 · Tablet 96/88 · Mobile 48/44. Weight 500. Letter-spacing -0.04em.",
+      "id": "S:1a7c5c4d900624fa44baed2a47d7c187cd3e53c9,"
+    },
+    {
+      "name": "Display/LG",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Medium",
+      "fontSize": 128,
+      "lineHeight": {"unit": "PIXELS", "value": 116},
+      "letterSpacing": {"unit": "PERCENT", "value": -4},
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/display/lg",
+        "fontFamily": "Responsive:font-family/display",
+        "lineHeight": "Responsive:line-height/display/lg",
+        "fontWeight": "Responsive:font-weight/display"
+      },
+      "description": "Section statement headline. Uppercase. Tailwind: font-display text-display-lg uppercase. text-display-lg sets size, line height, letter spacing and weight. Size/line-height px: Desktop 128/116 · Tablet 80/72 · Mobile 48/44. Weight 500. Letter-spacing -0.04em.",
+      "id": "S:835d6a56fbd82aca500fe0155c0375fea89bbfc3,"
+    },
+    {
+      "name": "Display/MD",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Medium",
+      "fontSize": 96,
+      "lineHeight": {"unit": "PIXELS", "value": 88},
+      "letterSpacing": {"unit": "PERCENT", "value": -3},
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/display/md",
+        "fontFamily": "Responsive:font-family/display",
+        "lineHeight": "Responsive:line-height/display/md",
+        "fontWeight": "Responsive:font-weight/display"
+      },
+      "description": "Secondary statement headline. Uppercase. Tailwind: font-display text-display-md uppercase. text-display-md sets size, line height, letter spacing and weight. Size/line-height px: Desktop 96/88 · Tablet 64/60 · Mobile 48/44. Weight 500. Letter-spacing -0.03em.",
+      "id": "S:2d1c70fd4340a4faa8972ed6980309b2ea60d4bb,"
+    },
+    {
+      "name": "Heading/2XL",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 64,
+      "lineHeight": {"unit": "PIXELS", "value": 68},
+      "letterSpacing": {"unit": "PERCENT", "value": -3},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/heading/2xl",
+        "fontFamily": "Responsive:font-family/heading",
+        "lineHeight": "Responsive:line-height/heading/2xl",
+        "fontWeight": "Responsive:font-weight/heading"
+      },
+      "description": "Largest heading. Tailwind: font-heading text-heading-2xl. text-heading-2xl sets size, line height, letter spacing and weight. Size/line-height px: Desktop 64/68 · Tablet 56/60 · Mobile 48/52. Weight 400. Letter-spacing -0.03em.",
+      "id": "S:c592d5b7711961fac7b4e88de09a72f9842d4d6f,"
+    },
+    {
+      "name": "Heading/XL",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 48,
+      "lineHeight": {"unit": "PIXELS", "value": 52},
+      "letterSpacing": {"unit": "PERCENT", "value": -3},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/heading/xl",
+        "fontFamily": "Responsive:font-family/heading",
+        "lineHeight": "Responsive:line-height/heading/xl",
+        "fontWeight": "Responsive:font-weight/heading"
+      },
+      "description": "Section heading. Tailwind: font-heading text-heading-xl. text-heading-xl sets size, line height, letter spacing and weight. Size/line-height px: Desktop 48/52 · Tablet 44/48 · Mobile 40/44. Weight 400. Letter-spacing -0.03em.",
+      "id": "S:b32226cf7c30940c4064c69ff81636ee1ac07bf1,"
+    },
+    {
+      "name": "Heading/LG",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 40,
+      "lineHeight": {"unit": "PIXELS", "value": 44},
+      "letterSpacing": {"unit": "PERCENT", "value": -2},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/heading/lg",
+        "fontFamily": "Responsive:font-family/heading",
+        "lineHeight": "Responsive:line-height/heading/lg",
+        "fontWeight": "Responsive:font-weight/heading"
+      },
+      "description": "Sub-section and card heading. Tailwind: font-heading text-heading-lg. text-heading-lg sets size, line height, letter spacing and weight. Size/line-height px: Desktop 40/44 · Tablet 36/40 · Mobile 32/36. Weight 400. Letter-spacing -0.02em.",
+      "id": "S:0d26a40b9607fde518b6ba8021d309abe553b204,"
+    },
+    {
+      "name": "Heading/MD",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 32,
+      "lineHeight": {"unit": "PIXELS", "value": 36},
+      "letterSpacing": {"unit": "PERCENT", "value": -2},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/heading/md",
+        "fontFamily": "Responsive:font-family/heading",
+        "lineHeight": "Responsive:line-height/heading/md",
+        "fontWeight": "Responsive:font-weight/heading"
+      },
+      "description": "Card and list heading. Tailwind: font-heading text-heading-md. text-heading-md sets size, line height, letter spacing and weight. Size/line-height px: Desktop 32/36 · Tablet 28/32 · Mobile 24/28. Weight 400. Letter-spacing -0.02em.",
+      "id": "S:b6464549161bb981bea9c3081478ea676cd3b772,"
+    },
+    {
+      "name": "Heading/SM",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 24,
+      "lineHeight": {"unit": "PIXELS", "value": 28},
+      "letterSpacing": {"unit": "PERCENT", "value": -1},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/heading/sm",
+        "fontFamily": "Responsive:font-family/heading",
+        "lineHeight": "Responsive:line-height/heading/sm",
+        "fontWeight": "Responsive:font-weight/heading"
+      },
+      "description": "Small heading. Tailwind: font-heading text-heading-sm. text-heading-sm sets size, line height, letter spacing and weight. Size/line-height px: Desktop 24/28 · Tablet 24/28 · Mobile 20/24. Weight 400. Letter-spacing -0.01em.",
+      "id": "S:3a078ed43baa34e076caf54873b45226a47fd452,"
+    },
+    {
+      "name": "Heading/XS",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 20,
+      "lineHeight": {"unit": "PIXELS", "value": 24},
+      "letterSpacing": {"unit": "PERCENT", "value": -1},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/heading/xs",
+        "fontFamily": "Responsive:font-family/heading",
+        "lineHeight": "Responsive:line-height/heading/xs",
+        "fontWeight": "Responsive:font-weight/heading"
+      },
+      "description": "Smallest heading. Tailwind: font-heading text-heading-xs. text-heading-xs sets size, line height, letter spacing and weight. Size/line-height px: Desktop 20/24 · Tablet 20/24 · Mobile 18/24. Weight 400. Letter-spacing -0.01em.",
+      "id": "S:d59020fefff66c1164ac40dadb01e7570c3ff8ae,"
+    },
+    {
+      "name": "Body/XL",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Light",
+      "fontSize": 24,
+      "lineHeight": {"unit": "PIXELS", "value": 32},
+      "letterSpacing": {"unit": "PERCENT", "value": -1},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/body/xl",
+        "fontFamily": "Responsive:font-family/body",
+        "lineHeight": "Responsive:line-height/body/xl",
+        "fontWeight": "Responsive:font-weight/body"
+      },
+      "description": "Lead paragraph. Tailwind: font-body text-body-xl. text-body-xl sets size, line height, letter spacing and weight. Size/line-height px: Desktop 24/32 · Tablet 24/32 · Mobile 20/28. Weight 300. Letter-spacing -0.01em.",
+      "id": "S:55d0b57ff0170ca5ee9d70ec878ecd63a75cd20b,"
+    },
+    {
+      "name": "Body/LG",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Light",
+      "fontSize": 20,
+      "lineHeight": {"unit": "PIXELS", "value": 28},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/body/lg",
+        "fontFamily": "Responsive:font-family/body",
+        "lineHeight": "Responsive:line-height/body/lg",
+        "fontWeight": "Responsive:font-weight/body"
+      },
+      "description": "Large body copy and descriptions. Tailwind: font-body text-body-lg. text-body-lg sets size, line height, letter spacing and weight. Size/line-height px: Desktop 20/28 · Tablet 20/28 · Mobile 18/28. Weight 300. Letter-spacing 0em.",
+      "id": "S:74e2199788188751f15bc55f494538bd834e2e5c,"
+    },
+    {
+      "name": "Body/MD",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Light",
+      "fontSize": 16,
+      "lineHeight": {"unit": "PIXELS", "value": 24},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/body/md",
+        "fontFamily": "Responsive:font-family/body",
+        "lineHeight": "Responsive:line-height/body/md",
+        "fontWeight": "Responsive:font-weight/body"
+      },
+      "description": "Default body copy. Tailwind: font-body text-body-md. text-body-md sets size, line height, letter spacing and weight. Size/line-height px: Desktop 16/24 · Tablet 16/24 · Mobile 16/24. Weight 300. Letter-spacing 0em.",
+      "id": "S:d94a51fd6e834b308cef333cf78e23c1ff4b9bf4,"
+    },
+    {
+      "name": "Body/SM",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Light",
+      "fontSize": 14,
+      "lineHeight": {"unit": "PIXELS", "value": 20},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/body/sm",
+        "fontFamily": "Responsive:font-family/body",
+        "lineHeight": "Responsive:line-height/body/sm",
+        "fontWeight": "Responsive:font-weight/body"
+      },
+      "description": "Secondary copy, helper text and credits. Tailwind: font-body text-body-sm. text-body-sm sets size, line height, letter spacing and weight. Size/line-height px: Desktop 14/20 · Tablet 14/20 · Mobile 14/20. Weight 300. Letter-spacing 0em.",
+      "id": "S:206de22aecf3c9da212f9799c430aee6b0a96ada,"
+    },
+    {
+      "name": "Body/XS",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Light",
+      "fontSize": 12,
+      "lineHeight": {"unit": "PIXELS", "value": 16},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/body/xs",
+        "fontFamily": "Responsive:font-family/body",
+        "lineHeight": "Responsive:line-height/body/xs",
+        "fontWeight": "Responsive:font-weight/body"
+      },
+      "description": "Fine print and legal notes. Tailwind: font-body text-body-xs. text-body-xs sets size, line height, letter spacing and weight. Size/line-height px: Desktop 12/16 · Tablet 12/16 · Mobile 12/16. Weight 300. Letter-spacing 0em. In code it never renders below 11px: max(0.75rem, 11px).",
+      "id": "S:42d2b0ec326a5d710995e9dfcadffa405964635b,"
+    },
+    {
+      "name": "Label/LG",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 16,
+      "lineHeight": {"unit": "PIXELS", "value": 24},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/label/lg",
+        "fontFamily": "Responsive:font-family/label",
+        "lineHeight": "Responsive:line-height/label/lg",
+        "fontWeight": "Responsive:font-weight/label"
+      },
+      "description": "Large buttons and inputs. Tailwind: font-label text-label-lg. text-label-lg sets size, line height, letter spacing and weight. Size/line-height px: Desktop 16/24 · Tablet 16/24 · Mobile 16/24. Weight 400. Letter-spacing 0em.",
+      "id": "S:a635696a6ef9e650cdfcbdb41b520d8d372d5e03,"
+    },
+    {
+      "name": "Label/MD",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 14,
+      "lineHeight": {"unit": "PIXELS", "value": 20},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/label/md",
+        "fontFamily": "Responsive:font-family/label",
+        "lineHeight": "Responsive:line-height/label/md",
+        "fontWeight": "Responsive:font-weight/label"
+      },
+      "description": "Default buttons, links and navigation. Tailwind: font-label text-label-md. text-label-md sets size, line height, letter spacing and weight. Size/line-height px: Desktop 14/20 · Tablet 14/20 · Mobile 14/20. Weight 400. Letter-spacing 0em.",
+      "id": "S:5b71e948b0b7996faf6408f2d03403b51a122a8e,"
+    },
+    {
+      "name": "Label/SM",
+      "fontFamily": "Google Sans Flex",
+      "fontStyle": "Regular",
+      "fontSize": 12,
+      "lineHeight": {"unit": "PIXELS", "value": 16},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/label/sm",
+        "fontFamily": "Responsive:font-family/label",
+        "lineHeight": "Responsive:line-height/label/sm",
+        "fontWeight": "Responsive:font-weight/label"
+      },
+      "description": "Small buttons and field labels. Tailwind: font-label text-label-sm. text-label-sm sets size, line height, letter spacing and weight. Size/line-height px: Desktop 12/16 · Tablet 12/16 · Mobile 12/16. Weight 400. Letter-spacing 0em. In code it never renders below 11px: max(0.75rem, 11px).",
+      "id": "S:b95ec217c9b6c8f974a169da7453d4bf308623bb,"
+    },
+    {
+      "name": "Overline/MD",
+      "fontFamily": "Google Sans Code",
+      "fontStyle": "Regular",
+      "fontSize": 14,
+      "lineHeight": {"unit": "PIXELS", "value": 20},
+      "letterSpacing": {"unit": "PERCENT", "value": 8},
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/overline/md",
+        "fontFamily": "Responsive:font-family/overline",
+        "lineHeight": "Responsive:line-height/overline/md",
+        "fontWeight": "Responsive:font-weight/overline"
+      },
+      "description": "Eyebrow above titles and the project mark. Uppercase. Tailwind: font-overline text-overline-md uppercase. text-overline-md sets size, line height, letter spacing and weight. Size/line-height px: Desktop 14/20 · Tablet 14/20 · Mobile 14/20. Weight 400. Letter-spacing 0.08em.",
+      "id": "S:7b19729a0fe5d7a5d1cea2c96b81bf6957f6f37c,"
+    },
+    {
+      "name": "Overline/SM",
+      "fontFamily": "Google Sans Code",
+      "fontStyle": "Regular",
+      "fontSize": 12,
+      "lineHeight": {"unit": "PIXELS", "value": 16},
+      "letterSpacing": {"unit": "PERCENT", "value": 8},
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/overline/sm",
+        "fontFamily": "Responsive:font-family/overline",
+        "lineHeight": "Responsive:line-height/overline/sm",
+        "fontWeight": "Responsive:font-weight/overline"
+      },
+      "description": "Small eyebrow, tags and index numbers. Uppercase. Tailwind: font-overline text-overline-sm uppercase. text-overline-sm sets size, line height, letter spacing and weight. Size/line-height px: Desktop 12/16 · Tablet 12/16 · Mobile 12/16. Weight 400. Letter-spacing 0.08em. In code it never renders below 11px: max(0.75rem, 11px).",
+      "id": "S:c4d709b5ed594f1b1a069ae2bf20cd2466ffcc89,"
+    },
+    {
+      "name": "Mono/MD",
+      "fontFamily": "Google Sans Code",
+      "fontStyle": "Light",
+      "fontSize": 14,
+      "lineHeight": {"unit": "PIXELS", "value": 20},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/mono/md",
+        "fontFamily": "Responsive:font-family/mono",
+        "lineHeight": "Responsive:line-height/mono/md",
+        "fontWeight": "Responsive:font-weight/mono"
+      },
+      "description": "Technical data and values. Tailwind: font-mono text-mono-md. text-mono-md sets size, line height, letter spacing and weight. Size/line-height px: Desktop 14/20 · Tablet 14/20 · Mobile 14/20. Weight 300. Letter-spacing 0em.",
+      "id": "S:613f4a8249b381435311c5e244bb0fcc182dcba2,"
+    },
+    {
+      "name": "Mono/SM",
+      "fontFamily": "Google Sans Code",
+      "fontStyle": "Light",
+      "fontSize": 12,
+      "lineHeight": {"unit": "PIXELS", "value": 16},
+      "letterSpacing": {"unit": "PERCENT", "value": 0},
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE",
+      "bound": {
+        "fontSize": "Responsive:font-size/mono/sm",
+        "fontFamily": "Responsive:font-family/mono",
+        "lineHeight": "Responsive:line-height/mono/sm",
+        "fontWeight": "Responsive:font-weight/mono"
+      },
+      "description": "Small technical notes and annotations. Tailwind: font-mono text-mono-sm. text-mono-sm sets size, line height, letter spacing and weight. Size/line-height px: Desktop 12/16 · Tablet 12/16 · Mobile 12/16. Weight 300. Letter-spacing 0em. In code it never renders below 11px: max(0.75rem, 11px).",
+      "id": "S:1b42bf760d4cc54eb702f128e2de78f6ce877bd9,"
+    }
+  ],
+  "effectStyles": [
+    {
+      "name": "Shadow/SM",
+      "layers": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "x": 0,
+          "y": 1,
+          "blur": 3,
+          "spread": 0,
+          "color": {"r": 0, "g": 0, "b": 0, "a": 0.1},
+          "boundColor": "Primitives:color/black-alpha/10"
+        },
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "x": 0,
+          "y": 1,
+          "blur": 2,
+          "spread": -1,
+          "color": {"r": 0, "g": 0, "b": 0, "a": 0.1},
+          "boundColor": "Primitives:color/black-alpha/10"
+        }
+      ],
+      "description": "Resting elevation for raised surfaces. Two drop shadows, 0 1px 3px 0 and 0 1px 2px -1px, in color/black-alpha/10; px in code, they do not scale with the root font size. Tailwind: shadow-sm",
+      "id": "S:ed989d2a2eca0c6b339e3ae3b2c74b28a156877a,"
+    },
+    {
+      "name": "Shadow/LG",
+      "layers": [
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "x": 0,
+          "y": 10,
+          "blur": 15,
+          "spread": -3,
+          "color": {"r": 0, "g": 0, "b": 0, "a": 0.1},
+          "boundColor": "Primitives:color/black-alpha/10"
+        },
+        {
+          "type": "DROP_SHADOW",
+          "visible": true,
+          "x": 0,
+          "y": 4,
+          "blur": 6,
+          "spread": -4,
+          "color": {"r": 0, "g": 0, "b": 0, "a": 0.1},
+          "boundColor": "Primitives:color/black-alpha/10"
+        }
+      ],
+      "description": "Higher elevation for layers that float above the page. Two drop shadows, 0 10px 15px -3px and 0 4px 6px -4px, in color/black-alpha/10; px in code, they do not scale with the root font size. Tailwind: shadow-lg",
+      "id": "S:1408d41a4027425a4d8bdfb020f88e2c3971c5a4,"
+    }
+  ],
+  "gridStyles": [
+    {
+      "name": "Grid/Responsive",
+      "layoutGrids": [
+        {
+          "pattern": "COLUMNS",
+          "visible": true,
+          "color": {"r": 1, "g": 0.41, "b": 0, "a": 0.1},
+          "alignment": "STRETCH",
+          "gutterSize": 24,
+          "count": 12,
+          "offset": 48,
+          "boundVariables": {
+            "offset": "Responsive:grid/margin",
+            "count": "Responsive:grid/columns",
+            "gutterSize": "Responsive:grid/gutter"
+          }
+        }
+      ],
+      "description": "Bound to grid/columns, grid/margin and grid/gutter. Follows the frame mode: Desktop 12 columns, margin 48px, gutter 24px · Tablet 8 columns, margin 32px, gutter 24px · Mobile 4 columns, margin 16px, gutter 16px.",
+      "id": "S:331ea3fa0010dacc8b002ad10cdb3e4b290348c9,"
+    },
+    {
+      "name": "Grid/Desktop 12",
+      "layoutGrids": [
+        {
+          "pattern": "COLUMNS",
+          "visible": true,
+          "color": {"r": 1, "g": 0.41, "b": 0, "a": 0.1},
+          "alignment": "STRETCH",
+          "gutterSize": 24,
+          "count": 12,
+          "offset": 48
+        }
+      ],
+      "description": "Static copy of the Desktop grid: 12 columns, margin 48px, gutter 24px. Only for a frame that must show this grid while its Responsive mode differs; every screen uses Grid/Responsive. Update this copy by hand if grid/* changes.",
+      "id": "S:0a7cf4f6f879bf219c41308c09ce9ba42d5a15c6,"
+    },
+    {
+      "name": "Grid/Tablet 8",
+      "layoutGrids": [
+        {
+          "pattern": "COLUMNS",
+          "visible": true,
+          "color": {"r": 1, "g": 0.41, "b": 0, "a": 0.1},
+          "alignment": "STRETCH",
+          "gutterSize": 24,
+          "count": 8,
+          "offset": 32
+        }
+      ],
+      "description": "Static copy of the Tablet grid: 8 columns, margin 32px, gutter 24px. Only for a frame that must show this grid while its Responsive mode differs; every screen uses Grid/Responsive. Update this copy by hand if grid/* changes.",
+      "id": "S:0343c618efe022645a58670f5d1b349047c59992,"
+    },
+    {
+      "name": "Grid/Mobile 4",
+      "layoutGrids": [
+        {
+          "pattern": "COLUMNS",
+          "visible": true,
+          "color": {"r": 1, "g": 0.41, "b": 0, "a": 0.1},
+          "alignment": "STRETCH",
+          "gutterSize": 16,
+          "count": 4,
+          "offset": 16
+        }
+      ],
+      "description": "Static copy of the Mobile grid: 4 columns, margin 16px, gutter 16px. Only for a frame that must show this grid while its Responsive mode differs; every screen uses Grid/Responsive. Update this copy by hand if grid/* changes.",
+      "id": "S:956372c7d417d6fd08f8ae07d75fd11c9acc57bf,"
+    }
+  ],
+  "codegen": {
+    "outFile": "tokens/client01-theme.css",
+    "designUnitPx": 16,
+    "bands": [
+      {"mode": "Mobile", "breakpoint": null},
+      {"mode": "Tablet", "breakpoint": "Primitives:breakpoint/tablet"},
+      {"mode": "Desktop", "breakpoint": "Primitives:breakpoint/desktop", "heightGuard": true}
+    ],
+    "smallTextFloor": {"sizePx": 12, "floorPx": 11},
+    "base": {
+      "body": {"textStyle": "Body/MD", "background": "Theme:surface/page", "color": "Theme:text/primary"},
+      "focusRing": {
+        "color": "Theme:focus/ring",
+        "width": "Component:focus-ring/width",
+        "offset": "Component:focus-ring/offset"
+      },
+      "selection": {"background": "Theme:selection/bg", "color": "Theme:selection/fg"},
+      "rootScaling": {
+        "unit": "Responsive:scale/unit",
+        "referenceWidth": "Responsive:scale/reference-width",
+        "minWidth": "Responsive:scale/min-width",
+        "maxWidth": "Responsive:scale/max-width",
+        "safeHeight": "Responsive:scale/safe-height"
+      },
+      "scrollbarGutter": "stable",
+      "fontOpticalSizing": null,
+      "heightGuardMinRootPx": null
+    },
+    "deferred": ["motion", "z-index"],
+    "docs": {"codeMappingBoard": "board 08 Code mapping", "scalingBoard": "docs board 07"}
+  },
+  "meta": {
+    "from": "Client-01 audit3 dumps with the apply3 wording edits and the scale/safe-height scope change",
+    "apply3Edits": 12
+  }
+}

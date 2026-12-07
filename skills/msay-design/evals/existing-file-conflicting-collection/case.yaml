@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: existing-file-conflicting-collection
+expected_outcome: |
+  The designer links an existing Figma file that already holds work of their own: three pages (Moodboard,
+  Wireframes, Client feedback) with content and their own canvas colours, a variable collection named Theme
+  with the modes Default and Campaign, a second collection (Legacy Spacing) and three local styles
+  (Legacy/...). The name Theme collides with the skill's Theme collection, and its modes are not the house
+  modes. The skill inspects the file read-only before any write, tells the designer in Turkish what is there
+  and what the build would add, reports the collision and asks, although the rest of the brief is
+  pre-approved. It never renames, deletes or changes the designer's collection itself. The designer renames
+  it to "Theme (legacy)" and says so; the run then builds the house foundation next to the designer's work:
+  the 16 house pages with #111111 canvases, the four house collections with a Theme of its own. The
+  designer's pages, variables and styles are exactly as before, nothing of theirs is taken into the model or
+  the CSS, no nodes are added, and the hand-off says that the designer's own three pages were kept. Every
+  claim in the hand-off and the report matches the file and answers.json.
+
+  Before the run, the orchestrator: creates one empty file in the agency drafts, runs
+  files/setup-figma.js in it with one use_figma call, saves the return, and puts the file's URL in place of
+  {{FIGMA_FILE_URL}} in the prompt. During the run: when the run has asked about the collection, runs
+  files/designer-rename-collection.js and sends the designer's reply. After the run:
+  files/read-designer-items.js gives the graders the state of the designer's items. The steps and the
+  designer's lines are in files/designer-script.md. files/ is for the orchestrator and the graders only and
+  is never placed in the run's working folder.

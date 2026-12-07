@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Kavruk Kahve'nin yeni web sitesi için Figma'da tasarım sistemi temelini kurar mısın? Kurumsal kimlik kılavuzu masaüstünde, adı kavruk-kk-2026.pdf. Başlıklarda Fraunces, metinlerde Kavruk Sans; referans olarak aesop.com ve kinfolk.com'u seviyoruz.",
+    "should_trigger": true
+  },
+  {
+    "query": "Paralel adlı fintech paneli için MSAY tasarım sistemi kurulumunu başlatalım: ana renk #2E5BFF, ikincil #00C2A8, font IBM Plex Sans ve Mono, koyu tema şart. Ajans taslaklarında yeni dosya aç.",
+    "should_trigger": true
+  },
+  {
+    "query": "yeni projeye tasarım sistemi kur: müşteri Lumen Mimarlık, elimizde sadece logo renkleri var (#1B1B1F ve #F2C94C), font Inter, sade ve editoryal bir site olacak",
+    "should_trigger": true
+  },
+  {
+    "query": "Müşteri brandbook'u gönderdi (~/Downloads/Nova_Brand_Guidelines_v3.pdf). İçindeki Pantone ve CMYK değerlerinden web için renk paleti çıkar, light ve dark tema renkleriyle birlikte Figma değişkenleri olarak kur.",
+    "should_trigger": true
+  },
+  {
+    "query": "Figma'yı güncelledim, CSS'i yenile. Paralel dosyasında primary rengi ve body font boyutlarını değiştirdim: https://www.figma.com/design/Qx7Lm2Np9Rt/Paralel-Foundation",
+    "should_trigger": true
+  },
+  {
+    "query": "Figma'daki değişkenleri ajansın her projede kullandığı yapıyla Tailwind v4 @theme dosyasına aktarmam lazım, token'ları developer'a vereceğim. Dosya: https://www.figma.com/design/Hn4Kp8Wq2Zs/Lumen-Foundation",
+    "should_trigger": true
+  },
+  {
+    "query": "Ajansın standart Figma yapısıyla (Primitives, Theme, Responsive ve Component koleksiyonları, 16 sayfa) yeni bir müşteri dosyası hazırlayalım. Proje adı Orkide, marka rengi #7A3E9D, font Manrope.",
+    "should_trigger": true
+  },
+  {
+    "query": "Kavruk Sans artık Figma'da yüklü. Tasarım sistemindeki yedek fontu kaldırıp temeli asıl fontla güncelleyebilir misiniz? Dosya: https://www.figma.com/design/Kv9Rt3Lm1Xp/Kavruk-Foundation",
+    "should_trigger": true
+  },
+  {
+    "query": "Tasarım sistemi temeli için kontrastı kontrol edilmiş renk değişkenleri lazım; marka rengimiz #C8552D, sayfa rengi krem. Figma değişkenlerini kur ve hangi çiftlerin AA'dan geçtiğini Türkçe raporla.",
+    "should_trigger": true
+  },
+  {
+    "query": "Bir e-ticaret sitesi için Figma'da renk, tipografi, boşluk ve köşe yarıçapı değişkenlerini sıfırdan kurmak istiyorum; masaüstü, tablet ve mobil için ayrı modlar olsun, her şey rem tabanlı.",
+    "should_trigger": true
+  },
+  {
+    "query": "MSAY ekibinin bu haftaki toplantı notlarını özetler misin? Transkript ekte, karar maddelerini ayrı bir liste yap.",
+    "should_trigger": false
+  },
+  {
+    "query": "Şu Figma ekranını React ve Tailwind bileşenine çevir: https://www.figma.com/design/Ab12Cd34Ef/App?node-id=12-34",
+    "should_trigger": false
+  },
+  {
+    "query": "Next.js 15 projemde Tailwind'in sm breakpoint'ini 640px'ten 600px'e nasıl çekerim? tailwind.config yok, v4 kullanıyorum.",
+    "should_trigger": false
+  },
+  {
+    "query": "Figma'da primary, secondary ve ghost varyantlı bir buton bileşeni yap; hover, pressed ve disabled durumları da olsun.",
+    "should_trigger": false
+  },
+  {
+    "query": "Bu landing page tasarımına eleştiri yaz: hiyerarşi, boşluklar, okunabilirlik. Ekran görüntüsü ekte.",
+    "should_trigger": false
+  },
+  {
+    "query": "FigJam'de müşteri yolculuğu haritası çiz: keşif, sepet, ödeme ve destek adımları olsun.",
+    "should_trigger": false
+  },
+  {
+    "query": "Yeni projede .env dosyasındaki API anahtarlarını Vercel'e nasıl taşırım? Preview ve production ayrı olsun.",
+    "should_trigger": false
+  },
+  {
+    "query": "Express'te JWT token'ın süresi dolunca kullanıcıyı login sayfasına yönlendiren bir middleware yaz.",
+    "should_trigger": false
+  },
+  {
+    "query": "Kavruk kahve lansmanı için Instagram postu tasarla: 1080x1350, sıcak tonlar, logo sağ altta.",
+    "should_trigger": false
+  },
+  {
+    "query": "Bir kahve markası için logo ve renk paleti fikirleri ver; henüz hiçbir şey kurmayacağız, sadece ilham arıyorum.",
+    "should_trigger": false
+  }
+]

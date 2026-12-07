@@ -1,0 +1,23 @@
+{
+  "outFile": "tokens/client01-theme.css",
+  "designUnitPx": 16,
+  "bands": [
+    {"mode": "Mobile",  "breakpoint": null},
+    {"mode": "Tablet",  "breakpoint": "Primitives:breakpoint/tablet"},
+    {"mode": "Desktop", "breakpoint": "Primitives:breakpoint/desktop", "heightGuard": true}
+  ],
+  "smallTextFloor": {"sizePx": 12, "floorPx": 11},
+  "base": {
+    "body": {"textStyle": "Body/MD", "background": "Theme:surface/page", "color": "Theme:text/primary"},
+    "focusRing": {"color": "Theme:focus/ring", "width": "Component:focus-ring/width", "offset": "Component:focus-ring/offset"},
+    "selection": {"background": "Theme:selection/bg", "color": "Theme:selection/fg"},
+    "rootScaling": {"unit": "Responsive:scale/unit", "referenceWidth": "Responsive:scale/reference-width",
+                    "minWidth": "Responsive:scale/min-width", "maxWidth": "Responsive:scale/max-width",
+                    "safeHeight": "Responsive:scale/safe-height"},
+    "scrollbarGutter": "stable",
+    "fontOpticalSizing": null,
+    "heightGuardMinRootPx": null
+  },
+  "deferred": ["motion", "z-index"],
+  "docs": {"codeMappingBoard": "board 08 Code mapping", "scalingBoard": "docs board 07"}
+}

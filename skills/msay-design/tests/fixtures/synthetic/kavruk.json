@@ -1,0 +1,99 @@
+{
+  "format": "msay-answers/1",
+  "project": {
+    "name": "Kavruk",
+    "slug": "kavruk",
+    "figma": {"mode": "new", "fileKey": null, "planKey": null, "fileName": "Kavruk — Foundations"}
+  },
+  "fonts": {
+    "families": [
+      {
+        "family": "Fraunces",
+        "class": "serif",
+        "source": "figma",
+        "file": null,
+        "axes": {
+          "opsz": {"min": 9, "max": 144, "inFigma": null},
+          "wght": {"min": 100, "max": 900, "inFigma": null}
+        },
+        "weights": [],
+        "availableInFigma": true,
+        "standIn": null,
+        "webLicense": "yes"
+      },
+      {
+        "family": "Kavruk Sans",
+        "class": "sans",
+        "source": "file",
+        "file": null,
+        "axes": {},
+        "weights": [300, 400, 500],
+        "availableInFigma": false,
+        "standIn": null,
+        "webLicense": "unknown"
+      }
+    ],
+    "roles": {"display": "Fraunces", "heading": "Fraunces", "body": "Kavruk Sans", "label": "Kavruk Sans"}
+  },
+  "brand": {
+    "document": {"path": "kavruk-kurumsal-kimlik.pdf", "pages": "12-13"},
+    "colors": [
+      {
+        "name": "Kavruk Orange",
+        "hex": "#C8552D",
+        "from": "HEX",
+        "original": "#C8552D",
+        "exact": true,
+        "role": "brand",
+        "confirmed": true
+      },
+      {
+        "name": "Kavruk Brown",
+        "hex": "#4F2D1F",
+        "from": "HEX",
+        "original": "#4F2D1F",
+        "exact": true,
+        "role": "ink",
+        "confirmed": true
+      },
+      {
+        "name": "Kavruk Cream",
+        "hex": "#FAF3E6",
+        "from": "HEX",
+        "original": "#FAF3E6",
+        "exact": true,
+        "role": "paper",
+        "confirmed": true
+      },
+      {
+        "name": "Yaprak Yeşili",
+        "hex": null,
+        "from": "CMYK",
+        "original": "CMYK 70/20/95/10",
+        "exact": false,
+        "role": "print-only",
+        "confirmed": true
+      }
+    ],
+    "accentShare": "moderate"
+  },
+  "neutral": "auto",
+  "direction": {
+    "tone": "editorial",
+    "references": [
+      {
+        "url": "https://example.com/kavruk-reference",
+        "signals": {"tone": "editorial", "corner": "soft", "neutral": "warm"}
+      }
+    ],
+    "keywords": ["warm", "editorial", "crafted"]
+  },
+  "shape": {"corner": "soft", "control": "rounded"},
+  "density": "balanced",
+  "weight": "standard",
+  "icons": {"library": "phosphor", "style": "regular", "strokeWidth": 1.5},
+  "theme": {"dark": false},
+  "contrast": {"target": "AA"},
+  "status": {"set": "danger"},
+  "overrides": []
+}

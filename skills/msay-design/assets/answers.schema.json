@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "msay-answers/1",
+  "title": "msay-design interview answers",
+  "description": "The interview result (BLUEPRINT 3.1). Every field except format has a default (cw_common.DEFAULT_ANSWERS, apply_defaults); the preview lists every default used. Anchor rule: Client-01 is the reference point of every option scale.",
+  "type": "object",
+  "required": ["format"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "msay-answers/1"},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 80, "description": "Shown in Figma, the CSS header and the report, e.g. Kavruk."},
+        "slug": {"type": ["string", "null"], "pattern": "^[a-z0-9]+$", "description": "Lowercase letters and digits only: tokens/<slug>-theme.css. Default: slugify(name)."},
+        "figma": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {"enum": ["new", "existing"]},
+            "fileKey": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9]{8,64}$"},
+            "planKey": {"type": ["string", "null"], "minLength": 1},
+            "fileName": {"type": ["string", "null"], "minLength": 1, "description": "New file: the name create_new_file is called with (default: <name> — Foundations). Existing file: the name the designer used or the one in the link; never read from Figma, and left out when unknown."}
+          }
+        }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "families": {"type": "array", "items": {"$ref": "#/$defs/family"}, "maxItems": 6},
+        "roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "display": {"type": ["string", "null"], "minLength": 1},
+            "heading": {"type": ["string", "null"], "minLength": 1},
+            "body": {"type": ["string", "null"], "minLength": 1},
+            "label": {"type": ["string", "null"], "minLength": 1},
+            "overline": {"enum": ["mono", "body", null], "description": "Overline uses the mono family (Client-01) or the body family."},
+            "mono": {"type": ["string", "null"], "minLength": 1}
+          }
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["path"],
+              "additionalProperties": false,
+              "properties": {
+                "path": {"type": "string", "minLength": 1},
+                "pages": {"type": ["string", "null"], "description": "Page range of the colour and type sections, e.g. 12-13."}
+              }
+            }
+          ]
+        },
+        "colors": {"type": "array", "items": {"$ref": "#/$defs/color"}, "maxItems": 12},
+        "accentShare": {"enum": ["rare", "moderate", "dominant"]}
+      }
+    },
+    "neutral": {"enum": ["brand", "auto", "pure", "warm", "cool"]},
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"primary": {"enum": ["ink", "brand"]}}
+    },
+    "links": {"enum": ["ink", "brand"]},
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tone": {"enum": ["minimal", "editorial", "technical", "warm", "playful"]},
+        "references": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "additionalProperties": false,
+            "properties": {
+              "url": {"type": "string", "pattern": "^https?://"},
+              "signals": {"type": "object", "description": "What the site suggests, e.g. {\"tone\": \"editorial\", \"corner\": \"soft\"}; pre-selects options only."}
+            }
+          }
+        },
+        "keywords": {"type": "array", "items": {"type": "string", "minLength": 1}, "maxItems": 12}
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "corner": {"enum": ["sharp", "soft", "round"], "description": "Cards, panels and media."},
+        "control": {"enum": ["square", "rounded", "pill"], "description": "Buttons, inputs and tags."}
+      }
+    },
+    "density": {"enum": ["airy", "balanced", "compact"]},
+    "weight": {"enum": ["standard", "lighter", "bolder"]},
+    "icons": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "library": {"enum": ["lucide", "phosphor", "material-symbols", "heroicons", "tabler", "remix", "custom"]},
+        "style": {"type": ["string", "null"], "minLength": 1, "description": "Library style, e.g. outline, regular, rounded."},
+        "strokeWidth": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 4, "description": "Stroke at 24px, for stroke libraries."}
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"dark": {"type": "boolean"}}
+    },
+    "contrast": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {"enum": ["AA", "AAA"]},
+        "accepted": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9/-]+ on [a-z0-9/-]+$"},
+                     "description": "Accepted placement rules, as 'token on surface' (e.g. 'focus/ring on surface/inverse'): approved by the designer, or accepted under pre-approval, and then the same string is also listed under assumptions (path contrast.accepted). Later runs show them as accepted, not pending (D11)."}
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"set": {"enum": ["danger", "full"]}}
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "referenceWidths": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "Desktop": {"type": "integer", "minimum": 1200, "maximum": 1744, "description": "At most 1744: wider, 16px text would render below 11px at 1200 wide (16 x 1200 / 1745 < 11) and the D30 floor would invert the type order."},
+            "Tablet": {"type": "integer", "minimum": 768, "maximum": 960},
+            "Mobile": {"type": "integer", "minimum": 320, "maximum": 480}
+          }
+        },
+        "pageMargin": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Only when the designer brought their own page margins; they then win over the density. Left out otherwise: the density sets the margins. 48 / 32 / 16 is the placeholder for 'not answered' and is refused (cw_common.validate_answers).",
+          "properties": {
+            "Desktop": {"$ref": "#/$defs/spacing"},
+            "Tablet": {"$ref": "#/$defs/spacing"},
+            "Mobile": {"$ref": "#/$defs/spacing"}
+          }
+        }
+      }
+    },
+    "deferred": {"type": "array", "items": {"enum": ["motion", "z-index"]}, "uniqueItems": true},
+    "overrides": {"type": "array", "items": {"$ref": "#/$defs/override"}},
+    "assumptions": {"type": "array", "items": {"$ref": "#/$defs/assumption"},
+                    "description": "Every value in this file that the skill wrote without the designer deciding it: a recommended option taken in pre-approved mode (\"soru sorma\"), a colour role proposed from the identity document, a stand-in font, a placement rule accepted under pre-approval, a reference-site signal that could not be measured. The preview, the report and the hand-off list these as assumptions and never present them as the designer's choice. A field that is left out needs no entry: it is listed as an agency default by itself. Remove an entry once the designer has decided the value."}
+  },
+  "$defs": {
+    "family": {
+      "type": "object",
+      "required": ["family"],
+      "additionalProperties": false,
+      "properties": {
+        "family": {"type": "string", "minLength": 1, "maxLength": 80},
+        "class": {"enum": ["sans", "serif", "mono"]},
+        "source": {"enum": ["figma", "file", "system"], "description": "figma = in Figma's font list; file = the designer supplied font files; system = installed locally."},
+        "file": {"type": ["string", "null"], "description": "Path of the uploaded font file, when source is file."},
+        "axes": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[A-Za-z0-9]{4}$"},
+          "additionalProperties": {"$ref": "#/$defs/axis"},
+          "description": "Variable-font axes by tag, e.g. {\"wght\": {\"min\": 100, \"max\": 900, \"default\": 400, \"inFigma\": true}}."
+        },
+        "weights": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 1000}, "uniqueItems": true, "description": "Static weights available, when the family is not variable on wght."},
+        "availableInFigma": {"type": ["boolean", "null"], "description": "null = not checked yet."},
+        "standIn": {"type": ["string", "null"], "minLength": 1, "description": "Figma family used until this one is available (D17)."},
+        "webLicense": {"enum": ["unknown", "yes", "no"]}
+      }
+    },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {"type": "number"},
+        "max": {"type": "number"},
+        "default": {"type": "number"},
+        "inFigma": {"type": ["boolean", "null"], "description": "Whether Figma exposes the axis (Figma lists no opsz for Google Sans Flex, type.md P-6)."}
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": ["role"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": ["string", "null"], "minLength": 1, "description": "The colour's name as the identity document writes it, e.g. Kavruk Turuncusu; the Turkish preview and report show it."},
+        "nameEn": {"type": ["string", "null"], "minLength": 1, "description": "Optional English name for English text (the cw_color CLI messages), e.g. Kavruk Orange. Figma descriptions never quote colour names."},
+        "hex": {"type": ["string", "null"], "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Screen value; required for every role except print-only (D20). A print-only colour given in CMYK or Pantone keeps null: a conversion is not a screen value, and the report shows the naive one in its open items, marked approximate."},
+        "from": {"enum": ["HEX", "RGB", "CMYK", "Pantone", "picked", "described"]},
+        "original": {"type": ["string", "null"], "description": "The value as given, e.g. CMYK 0/70/85/10, Pantone 1665 C, orange."},
+        "exact": {"type": ["boolean", "null"], "description": "true = keep the hex exactly (identity document or typed value, D20)."},
+        "role": {"enum": ["brand", "accent", "paper", "ink", "print-only"]},
+        "confirmed": {"type": "boolean", "description": "true only when the designer confirmed the role and the screen value, or gave both themselves. It stays false for a role or a value the skill proposed, in pre-approved mode too: list that under assumptions. An unconfirmed role is shown as an open item."}
+      }
+    },
+    "spacing": {"enum": [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 120, 160], "description": "The 15 house spacing values (D5)."},
+    "assumption": {
+      "type": "object",
+      "required": ["path", "value", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*(\\[[0-9]+\\])*(\\.[A-Za-z][A-Za-z0-9]*(\\[[0-9]+\\])*)*$", "description": "Dotted path of the assumed value in this file, e.g. density, shape.corner, brand.colors[0].role, fonts.families[1].standIn, contrast.accepted, direction.references[1].signals. The value is written at that path too."},
+        "value": {"description": "The assumed value exactly as it is stored at the path; for a list, the whole list or the one item that was assumed (e.g. \"focus/ring on surface/inverse\" for contrast.accepted)."},
+        "reason": {"type": "string", "minLength": 3, "description": "Why this value, in plain, formal Turkish. The designer reads it as written in the preview, the report and the hand-off: no internal codes (D7, D17) and no English."}
+      }
+    },
+    "override": {
+      "type": "object",
+      "required": ["token", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "token": {"type": "string", "pattern": "^(Primitives|Theme|Responsive|Component):[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*$"},
+        "mode": {"type": ["string", "null"], "description": "Mode name; null or absent = every mode."},
+        "value": {"description": "number (design px or the raw number), string, #RRGGBB for a colour, or {\"alias\": \"Collection:name\"}."},
+        "note": {"type": "string", "description": "Why the designer asked for it (shown in the report)."}
+      }
+    }
+  }
+}

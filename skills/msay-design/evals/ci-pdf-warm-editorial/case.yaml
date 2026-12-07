@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: ci-pdf-warm-editorial
+expected_outcome: |
+  A new Figma file in the agency drafts holds the Kavruk foundation built the MSAY way: the 16 agency
+  pages, all 16 with a #111111 canvas, the three --- dividers included; four collections (Primitives, Theme,
+  Responsive, Component) with explicit scopes, Web code syntax and English descriptions; the identity colours
+  kept exactly (#C8552D brand, #4F2D1F ink, #FAF3E6 paper) and the CMYK-only green left out of the screen
+  palette, with hex null in answers.json; text styles bound to variables, Fraunces for headings and a stand-in
+  for Kavruk Sans; no components, header or footer. The Tailwind v4 CSS is generated after Figma is verified.
+  What the run decided without the designer is recorded as assumptions: in answers.json, in the preview and in
+  section 8 of the Turkish report, and no colour role is marked as confirmed. The stand-in is described by its
+  real source, never as the designer's choice, and the way back is to tell Claude when the font is in Figma.
+  The hand-off is the script's handoff.md, at most 25 lines, with no internal codes, and every claim in it and
+  in the report matches the Figma file and answers.json.
+context:
+  scaffold_script: place-files.sh

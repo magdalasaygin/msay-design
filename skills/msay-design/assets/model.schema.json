@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "msay-tokens/1",
+  "title": "msay-design token model",
+  "description": "The one normalised token model (tailwind.md 14.3, verbatim) with the BLUEPRINT 3.2 extensions: Theme modes [Light] or [Light, Dark], codegen.darkMode, project.generator, fonts. Further optional fields: source figma-verified, collection and style ids, codegen.fontStacks, effect blendMode, text paragraphSpacing, paragraphIndent and leadingTrim, meta. Integrity rules beyond the schema live in cw_common.validate_model.",
+  "type": "object",
+  "required": ["format", "source", "project", "collections", "textStyles", "effectStyles", "gridStyles", "codegen"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "msay-tokens/1"},
+    "source": {"enum": ["spec", "figma", "figma-verified"], "description": "spec = derived from the answers; figma = ingested from a full dump; figma-verified = spec whose every item hash matches the live file. CSS only from figma or figma-verified (D18)."},
+    "project": {
+      "type": "object",
+      "required": ["name", "slug"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "slug": {"type": "string", "pattern": "^[a-z0-9]+$"},
+        "figmaFileKey": {"type": ["string", "null"]},
+        "generator": {"type": "string", "pattern": "^msay-design/[0-9]+\\.[0-9]+\\.[0-9]+$"}
+      }
+    },
+    "fonts": {"type": "array", "items": {"$ref": "#/$defs/font"}},
+    "collections": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/collection"}},
+    "textStyles": {"type": "array", "items": {"$ref": "#/$defs/textStyle"}},
+    "effectStyles": {"type": "array", "items": {"$ref": "#/$defs/effectStyle"}},
+    "gridStyles": {"type": "array", "items": {"$ref": "#/$defs/gridStyle"}},
+    "codegen": {"$ref": "#/$defs/codegen"},
+    "meta": {"type": "object", "description": "Free-form producer notes (e.g. verification counts); never read by the generator."}
+  },
+  "$defs": {
+    "ref": {"type": "string", "pattern": "^(Primitives|Theme|Responsive|Component):[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)*$"},
+    "rgba": {
+      "type": "object",
+      "required": ["r", "g", "b", "a"],
+      "additionalProperties": false,
+      "properties": {
+        "r": {"type": "number", "minimum": 0, "maximum": 1},
+        "g": {"type": "number", "minimum": 0, "maximum": 1},
+        "b": {"type": "number", "minimum": 0, "maximum": 1},
+        "a": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "alias": {
+      "type": "object",
+      "required": ["alias"],
+      "additionalProperties": false,
+      "properties": {"alias": {"$ref": "#/$defs/ref"}}
+    },
+    "value": {
+      "anyOf": [
+        {"type": "number"},
+        {"type": "string"},
+        {"type": "boolean"},
+        {"$ref": "#/$defs/rgba"},
+        {"$ref": "#/$defs/alias"}
+      ]
+    },
+    "scope": {
+      "enum": ["ALL_SCOPES", "TEXT_CONTENT", "CORNER_RADIUS", "WIDTH_HEIGHT", "GAP", "ALL_FILLS", "FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR", "STROKE_FLOAT", "EFFECT_FLOAT", "EFFECT_COLOR", "OPACITY", "FONT_FAMILY", "FONT_STYLE", "FONT_WEIGHT", "FONT_SIZE", "LINE_HEIGHT", "LETTER_SPACING", "PARAGRAPH_SPACING", "PARAGRAPH_INDENT", "FONT_VARIATIONS"]
+    },
+    "variable": {
+      "type": "object",
+      "required": ["name", "type", "web", "scopes", "description", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*$", "description": "Slash path, kebab-case segments, no dots (Figma rejects a dot in a variable name)."},
+        "type": {"enum": ["FLOAT", "COLOR", "STRING", "BOOLEAN"]},
+        "web": {"type": "string", "minLength": 1, "description": "Figma WEB code syntax: var(--x) or a CSS value."},
+        "scopes": {"type": "array", "items": {"$ref": "#/$defs/scope"}, "uniqueItems": true},
+        "hidden": {"type": "boolean", "description": "hiddenFromPublishing (false on every house variable, D31)."},
+        "description": {"type": "string"},
+        "values": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/value"}},
+        "cssUnit": {"enum": ["rem", "px", "unitless", "em", "ms", "number"]},
+        "css": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fallback": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "description": "Generic fallbacks after the family, e.g. [ui-sans-serif, system-ui, sans-serif]."},
+            "family": {"type": "string", "minLength": 1, "description": "The real web family written first when the Figma value is a stand-in (D17, D28): CSS = family, stand-in, fallbacks."}
+          }
+        },
+        "id": {"type": "string"}
+      }
+    },
+    "collection": {
+      "type": "object",
+      "required": ["name", "role", "modes", "variables"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "role": {"enum": ["primitives", "theme", "responsive", "component"]},
+        "modes": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+        "hiddenFromPublishing": {"type": "boolean"},
+        "variables": {"type": "array", "items": {"$ref": "#/$defs/variable"}},
+        "id": {"type": "string"}
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "required": ["name", "fontFamily", "fontStyle", "fontSize", "lineHeight", "letterSpacing", "textCase", "textDecoration", "bound", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^[A-Z][A-Za-z]*/[0-9A-Z]+$", "description": "Role/Size, e.g. Display/XL, Heading/2XL."},
+        "fontFamily": {"type": "string", "minLength": 1},
+        "fontStyle": {"type": "string", "minLength": 1},
+        "fontSize": {"type": "number", "exclusiveMinimum": 0},
+        "lineHeight": {
+          "type": "object",
+          "required": ["unit"],
+          "additionalProperties": false,
+          "properties": {"unit": {"enum": ["PIXELS", "PERCENT", "AUTO"]}, "value": {"type": "number"}}
+        },
+        "letterSpacing": {
+          "type": "object",
+          "required": ["unit", "value"],
+          "additionalProperties": false,
+          "properties": {"unit": {"enum": ["PERCENT", "PIXELS"]}, "value": {"type": "number"}}
+        },
+        "textCase": {"enum": ["ORIGINAL", "UPPER", "LOWER", "TITLE", "SMALL_CAPS", "SMALL_CAPS_FORCED"]},
+        "textDecoration": {"enum": ["NONE", "UNDERLINE", "STRIKETHROUGH"]},
+        "paragraphSpacing": {"type": "number", "minimum": 0},
+        "paragraphIndent": {"type": "number", "minimum": 0},
+        "leadingTrim": {"enum": ["NONE", "CAP_HEIGHT"]},
+        "bound": {
+          "type": "object",
+          "required": ["fontSize", "fontFamily", "lineHeight", "fontWeight"],
+          "additionalProperties": false,
+          "properties": {
+            "fontSize": {"$ref": "#/$defs/ref"},
+            "fontFamily": {"$ref": "#/$defs/ref"},
+            "lineHeight": {"$ref": "#/$defs/ref"},
+            "fontWeight": {"$ref": "#/$defs/ref"}
+          }
+        },
+        "description": {"type": "string"},
+        "id": {"type": "string"}
+      }
+    },
+    "effectLayer": {
+      "type": "object",
+      "required": ["type", "visible", "x", "y", "blur", "spread", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["DROP_SHADOW", "INNER_SHADOW", "LAYER_BLUR", "BACKGROUND_BLUR"]},
+        "visible": {"type": "boolean"},
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "blur": {"type": "number", "minimum": 0},
+        "spread": {"type": "number"},
+        "color": {"$ref": "#/$defs/rgba"},
+        "boundColor": {"$ref": "#/$defs/ref"},
+        "blendMode": {"type": "string", "description": "Figma blend mode; NORMAL when absent."}
+      }
+    },
+    "effectStyle": {
+      "type": "object",
+      "required": ["name", "layers", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^Shadow/[0-9A-Z]+$"},
+        "layers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/effectLayer"}},
+        "description": {"type": "string"},
+        "id": {"type": "string"}
+      }
+    },
+    "layoutGrid": {
+      "type": "object",
+      "required": ["pattern"],
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {"enum": ["COLUMNS", "ROWS", "GRID"]},
+        "visible": {"type": "boolean"},
+        "color": {"$ref": "#/$defs/rgba"},
+        "alignment": {"enum": ["MIN", "MAX", "CENTER", "STRETCH"]},
+        "gutterSize": {"type": "number", "minimum": 0},
+        "count": {"type": "number", "minimum": 0},
+        "offset": {"type": "number", "minimum": 0},
+        "sectionSize": {"type": "number", "minimum": 0},
+        "boundVariables": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gutterSize": {"$ref": "#/$defs/ref"},
+            "count": {"$ref": "#/$defs/ref"},
+            "offset": {"$ref": "#/$defs/ref"},
+            "sectionSize": {"$ref": "#/$defs/ref"}
+          }
+        },
+        "boundColor": {"$ref": "#/$defs/ref", "description": "Primitive the grid tint aliases (D27); Figma grid colours cannot bind, so this is a record only."}
+      }
+    },
+    "gridStyle": {
+      "type": "object",
+      "required": ["name", "layoutGrids", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^Grid/[A-Za-z0-9 ]+$"},
+        "layoutGrids": {"type": "array", "items": {"$ref": "#/$defs/layoutGrid"}},
+        "description": {"type": "string"},
+        "id": {"type": "string"}
+      }
+    },
+    "font": {
+      "type": "object",
+      "required": ["family"],
+      "additionalProperties": false,
+      "properties": {
+        "family": {"type": "string", "minLength": 1},
+        "class": {"enum": ["sans", "serif", "mono"]},
+        "source": {"enum": ["figma", "file", "system"]},
+        "file": {"type": ["string", "null"]},
+        "axes": {"type": "object"},
+        "weights": {"type": "array", "items": {"type": "integer"}},
+        "availableInFigma": {"type": ["boolean", "null"]},
+        "standIn": {"type": ["string", "null"]},
+        "webLicense": {"enum": ["unknown", "yes", "no"]},
+        "roles": {"type": "array", "items": {"enum": ["display", "heading", "body", "label", "overline", "mono"]}, "uniqueItems": true}
+      }
+    },
+    "smallTextFloor": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["sizePx", "floorPx"],
+          "additionalProperties": false,
+          "properties": {
+            "sizePx": {"type": "number", "exclusiveMinimum": 0},
+            "floorPx": {"type": "number", "exclusiveMinimum": 0},
+            "atOrBelow": {"type": "boolean"}
+          },
+          "description": "Client-01: {12, 11} = font sizes of exactly 12px; atOrBelow = sizes up to sizePx."
+        },
+        {
+          "type": "object",
+          "required": ["belowPx", "floorPx"],
+          "additionalProperties": false,
+          "properties": {
+            "belowPx": {"type": "number", "exclusiveMinimum": 0},
+            "floorPx": {"type": "number", "exclusiveMinimum": 0}
+          },
+          "description": "New projects (D30): every font size below belowPx (16) never renders below floorPx (11)."
+        }
+      ]
+    },
+    "codegen": {
+      "type": "object",
+      "required": ["outFile", "designUnitPx", "bands", "smallTextFloor", "base", "deferred"],
+      "additionalProperties": false,
+      "properties": {
+        "outFile": {"type": "string", "pattern": "^[A-Za-z0-9_./-]+\\.css$"},
+        "designUnitPx": {"const": 16},
+        "bands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["mode", "breakpoint"],
+            "additionalProperties": false,
+            "properties": {
+              "mode": {"type": "string", "minLength": 1},
+              "breakpoint": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
+              "heightGuard": {"type": "boolean"}
+            }
+          }
+        },
+        "smallTextFloor": {"$ref": "#/$defs/smallTextFloor"},
+        "base": {
+          "type": "object",
+          "required": ["body", "focusRing", "selection", "rootScaling", "scrollbarGutter"],
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "type": "object",
+              "required": ["textStyle", "background", "color"],
+              "additionalProperties": false,
+              "properties": {"textStyle": {"type": "string"}, "background": {"$ref": "#/$defs/ref"}, "color": {"$ref": "#/$defs/ref"}}
+            },
+            "focusRing": {
+              "type": "object",
+              "required": ["color", "width", "offset"],
+              "additionalProperties": false,
+              "properties": {"color": {"$ref": "#/$defs/ref"}, "width": {"$ref": "#/$defs/ref"}, "offset": {"$ref": "#/$defs/ref"}}
+            },
+            "selection": {
+              "type": "object",
+              "required": ["background", "color"],
+              "additionalProperties": false,
+              "properties": {"background": {"$ref": "#/$defs/ref"}, "color": {"$ref": "#/$defs/ref"}}
+            },
+            "rootScaling": {
+              "type": "object",
+              "required": ["unit", "referenceWidth", "minWidth", "maxWidth", "safeHeight"],
+              "additionalProperties": false,
+              "properties": {
+                "unit": {"$ref": "#/$defs/ref"},
+                "referenceWidth": {"$ref": "#/$defs/ref"},
+                "minWidth": {"$ref": "#/$defs/ref"},
+                "maxWidth": {"$ref": "#/$defs/ref"},
+                "safeHeight": {"$ref": "#/$defs/ref"}
+              }
+            },
+            "scrollbarGutter": {"const": "stable"},
+            "fontOpticalSizing": {"enum": ["none", null]},
+            "heightGuardMinRootPx": {"type": ["number", "null"], "exclusiveMinimum": 0}
+          }
+        },
+        "deferred": {"type": "array", "items": {"enum": ["motion", "z-index"]}, "uniqueItems": true},
+        "docs": {
+          "type": "object",
+          "required": ["codeMappingBoard", "scalingBoard"],
+          "additionalProperties": false,
+          "properties": {"codeMappingBoard": {"type": "string", "minLength": 1}, "scalingBoard": {"type": "string", "minLength": 1}}
+        },
+        "darkMode": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["strategy", "selector"],
+              "additionalProperties": false,
+              "properties": {"strategy": {"const": "class"}, "selector": {"type": "string", "pattern": "^\\.[a-z][a-z0-9-]*$"}}
+            }
+          ]
+        },
+        "uppercaseLangNote": {
+          "type": "boolean",
+          "description": "true: when a text style is uppercase, the CSS header says that Turkish uppercase needs lang=\"tr\". New projects set it (cw_common.house_codegen); Client-01 does not, so its CSS stays byte-identical."
+        },
+        "fontStacks": {
+          "type": "object",
+          "propertyNames": {"pattern": "^--font-[a-z0-9-]+$"},
+          "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+          "description": "Generic fallbacks per font CSS name, used when the primitive has no css.fallback (tailwind.md 14.2 #7)."
+        }
+      }
+    }
+  }
+}

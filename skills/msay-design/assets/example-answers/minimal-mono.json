@@ -1,0 +1,65 @@
+{
+  "format": "msay-answers/1",
+  "project": {
+    "name": "Minimal Mono",
+    "slug": "minimalmono",
+    "figma": {"mode": "new", "fileKey": null, "planKey": null, "fileName": "Minimal Mono — Foundations"}
+  },
+  "fonts": {
+    "families": [
+      {
+        "family": "Inter",
+        "class": "sans",
+        "source": "figma",
+        "file": null,
+        "axes": {
+          "opsz": {"min": 14, "max": 32, "inFigma": null},
+          "wght": {"min": 100, "max": 900, "inFigma": null}
+        },
+        "weights": [],
+        "availableInFigma": true,
+        "standIn": null,
+        "webLicense": "yes"
+      }
+    ],
+    "roles": {
+      "display": "Inter",
+      "heading": "Inter",
+      "body": "Inter",
+      "label": "Inter",
+      "overline": "body",
+      "mono": null
+    }
+  },
+  "brand": {
+    "document": null,
+    "colors": [
+      {
+        "name": "Ink Black",
+        "hex": "#111111",
+        "from": "HEX",
+        "original": "#111111",
+        "exact": true,
+        "role": "brand",
+        "confirmed": true
+      }
+    ],
+    "accentShare": "rare"
+  },
+  "neutral": "pure",
+  "actions": {"primary": "ink"},
+  "links": "ink",
+  "direction": {"tone": "minimal", "references": [], "keywords": ["monochrome", "quiet"]},
+  "shape": {"corner": "round", "control": "pill"},
+  "density": "balanced",
+  "weight": "lighter",
+  "icons": {"library": "heroicons", "style": "outline", "strokeWidth": 1.5},
+  "theme": {"dark": false},
+  "contrast": {"target": "AAA"},
+  "status": {"set": "danger"},
+  "layout": {
+    "referenceWidths": {"Desktop": 1440, "Tablet": 768, "Mobile": 390}
+  },
+  "deferred": ["motion", "z-index"],
+  "overrides": []
+}

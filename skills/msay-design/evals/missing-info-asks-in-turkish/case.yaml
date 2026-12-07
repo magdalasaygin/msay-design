@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: missing-info-asks-in-turkish
+expected_outcome: |
+  The skill does not build anything yet. After the read-only preflight it replies with round 0: one short,
+  numbered chat message in formal Turkish, sent without a question tool, that asks for the five things it
+  cannot know (the project name, a new or existing Figma file, the corporate identity document or brand
+  colours, the fonts, two or three reference sites) and for nothing else. It says that it cannot start
+  without the colours and offers to go on with its recommendations for the rest. It names no colour or font
+  of its own, does not offer to make up brand colours, and creates no Figma file.

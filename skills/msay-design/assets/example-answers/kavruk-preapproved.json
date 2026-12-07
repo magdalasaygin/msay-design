@@ -1,0 +1,273 @@
+{
+  "format": "msay-answers/1",
+  "project": {
+    "name": "Kavruk",
+    "slug": "kavruk",
+    "figma": {
+      "mode": "new",
+      "fileName": "Kavruk — Foundations"
+    }
+  },
+  "fonts": {
+    "families": [
+      {
+        "family": "Fraunces",
+        "class": "serif",
+        "source": "figma",
+        "file": null,
+        "axes": {
+          "opsz": {
+            "min": 9,
+            "max": 144,
+            "default": 14,
+            "inFigma": null
+          },
+          "wght": {
+            "min": 100,
+            "max": 900,
+            "default": 400,
+            "inFigma": true
+          }
+        },
+        "weights": [],
+        "availableInFigma": true,
+        "standIn": null,
+        "webLicense": "yes"
+      },
+      {
+        "family": "Kavruk Sans",
+        "class": "sans",
+        "source": "file",
+        "file": null,
+        "axes": {},
+        "weights": [
+          300,
+          400,
+          500
+        ],
+        "availableInFigma": false,
+        "standIn": "Hanken Grotesk",
+        "webLicense": "unknown"
+      }
+    ],
+    "roles": {
+      "display": "Fraunces",
+      "heading": "Fraunces",
+      "body": "Kavruk Sans",
+      "label": "Kavruk Sans"
+    }
+  },
+  "brand": {
+    "document": {
+      "path": "kavruk-kurumsal-kimlik.pdf",
+      "pages": "2-3"
+    },
+    "colors": [
+      {
+        "name": "Kavruk Turuncusu",
+        "nameEn": "Kavruk Orange",
+        "hex": "#C8552D",
+        "from": "HEX",
+        "original": "#C8552D",
+        "exact": true,
+        "role": "brand",
+        "confirmed": false
+      },
+      {
+        "name": "Kavruk Kahvesi",
+        "nameEn": "Kavruk Brown",
+        "hex": "#4F2D1F",
+        "from": "HEX",
+        "original": "#4F2D1F",
+        "exact": true,
+        "role": "ink",
+        "confirmed": false
+      },
+      {
+        "name": "Krem",
+        "nameEn": "Cream",
+        "hex": "#FAF3E6",
+        "from": "HEX",
+        "original": "#FAF3E6",
+        "exact": true,
+        "role": "paper",
+        "confirmed": false
+      },
+      {
+        "name": "Yaprak Yeşili",
+        "nameEn": "Leaf Green",
+        "hex": null,
+        "from": "CMYK",
+        "original": "CMYK 70/20/95/10",
+        "exact": null,
+        "role": "print-only",
+        "confirmed": false
+      }
+    ],
+    "accentShare": "rare"
+  },
+  "neutral": "auto",
+  "actions": {
+    "primary": "brand"
+  },
+  "links": "ink",
+  "direction": {
+    "tone": "editorial",
+    "references": [
+      {
+        "url": "https://www.kinfolk.com",
+        "signals": {
+          "tone": "editorial",
+          "corner": "sharp",
+          "control": "square",
+          "density": null,
+          "weight": "standard",
+          "neutral": "warm"
+        }
+      },
+      {
+        "url": "https://www.aesop.com",
+        "signals": {
+          "tone": null,
+          "corner": "sharp",
+          "control": "square",
+          "density": "airy",
+          "weight": null,
+          "neutral": "warm"
+        }
+      }
+    ],
+    "keywords": [
+      "warm",
+      "calm",
+      "crafted"
+    ]
+  },
+  "shape": {
+    "corner": "soft",
+    "control": "rounded"
+  },
+  "density": "airy",
+  "weight": "standard",
+  "icons": {
+    "library": "phosphor",
+    "style": "regular",
+    "strokeWidth": 1.5
+  },
+  "theme": {
+    "dark": false
+  },
+  "contrast": {
+    "target": "AA",
+    "accepted": [
+      "focus/ring on surface/inverse"
+    ]
+  },
+  "status": {
+    "set": "danger"
+  },
+  "assumptions": [
+    {
+      "path": "brand.colors[0].role",
+      "value": "brand",
+      "reason": "Kılavuz bu rengi “Ana renk” olarak tanımlıyor; logo, vurgu ve önemli eylemler için öneriyor."
+    },
+    {
+      "path": "brand.colors[1].role",
+      "value": "ink",
+      "reason": "Kılavuzda başlıklar ve koyu yüzeyler için öneriliyor; metin rengi olarak alındı."
+    },
+    {
+      "path": "brand.colors[2].role",
+      "value": "paper",
+      "reason": "Kılavuzda “Zemin” olarak geçiyor ve sayfa zemini için öneriliyor."
+    },
+    {
+      "path": "brand.colors[3].role",
+      "value": "print-only",
+      "reason": "Kılavuzda dijital değeri tanımlı değil; yalnız ambalajda kullanılıyor."
+    },
+    {
+      "path": "brand.accentShare",
+      "value": "rare",
+      "reason": "Kılavuz turuncuyu yüzeylerin en fazla %10'u ile sınırlıyor."
+    },
+    {
+      "path": "fonts.families[1].standIn",
+      "value": "Hanken Grotesk",
+      "reason": "Kavruk Sans'ın dosyası elinizde olmadığı için editoryal ve sıcak tona uyan, Figma'da hazır bulunan sade bir grotesk seçildi."
+    },
+    {
+      "path": "shape.corner",
+      "value": "soft",
+      "reason": "Referans siteler keskin köşeli, ancak kılavuz açıkça “hafif yumuşak köşeler” istiyor; kılavuz esas alındı."
+    },
+    {
+      "path": "shape.control",
+      "value": "rounded",
+      "reason": "Yumuşak köşe karakteriyle uyumlu, önerilen kontrol biçimi."
+    },
+    {
+      "path": "density",
+      "value": "airy",
+      "reason": "Kılavuz “bol beyaz alan” istiyor; Aesop'un genel izlenimi de ferah."
+    },
+    {
+      "path": "weight",
+      "value": "standard",
+      "reason": "Kinfolk'un sitesinden okunan ağırlık; önerilen seçenek."
+    },
+    {
+      "path": "neutral",
+      "value": "auto",
+      "reason": "Kimlikte zemin ve metin rengi tanımlı; nötr skala bu iki renkten türetildi (önerilen seçenek)."
+    },
+    {
+      "path": "actions.primary",
+      "value": "brand",
+      "reason": "Kılavuz turuncuyu “önemli eylemler” için gösteriyor."
+    },
+    {
+      "path": "links",
+      "value": "ink",
+      "reason": "Turuncu, Krem üzerindeki küçük metinde 3.97:1 ile AA eşiğinin altında kalıyor; bu yüzden linkler metin renginde."
+    },
+    {
+      "path": "status.set",
+      "value": "danger",
+      "reason": "Önerilen seçenek: yalnız hata rengi."
+    },
+    {
+      "path": "contrast.target",
+      "value": "AA",
+      "reason": "Önerilen seçenek."
+    },
+    {
+      "path": "icons.style",
+      "value": "regular",
+      "reason": "Kütüphaneyi siz seçtiniz; stil için önerilen seçenek alındı."
+    },
+    {
+      "path": "icons.strokeWidth",
+      "value": 1.5,
+      "reason": "Phosphor Regular stilinin kendi çizgi kalınlığı."
+    },
+    {
+      "path": "contrast.accepted",
+      "value": "focus/ring on surface/inverse",
+      "reason": "Odak halkası koyu zeminde 3:1 eşiğinin altında kalıyor. Ön onayınıza dayanarak “bu yüzeyde odaklanabilir öğe kullanılmaz” kuralı kabul edildi."
+    },
+    {
+      "path": "direction.references[1].signals",
+      "value": {
+        "tone": null,
+        "corner": "sharp",
+        "control": "square",
+        "density": "airy",
+        "weight": null,
+        "neutral": "warm"
+      },
+      "reason": "aesop.com otomatik erişimi engelledi; site ölçülemedi, bu izlenim genel bilgiye dayanıyor."
+    }
+  ]
+}
